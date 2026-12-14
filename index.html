@@ -365,5 +365,112 @@ $("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),
  if(r.ok){milik[r.id]=token;simpanM();e.target.ucapan.value="";$("#pesan").textContent="Terima kasih, ucapan Anda terkirim.";muat()}else $("#pesan").textContent="Gagal mengirim, coba lagi.";
  btn.disabled=false};
 muat();
+<script>
+/* ===== PATCH: gerbang ukir, ketuk untuk buka, transisi halus, bunga HP ===== */
+(() => {
+document.head.insertAdjacentHTML("beforeend", `<style>
+#cover{inset:0;bottom:0;height:100%}
+#buka,#buka:hover{width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#buka::after{display:none}
+#buka:focus-visible{outline:3px solid var(--gold);outline-offset:-10px}
+.r .h{filter:none;transition:opacity 1s,transform 1s}
+.r.on.shine .h{animation:none}
+.pj-pintu{display:none}
+@media (max-aspect-ratio:1/1){
+ .pj-pintu{display:block;position:absolute;bottom:-4px;width:46vw;z-index:3;pointer-events:none;transition:transform 2s ease,opacity 1.4s ease}
+ .pj-pintu.ki{left:-6px}.pj-pintu.ka{right:-6px}
+ .buka .pj-pintu.ki{transform:translate(-45%,25%);opacity:0}
+ .buka .pj-pintu.ka{transform:translate(45%,25%);opacity:0}
+}
+@media (min-aspect-ratio:1/1){.buka .gerbang{transform:translateX(-50%) scale(2.6)}}
+</style>`);
+
+// bunga di pojok depan pintu (HP)
+$("#pintu").insertAdjacentHTML("beforeend",
+ '<img class="pj-pintu ki" src="assets/view/depan-kiri.webp" alt=""><img class="pj-pintu ka" src="assets/view/depan-kanan.webp" alt="">');
+
+// gerbang ukir
+const balok = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gBatu)" stroke="#14305c" stroke-width="2.5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#gArsir)"/><path d="M${x+4} ${y+5}H${x+w-4}" stroke="#eef4fd" stroke-width="3"/>`;
+const daun = (x,y,s,a=0) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${-s} ${-s*.5} ${-s*.7} ${-s*1.5} 0 ${-s*2}C${s*.15} ${-s*1.4} ${s*1.1} ${-s*.9} 0 0Z" fill="url(#gDaun)" stroke="#14305c" stroke-width="2"/><path d="M0 ${-s*.2}Q${-s*.3} ${-s} 0 ${-s*1.7}M0 ${-s*.7}l${-s*.3} ${-s*.25}M0 ${-s}l${s*.3} ${-s*.25}" fill="none" stroke="#2c5ba5" stroke-width="1.5"/></g>`;
+const kipas = (x,y,sudut,s) => sudut.map(a => daun(x,y,s,a)).join("");
+const bunga = (x,y,r) => `<g transform="translate(${x} ${y})">${[0,45,90,135,180,225,270,315].map(a => `<ellipse cy="${-r*.62}" rx="${r*.28}" ry="${r*.5}" transform="rotate(${a})" fill="#f4f8ff" stroke="#14305c" stroke-width="1.5"/>`).join("")}<circle r="${r*.3}" fill="#c9a25f" stroke="#14305c"/></g>`;
+const deret = (a,b,jarak,f) => { let s=""; for(let v=a; v<=b; v+=jarak) s+=f(v); return s; };
+const tingkat = (y,hw,h) =>
+  deret(500-hw+30, 500+hw-30, 34, x => daun(x,y-8,15)) +
+  balok(500-hw,y,hw*2,h) + balok(500-hw-18,y-10,hw*2+36,13) +
+  deret(500-hw+12, 500+hw-24, 26, x => `<rect x="${x}" y="${y+h-11}" width="12" height="9" fill="#eef4fd"/>`) +
+  kipas(500-hw-6,y-8,[-72,-44,-16],30) + kipas(500+hw+6,y-8,[72,44,16],30);
+
+const sisi =
+  // sayap luar
+  deret(920,1446,86, y => balok(58,y,92,84) + bunga(104,y+42,24)) +
+  kipas(102,890,[-55,-28,0,28,55],36) + balok(42,890,123,32) +
+  // pilar
+  deret(678,1420,84, y => balok(150,y,100,82) + (((y-678)/84)%2 ? bunga(200,y+41,30)
+    : `<path d="M200 ${y+8}L238 ${y+41}L200 ${y+74}L162 ${y+41}Z" fill="#eef4fd" stroke="#14305c" stroke-width="2"/>` + kipas(200,y+62,[-35,0,35],20))) +
+  kipas(200,650,[-62,-32,0,32,62],36) + balok(136,648,128,32) +
+  // kusen
+  balok(250,622,41,908) + deret(668,1500,68, y => bunga(271,y,17)) +
+  // arca penjaga
+  balok(158,1470,84,60) + `<path d="M168 1470Q160 1390 200 1384Q240 1390 232 1470Z" fill="url(#gBatu)" stroke="#14305c" stroke-width="2.5"/>` +
+  kipas(200,1342,[-65,-32,0,32,65],25) +
+  `<circle cx="200" cy="1362" r="31" fill="url(#gDaun)" stroke="#14305c" stroke-width="2.5"/><g fill="#14305c"><circle cx="188" cy="1356" r="6"/><circle cx="212" cy="1356" r="6"/></g><path d="M184 1376Q200 1388 216 1376M176 1425Q200 1405 224 1425" fill="none" stroke="#14305c" stroke-width="3"/>`;
+
+// mahkota dan tingkatan atap
+const atap =
+  daun(500,90,32) + `<circle cx="500" cy="20" r="11" fill="#c9a25f" stroke="#14305c" stroke-width="2"/>` +
+  kipas(500,130,[-38,0,38],31) + kipas(455,165,[-30,0],28) + kipas(545,165,[0,30],28) +
+  deret(398,602,34, x => daun(x,192,27,(x-500)/5)) +
+  balok(385,222,230,64) + bunga(440,256,24) + bunga(500,256,28) + bunga(560,256,24) + tingkat(198,142,28) +
+  balok(328,316,344,76) + deret(362,638,55, x => bunga(x,356,25)) + tingkat(288,212,32) +
+  balok(250,420,500,158) + deret(282,718,48, x => daun(x,572,36,(x-500)/14)) +
+  bunga(300,465,32) + bunga(700,465,32) + tingkat(390,292,34);
+
+// karang boma di atas pintu
+const boma =
+  deret(-105,105,21, a => daun(500,515,54,a)) +
+  `<ellipse cx="500" cy="512" rx="82" ry="62" fill="url(#gBatu)" stroke="#14305c" stroke-width="3"/>
+  <g fill="#fff" stroke="#14305c" stroke-width="3"><circle cx="466" cy="498" r="20"/><circle cx="534" cy="498" r="20"/></g>
+  <g fill="#14305c"><circle cx="468" cy="501" r="9"/><circle cx="532" cy="501" r="9"/></g>
+  <path d="M434 478Q466 455 494 484M566 478Q534 455 506 484" fill="none" stroke="#c9a25f" stroke-width="8"/>
+  <ellipse cx="500" cy="522" rx="20" ry="13" fill="#eef4fd" stroke="#14305c" stroke-width="2.5"/>
+  <path d="M446 540Q500 556 554 540Q540 578 500 578Q460 578 446 540Z" fill="#14305c"/>
+  <path d="M458 543l9 22 9-18M524 547l9 18 9-22M486 551l6 9 8-9 8 9 6-9" fill="#fff"/>`;
+
+const svg = `<svg class="gapura" viewBox="0 0 1000 1670" aria-hidden="true"><defs>
+<linearGradient id="gBatu" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9cdea"/><stop offset=".55" stop-color="#7596c8"/><stop offset="1" stop-color="#3a5e9c"/></linearGradient>
+<linearGradient id="gDaun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#7b9bcd"/></linearGradient>
+<pattern id="gArsir" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#14305c" stroke-width="1.3" opacity=".22"/></pattern>
+</defs>${atap}${boma}${sisi}<g transform="translate(1000 0) scale(-1 1)">${sisi}</g>
+${balok(130,575,740,50)}${deret(170,830,66, x => bunga(x,600,19))}
+${balok(130,1530,740,56)}${balok(80,1586,840,42)}${balok(40,1628,920,42)}</svg>`;
+
+const lama = $("img.gapura");
+if (lama) { lama.insertAdjacentHTML("afterend", svg); lama.remove(); }
+
+// buka dengan ketuk, setelah semua gambar siap
+history.scrollRestoration = "manual";
+const pintu = Promise.all(["assets/pintu-kiri.webp","assets/pintu-kanan.webp"].map(s => {
+  const i = new Image(); i.src = s; return i.decode().catch(() => {});
+}));
+const gambar = muatGambar();
+const tunggu = ms => new Promise(r => setTimeout(r, ms));
+$("#buka").onclick = async () => {
+  const b = document.body;
+  au.play().catch(() => {});
+  $("#buka").disabled = true;
+  $("#buka").style.cursor = "progress";
+  await Promise.race([Promise.all([siap, pintu, gambar]), tunggu(10000)]);
+  requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("buka")));
+  setTimeout(() => $$("#judul .r").forEach(e => e.classList.add("on")), 2600);
+  setTimeout(() => {
+    scrollTo({top: 0, behavior: "instant"});
+    selesai = true;
+    b.classList.add("selesai");
+    b.classList.remove("kunci");
+    $("#pintu").style.display = "none";
+  }, 4800);
+};
+})();
 </script>
 </body></html>
