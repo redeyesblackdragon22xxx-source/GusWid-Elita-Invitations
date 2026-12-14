@@ -344,6 +344,7 @@ function muatGambar(){
   }).catch(()=>{});
  }));
 }
+const siap=Promise.race([
  Promise.all([muatGambar(),decode("assets/pintu-kiri.webp"+V),decode("assets/pintu-kanan.webp"+V),...$$("#stage img").map(i=>i.decode().catch(()=>{}))]),
  new Promise(r=>setTimeout(r,10000))]);
 
