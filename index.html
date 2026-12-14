@@ -19,7 +19,7 @@ a{color:inherit}
 #scene{position:absolute;inset:0;transform:scale(1.1);transform-origin:50% 70%;transition:transform 4.6s cubic-bezier(.2,.7,.2,1)}
 .buka #scene{transform:none}
 .ly{position:absolute;inset:0;opacity:0;transform:translate3d(0,26%,0);transition:transform 2.2s cubic-bezier(.22,.7,.2,1),opacity 1.4s ease;will-change:transform,opacity}
-.ly i{position:absolute;inset:0;background:50% 100%/cover no-repeat}
+.ly i{position:absolute;inset:0 -3%;background:50% 100%/cover no-repeat}
 #langit{opacity:1;transform:none}.buka #langit{transform:none}
 .buka .ly{opacity:1;transform:translate3d(0,0,0)}
 .selesai .ly{transition:none}
@@ -31,6 +31,8 @@ a{color:inherit}
 .pj{position:absolute;bottom:-4px;width:min(27vw,48svh);height:auto;display:block}
 .pj.ki{left:-4px;transform-origin:0 100%;animation:goy 5s ease-in-out -1s infinite alternate}
 .pj.ka{right:-4px;transform-origin:100% 100%;animation:goy 6s ease-in-out -3s infinite alternate}
+@keyframes dau{from{transform:translateX(-1.5px) rotate(-.55deg)}to{transform:translateX(1.5px) rotate(.65deg)}}
+.ly i.sl{animation:dau var(--d) ease-in-out var(--dl) infinite alternate}
 @keyframes goy{from{transform:rotate(-.6deg)}to{transform:rotate(.7deg)}}
 .alas{position:absolute;left:0;right:0;bottom:0;height:5%;background:#7f9cc8;opacity:0;transition:opacity 1.6s 2s}
 .buka .alas{opacity:1}
@@ -43,7 +45,7 @@ a{color:inherit}
 #judul h1{font-size:min(12.4vw,58px);line-height:1.15}
 #judul .amp{font-size:min(9vw,38px);line-height:1;--tc:var(--gold);color:var(--gold)}
 #judul .untuk{margin-top:12px}
-#judul .nm2{margin-top:4px;min-width:200px;padding:3px 26px 5px;border-radius:40px;background:var(--ink);border:1px solid var(--gold2);outline:1px solid var(--gold);outline-offset:3px;text-shadow:none;--tc:#fff;color:#fff;opacity:0;transition:opacity 1s .4s}
+#judul .nm2{margin-top:4px;font-weight:700;--tc:var(--ink);text-shadow:0 0 14px #fff,0 0 8px #fff,0 0 3px #fff;opacity:0;transition:opacity 1s .4s}
 #judul .nm2.on{opacity:1}
 #judul h1{margin-top:4px}
 
@@ -61,6 +63,10 @@ a{color:inherit}
 .buka .daun::after{display:none}
 
 /* ===== SAMPUL: hanya tombol, pintu bersih ===== */
+#pintu{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ketuk{font-style:italic;font-weight:700;letter-spacing:.14em;font-size:.95rem;color:#fff6dc;text-shadow:0 0 10px #5b3d12,0 0 4px #5b3d12,0 1px 2px #3b2608;animation:ket 2.6s ease-in-out infinite}
+@keyframes ket{50%{opacity:.45;transform:translateY(-4px)}}
+.daun{cursor:pointer}
 #cover{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));height:auto;z-index:6;display:flex;justify-content:center;transition:opacity .7s}
 .buka #cover{opacity:0;pointer-events:none}
 .sm{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);--tc:var(--gold2)}
@@ -140,6 +146,7 @@ p.k{color:#233a66}
 #mus.mati{background:var(--ink)}
 #mus.mati svg{stroke:#fff}
 @media (max-aspect-ratio:1/1){
+ #gunung i{top:4%;bottom:-4%}
  /* HP: menu jadi bilah rata bawah, bunga duduk di atasnya (tidak tertutup) */
  #tab{left:0;right:0;bottom:0;transform:translateY(100%);border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--gold)}
  .selesai #tab{transform:none}
@@ -184,7 +191,7 @@ p.k{color:#233a66}
 
 <div id="stage">
  <div id="scene">
-  <div class="ly" id="langit"><i data-a="langit"></i></div>
+  <div class="ly" id="langit" data-k="0.02"><i data-a="langit"></i></div>
   <div class="alas"></div>
   <div class="ly" id="gunung" data-k="0.03"><i data-a="gunung"></i></div>
   <div class="ly" id="desa" data-k="0.05"><i data-a="desa"></i></div>
@@ -204,7 +211,7 @@ p.k{color:#233a66}
  </div>
 
  <div id="pintu"><div class="gerbang"><div class="lubang"><div class="daun kiri"></div><div class="daun kanan"></div></div><img class="gapura" src="assets/gapura.webp" alt=""></div></div>
- <div id="cover"><button id="buka" class="btn">Buka Undangan</button></div>
+ <div id="cover"><div id="ketuk">Ketuk pintu untuk membuka</div></div>
 </div>
 
 <nav id="tab"><a data-t="beranda">Beranda</a><a data-t="mempelai">Mempelai</a><a data-t="acara">Acara</a><a data-t="ucapan">Ucapan</a></nav>
@@ -285,6 +292,9 @@ $("[name=nama]").value=tamu;
 $("#maps").href=MAPS;
 $("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pawiwahan Widhyaadnyana & Elita")+"&dates=20261230T020000Z/20261230T060000Z&location="+encodeURIComponent("Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351");
 
+// daun: pohon dipotong jadi beberapa lajur, tiap lajur bergoyang berbeda seperti tertiup angin
+[["pohonL","0 100%"],["pohonR","100% 100%"]].forEach(([id,o],q)=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const l=document.getElementById(id),b=l.querySelector("i"),N=5;b.style.animation="none";b.style.clipPath="inset(0 0 "+(100-100/N-2)+"% 0)";b.className="sl";
+ for(let k=0;k<N;k++){const c=k?b.cloneNode(true):b;c.className="sl";c.style.transformOrigin=o;c.style.clipPath="inset("+(k*100/N-(k?2:0))+"% 0 "+(100-(k+1)*100/N-(k<N-1?2:0))+"% 0)";c.style.animation="dau "+(3.2+((k*7+q*3)%5)*.7)+"s ease-in-out -"+(k*.55+q*1.3)+"s infinite alternate";if(k)l.append(c)}});
 // pemandangan: versi HP (tegak) atau PC (lebar)
 const lebar=matchMedia("(min-aspect-ratio:1/1)");
 function muatGambar(){const v=lebar.matches?"pc":"hp";return Promise.all($$("[data-a]").map(e=>{const i=new Image();i.src="assets/view/"+e.dataset.a+"-"+v+".webp";e.style.backgroundImage="url("+i.src+")";return i.decode().catch(()=>{})}))}
@@ -306,9 +316,11 @@ $("#mus").onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
 
 // buka undangan
 let selesai=false;
-$("#buka").onclick=async()=>{const b=document.body;au.play().catch(()=>{});$("#buka").disabled=true;await siap;b.classList.add("buka");
+let dibuka=false;
+const bukaPintu=async()=>{if(dibuka)return;dibuka=true;const b=document.body;au.play().catch(()=>{});await siap;b.classList.add("buka");
  setTimeout(()=>$$("#judul .r").forEach(e=>e.classList.add("on")),2600);
  setTimeout(()=>{selesai=true;b.classList.add("selesai");b.classList.remove("kunci");scrollTo(0,0);$("#pintu").style.display="none"},4800)};
+$("#pintu").addEventListener("click",bukaPintu);
 
 // tab navigasi
 const secs=$$("[data-tab]"),tabs=$$("#tab a");
@@ -316,11 +328,13 @@ tabs.forEach(a=>a.onclick=()=>{const id=a.dataset.t;if(id=="beranda")scrollTo({t
 function aktif(){let cur="beranda";secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.dataset.tab});tabs.forEach(a=>a.classList.toggle("on",a.dataset.t==cur))}
 addEventListener("scroll",aktif,{passive:true});aktif();
 
-// paralaks lembut
-const L=$$(".ly[data-k]"),J=$("#judul");let cy=0;
-(function tick(){if(selesai){const s=scrollY;cy+=(Math.min(s,innerHeight)-cy)*.08;
+// paralaks dinamis: gulir + gerak kursor / miring HP + hanyutan awan
+const L=$$(".ly[data-k]"),J=$("#judul");let cy=0,mx=0,my=0,tx=0,ty=0;
+addEventListener("pointermove",e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;tx=Math.max(-.5,Math.min(.5,e.gamma/35));ty=Math.max(-.5,Math.min(.5,(e.beta-50)/55))},{passive:true});
+(function tick(t){if(selesai){const s=scrollY;cy+=(Math.min(s,innerHeight)-cy)*.08;mx+=(tx-mx)*.05;my+=(ty-my)*.05;
  $("#hint").style.opacity=Math.max(0,1-s/120);
- L.forEach(l=>l.style.transform="translate3d(0,"+(-cy*l.dataset.k*.5).toFixed(1)+"px,0)");
+ L.forEach((l,i)=>{const k=+l.dataset.k,x=-mx*k*1100+Math.sin(t/5200+i*1.7)*k*160,y=-cy*k*.5-my*k*420+Math.cos(t/6100+i)*k*40;l.style.transform="translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,0)"});
  J.style.opacity=Math.max(0,1-s/(innerHeight*.45));J.style.transform="translateY("+(-s*.3).toFixed(1)+"px)"}
  requestAnimationFrame(tick)})();
 
