@@ -145,8 +145,7 @@ p.k{color:#233a66}
 .orn{display:block;width:200px;margin:14px auto;overflow:visible}
 .mono{display:block;margin:0 auto 6px;width:92px}
 .mono svg{width:100%;fill:none;stroke:var(--gold);stroke-width:1}
-.mono text{font-family:'Pinyon Script',cursive;font-size:58px;fill:var(--ink);stroke:none}
-.up{opacity:0;transform:translateY(34px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mono text{font-family:'Pinyon Script',cursive;font-size:46px;fill:var(--ink);stroke:none}.up{opacity:0;transform:translateY(34px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .up.on{opacity:1;transform:none}
 .kt{position:relative;border:1px solid var(--line);background:#fff;padding:32px 20px;margin-top:10px;box-shadow:0 10px 40px rgba(20,48,92,.07)}
 .kt::before,.kt::after{content:"";position:absolute;width:22px;height:22px;border:1.5px solid var(--gold)}
@@ -428,6 +427,18 @@ const L=$$(".ly[data-k]"),J=$("#judul");let cy=0;
  L.forEach(l=>l.style.transform="translate3d(0,"+(-cy*l.dataset.k*.5).toFixed(1)+"px,0)");
  J.style.opacity=Math.max(0,1-s/(innerHeight*.45));J.style.transform="translateY("+(-s*.3).toFixed(1)+"px)"}
  requestAnimationFrame(tick)})();
+
+// pusatkan monogram berdasarkan bentuk goresan huruf asli
+function pusatMono(){
+ const c=document.createElement("canvas").getContext("2d");
+ c.font="46px 'Pinyon Script'";c.textAlign="left";c.textBaseline="alphabetic";
+ $$(".mono text").forEach(t=>{
+  const m=c.measureText(t.textContent);
+  t.setAttribute("x",(60-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2).toFixed(1));
+  t.setAttribute("y",(60+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2).toFixed(1));
+ });
+}
+document.fonts.load("46px 'Pinyon Script'","WE").then(pusatMono).catch(pusatMono);
 
 // hitung mundur
 setInterval(()=>{let d=Math.max(0,TANGGAL-Date.now());[864e5,36e5,6e4,1e3].forEach((u,i)=>{$("#c"+i).textContent=String(Math.floor(d/u)).padStart(2,"0");d%=u})},1000);
