@@ -395,7 +395,20 @@ const secs=$$("[data-tab]"),tabs=$$("#tab a");
 tabs.forEach(a=>a.onclick=()=>{const id=a.dataset.t;if(id=="beranda")scrollTo({top:0,behavior:"smooth"});else document.getElementById(id).scrollIntoView({behavior:"smooth"})});
 function aktif(){let cur="beranda";secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.dataset.tab});tabs.forEach(a=>a.classList.toggle("on",a.dataset.t==cur))}
 addEventListener("scroll",aktif,{passive:true});aktif();
-$("#hint button").onclick=()=>scrollTo({top:innerHeight*.75,behavior:"smooth"});
+function geser(tujuan,dur){
+ const el=document.documentElement,awal=scrollY,jarak=tujuan-awal,t0=performance.now();
+ let batal=false;const stop=()=>{batal=true};
+ el.style.scrollBehavior="auto";
+ addEventListener("wheel",stop,{once:true,passive:true});
+ addEventListener("touchstart",stop,{once:true,passive:true});
+ (function f(t){
+  if(batal){el.style.scrollBehavior="";return}
+  const p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  scrollTo(0,awal+jarak*e);
+  if(p<1)requestAnimationFrame(f);else el.style.scrollBehavior="";
+ })(t0);
+}
+$("#hint button").onclick=()=>geser(innerHeight*.6,1800);
 
 // paralaks lembut
 const L=$$(".ly[data-k]"),J=$("#judul");let cy=0;
