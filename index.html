@@ -5,73 +5,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--pw:100vw;--fw:min(var(--pw),560px);--bg:#f6f9fe;--ink:#14305c;--soft:#5b6f94;--blue:#2c5ba5;--line:#d6e2f4;--gold:#b99555;--gold2:#e2c57d;
---langit1:#ffffff;--langit2:#d3e2f6;--m1:#c8d9f0;--m2:#9fbae0;--dsa:#b0c2de;--pr:#8696b6;--pr2:#374a72;
---tp1:#86a7d2;--tp1b:#5d83b8;--tp2:#d4e3f7;--tp2b:#b8cfee;--land:#bfd2ec;--air:#e6f1fd;--bg1:#27508f;--bg2:#17305c;--door1:#2a4678;--door2:#16294f}
-@media (min-width:900px){:root{--pw:min(50vw,calc(100vh*.9))}}
+:root{--bg:#f6f9fe;--ink:#14305c;--soft:#5b6f94;--blue:#2c5ba5;--line:#d6e2f4;--gold:#b99555;--gold2:#e2c57d}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:linear-gradient(#fff,#e1ebf8) fixed;font-family:'Cormorant Garamond',serif;color:var(--ink);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);font-family:'Cormorant Garamond',serif;color:var(--ink);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.kunci{overflow:hidden;height:100svh}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 
-/* ===== PANGGUNG (pemandangan) ===== */
-#stage{position:fixed;top:0;bottom:0;left:calc(50vw - var(--pw)/2);width:var(--pw);z-index:1;transition:left 1.4s cubic-bezier(.6,0,.2,1)}
-.selesai #stage{left:0}
-.frame{position:absolute;inset:0;overflow:hidden;background:linear-gradient(var(--langit1),var(--langit2));box-shadow:0 0 60px rgba(20,48,92,.15)}
-#scene{position:absolute;inset:0;transform:scale(1.12);transform-origin:50% 65%;transition:transform 4.2s cubic-bezier(.2,.7,.2,1)}
+/* ===== PANGGUNG (pemandangan penuh layar) ===== */
+#stage{position:fixed;inset:0;height:100lvh;z-index:1;overflow:hidden;background:linear-gradient(#fff,#dbe7f8)}
+#scene{position:absolute;inset:0;transform:scale(1.1);transform-origin:50% 70%;transition:transform 4.6s cubic-bezier(.2,.7,.2,1)}
 .buka #scene{transform:none}
-.ly{position:absolute;inset:0;background:50% 100%/cover no-repeat;transform:translateY(105%);transition:transform 1.7s cubic-bezier(.2,.75,.2,1);will-change:transform}
-.ly svg{position:absolute;inset:0;width:100%;height:100%}
-.img svg{display:none}
-.buka .ly{transform:translateY(0)}
+.ly{position:absolute;inset:0;transform:translateY(105%);transition:transform 1.9s cubic-bezier(.2,.75,.2,1);will-change:transform}
+.ly i{position:absolute;inset:0;background:50% 100%/cover no-repeat}
 #langit,.buka #langit{transform:none}
+.buka .ly{transform:translateY(0)}
 .selesai .ly{transition:none}
-.buka #gunung{transition-delay:.9s}.buka #desa{transition-delay:1.2s}.buka #pura{transition-delay:1.5s}
-.buka #pohon{transition-delay:1.8s}.buka #air{transition-delay:2.1s}.buka #depan{transition-delay:2.4s}
-.alas{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,var(--land));opacity:0;transition:opacity 1s}
+.buka #gunung{transition-delay:1s}.buka #desa{transition-delay:1.3s}.buka #pura{transition-delay:1.6s}
+.buka #pohonL,.buka #pohonR{transition-delay:1.9s}.buka #air{transition-delay:2.2s}.buka #depan{transition-delay:2.5s}
+#pohonL i{transform-origin:0 100%;animation:goy 6s ease-in-out infinite alternate}
+#pohonR i{transform-origin:100% 100%;animation:goy 7s ease-in-out -3s infinite alternate}
+#depan i{transform-origin:50% 130%;animation:goy 5s ease-in-out -1s infinite alternate;inset:0 -12px -6px}
+@keyframes goy{from{transform:rotate(-.6deg)}to{transform:rotate(.7deg)}}
+.alas{position:absolute;left:0;right:0;bottom:0;height:8%;background:#a5bde3;opacity:0}
 .selesai .alas{opacity:1}
-.m1{fill:var(--m1)}.m2{fill:var(--m2)}.dsa{fill:var(--dsa)}.pr{fill:var(--pr)}.pr2{fill:var(--pr2)}
-.tp1{fill:var(--tp1)}.tp1b{fill:var(--tp1b)}.tp2{fill:var(--tp2)}.tp2b{fill:var(--tp2b)}
-.land{fill:var(--land)}.aw{fill:var(--air)}.bg1{fill:var(--bg1)}.bg2{fill:var(--bg2)}
-.gy{transform-box:fill-box;transform-origin:50% 100%;animation:goy 6s ease-in-out infinite alternate}
-@keyframes goy{from{transform:rotate(calc(var(--a,1.8deg)*-1)) skewX(-1.2deg)}to{transform:rotate(var(--a,1.8deg)) skewX(1.2deg)}}
 
-/* judul di atas pemandangan */
-#judul{position:absolute;left:0;right:0;top:15%;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6%;text-shadow:0 0 16px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9);will-change:opacity,transform}
+/* judul setelah pintu terbuka */
+#judul{position:absolute;left:0;right:0;top:8svh;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6%;line-height:1.5;text-shadow:0 0 14px #fff,0 0 5px #fff;will-change:opacity,transform}
 #judul .sm{color:var(--blue);--tc:var(--blue)}
-#judul .nm{font-size:calc(var(--fw)*.14);line-height:1.1}
-#judul .amp{font-size:calc(var(--fw)*.09);--tc:var(--gold);color:var(--gold)}
+#judul h1{font-size:min(12.4vw,58px);line-height:1.15}
+#judul .amp{font-size:min(9vw,38px);line-height:1;--tc:var(--gold);color:var(--gold)}
+#judul .untuk{margin-top:14px}
 
 /* ===== PINTU ===== */
-.glow{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 58%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%);opacity:0}
-.buka .glow{animation:gw 3.4s ease-out .4s forwards}
-@keyframes gw{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
-#pintu{position:absolute;inset:0;z-index:5;perspective:1600px;transition:opacity 1s 1.9s}
-.daun{position:absolute;top:0;bottom:0;width:50.3%;background-size:100% 100%;background-repeat:no-repeat;overflow:hidden;backface-visibility:hidden;transition:transform 2.3s cubic-bezier(.65,0,.25,1)}
-.kiri{left:0;transform-origin:left;background-color:var(--door1);background-image:linear-gradient(90deg,var(--door1),var(--door2))}
-.kanan{right:0;transform-origin:right;background-color:var(--door1);background-image:linear-gradient(270deg,var(--door1),var(--door2))}
-.daun:not(.img)::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 13px,rgba(0,0,0,.08) 13px 15px,transparent 15px 29px)}
-.daun svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.kanan svg{transform:scaleX(-1)}
-.buka .kiri{transform:rotateY(100deg)}.buka .kanan{transform:rotateY(-100deg)}
+#pintu{position:absolute;inset:0;z-index:5;transition:opacity 1.2s 2.1s}
+.gerbang{position:absolute;inset:0;transform-origin:50% 62%;transition:transform 3s cubic-bezier(.6,0,.3,1) .9s}
+.lubang{position:absolute;inset:0;perspective:1600px}
+.gapura{display:none}
+.daun{position:absolute;top:0;bottom:0;width:50.2%;background:#16294f 0 0/100% 100% no-repeat;overflow:hidden;backface-visibility:hidden;transition:transform 2.4s cubic-bezier(.65,0,.25,1)}
+.kiri{left:0;transform-origin:left;background-image:url(assets/pintu-kiri.webp)}
+.kanan{right:0;transform-origin:right;background-image:url(assets/pintu-kanan.webp)}
+.daun::after{content:"";position:absolute;top:0;bottom:0;width:70%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,236,180,.28),transparent);animation:sw 5s ease-in-out infinite}
+.buka .kiri{transform:rotateY(102deg)}.buka .kanan{transform:rotateY(-102deg)}
 .buka #pintu{opacity:0;pointer-events:none}
-.kusen{position:absolute;inset:0;z-index:2;border:clamp(8px,2.4vw,16px) solid #1b3566;box-shadow:inset 0 0 0 2px rgba(169,195,234,.45),inset 0 0 40px rgba(0,0,0,.35);pointer-events:none}
+.buka .daun::after{display:none}
 
-/* ===== SAMPUL ===== */
-#cover{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;--tc:#fff;padding:0 9% 40px;gap:8px;transition:opacity 1s;text-shadow:0 2px 12px rgba(5,15,40,.6)}
+/* ===== SAMPUL: hanya tombol, pintu bersih ===== */
+#cover{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));height:auto;z-index:6;display:flex;justify-content:center;transition:opacity .7s}
 .buka #cover{opacity:0;pointer-events:none}
-#cover .nm{font-size:calc(var(--fw)*.12)}
 .sm{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);--tc:var(--gold2)}
 .nm{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15}
-.nm2{font-size:1.5rem;font-weight:600}
-.btn{position:relative;overflow:hidden;display:inline-block;text-decoration:none;margin-top:22px;padding:13px 34px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.12);color:#fff;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;cursor:pointer;transition:background .4s;text-shadow:none}
-.btn:hover{background:rgba(255,255,255,.25)}
-#buka::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:sw 4.5s ease-in-out infinite}
-@keyframes sw{0%,55%{left:-60%}100%{left:130%}}
-.btn.g{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.g:hover{background:var(--blue);border-color:var(--blue)}
+.nm2{font-size:1.6rem;font-weight:600;line-height:1.3}
+.btn{position:relative;overflow:hidden;display:inline-block;text-decoration:none;padding:12px 30px;border:1px solid var(--gold2);border-radius:40px;background:var(--ink);color:#fff;letter-spacing:.2em;text-transform:uppercase;font-size:.76rem;cursor:pointer;transition:background .4s}
+.btn:hover{background:var(--blue)}
+#buka{box-shadow:0 8px 24px rgba(10,25,60,.45)}
+#buka::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.55),transparent);animation:sw 5s ease-in-out infinite}
+@keyframes sw{0%,50%{left:-90%}100%{left:140%}}
 
 /* ===== TAB NAVIGASI ===== */
 #tab{position:fixed;z-index:8;bottom:16px;left:50%;transform:translate(-50%,20px);display:flex;gap:2px;padding:5px;border-radius:40px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(20,48,92,.2);opacity:0;pointer-events:none;transition:opacity .8s,transform .8s;white-space:nowrap}
@@ -126,80 +116,63 @@ textarea{resize:vertical;min-height:84px}
 .kosong{color:var(--soft);text-align:center}
 .bw{display:flex;gap:10px;margin-top:8px}.bw .btn{margin:0;padding:8px 18px}
 
-/* huruf muncul bergantian; kilau hanya di opening (.shine) */
 .r .h{display:inline-block;opacity:0;transform:translateY(.7em);filter:blur(5px);color:var(--tc,var(--ink));transition:opacity 1s,transform 1s,filter 1s;transition-delay:min(calc(var(--i)*34ms),2.4s)}
 .r .w{display:inline-block;white-space:nowrap}
 .r.on .h{opacity:1;transform:none;filter:none}
 .r.on.shine .h{animation:sh 7s linear infinite;animation-delay:calc(var(--i)*34ms + 1.6s)}
 @keyframes sh{0%,13%,100%{color:var(--tc,var(--ink))}6%{color:var(--gold2);text-shadow:0 0 12px rgba(255,236,170,.9)}}
 
-/* ===== DESKTOP: pemandangan di kiri, isi di kanan ===== */
-@media (min-width:900px){
- main{margin-left:var(--pw);width:calc(100vw - var(--pw))}
- #hero{display:none}
- #sesi{background:var(--bg);padding-top:0}
- section.p{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 48px}
- #tab{bottom:auto;top:22px;left:calc(var(--pw) + (100vw - var(--pw))/2)}
+/* ===== PC / LAYAR LEBAR ===== */
+@media (min-aspect-ratio:1/1){
+ #judul{top:6svh}
+ #depan{transform:none}
+ #judul .nama{display:flex;align-items:center;gap:.35em}
+ #judul .nama h1{font-size:min(5.4vw,10svh);white-space:nowrap}
+ #judul .amp{font-size:min(3.6vw,6svh)}
+ #judul .untuk{margin-top:2svh}
+ .gerbang{inset:auto;left:50%;bottom:74px;height:calc(100svh - 94px);aspect-ratio:1000/1670;transform:translateX(-50%);filter:drop-shadow(0 18px 40px rgba(20,48,92,.25))}
+ .gapura{display:block;position:absolute;inset:0;width:100%;height:100%}
+ .lubang{left:29.1%;top:37.8%;width:41.8%;height:53.8%;inset:37.8% 29.1% 8.4% 29.1%;width:auto;height:auto}
+ .buka .gerbang{transform:translateX(-50%) scale(4.6)}
+ #cover{bottom:18px}
+ #sesi{background:none;padding:0 24px}
+ section.p{max-width:620px;padding:56px 52px;margin:0 auto 38svh;background:rgba(255,255,255,.95);border:1px solid var(--line);outline:1px solid rgba(185,149,85,.55);outline-offset:-10px;box-shadow:0 24px 70px rgba(20,48,92,.18)}
+ section.p:last-child{margin-bottom:0;padding-bottom:56px}
+ #sesi{padding-bottom:16svh}
+ .kt{box-shadow:none}
 }
-@media (prefers-reduced-motion:reduce){.ly,.daun,#pintu,#scene,.up,.r .h{transition-duration:.01s!important;transition-delay:0s!important}.gy,#buka::after,.r.on.shine .h{animation:none}}
+@media (prefers-reduced-motion:reduce){.ly,.daun,.gerbang,#pintu,#scene,.up,.r .h{transition-duration:.01s!important;transition-delay:0s!important}.ly i,.daun::after,#buka::after,.r.on.shine .h{animation:none}}
 </style></head>
 <body class="kunci">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V5" stroke="#fff" stroke-opacity=".35" stroke-width="1.1"/></pattern>
-<pattern id="hat2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0V5" stroke="#0b1d44" stroke-opacity=".14" stroke-width="1.1"/></pattern>
-<g id="orc"><g fill="#fff" stroke="#c9d9f0" stroke-width="1"><ellipse cy="-26" rx="13" ry="26"/><ellipse cy="-26" rx="13" ry="26" transform="rotate(72)"/><ellipse cy="-26" rx="13" ry="26" transform="rotate(144)"/><ellipse cy="-26" rx="13" ry="26" transform="rotate(216)"/><ellipse cy="-26" rx="13" ry="26" transform="rotate(288)"/></g><ellipse rx="8" ry="11" fill="#3a5da0"/><circle r="4" fill="#e2c57d"/></g>
 <g id="jepun" fill="none" stroke="#b99555" stroke-width="1.2"><path d="M0-3C-6-10-5-18 0-20C5-18 6-10 0-3Z"/><path d="M0-3C-6-10-5-18 0-20C5-18 6-10 0-3Z" transform="rotate(72)"/><path d="M0-3C-6-10-5-18 0-20C5-18 6-10 0-3Z" transform="rotate(144)"/><path d="M0-3C-6-10-5-18 0-20C5-18 6-10 0-3Z" transform="rotate(216)"/><path d="M0-3C-6-10-5-18 0-20C5-18 6-10 0-3Z" transform="rotate(288)"/></g>
 </defs></svg>
 
-<div id="stage"><div class="frame">
+<div id="stage">
  <div id="scene">
-  <div class="ly" id="langit" data-a="langit"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><g fill="#fff" opacity=".75"><ellipse cx="170" cy="450" rx="170" ry="30"/><ellipse cx="300" cy="476" rx="120" ry="22"/><ellipse cx="800" cy="520" rx="190" ry="32"/><ellipse cx="670" cy="548" rx="110" ry="20"/></g></svg></div>
+  <div class="ly" id="langit"><i data-a="langit"></i></div>
   <div class="alas"></div>
-
-  <div class="ly" id="gunung" data-a="gunung" data-k=".05"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><defs><path id="mp2" d="M80 860L330 520L410 580L560 340L640 420L720 430L790 520L940 860Z"/><path id="mp1" d="M0 900L180 700L300 760L470 590L620 750L790 650L1000 820V1040H0Z"/></defs><use href="#mp2" class="m2"/><use href="#mp2" fill="url(#hat)"/><use href="#mp1" class="m1"/><use href="#mp1" fill="url(#hat)"/></svg></div>
-
-  <div class="ly" id="desa" data-a="desa" data-k=".09"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><defs><g id="h"><path d="M0 44L34 0L68 44Z"/><rect x="8" y="44" width="52" height="40"/></g></defs><g transform="translate(0 -200)"><g class="dsa"><rect x="0" y="1010" width="1000" height="250"/><use href="#h" transform="translate(70 930)"/><use href="#h" transform="translate(190 965) scale(.8)"/><use href="#h" transform="translate(300 940)"/><use href="#h" transform="translate(640 945)"/><use href="#h" transform="translate(760 930) scale(1.1)"/><use href="#h" transform="translate(880 960) scale(.85)"/><use href="#h" transform="translate(420 985) scale(.7)"/><use href="#h" transform="translate(540 990) scale(.7)"/></g><rect y="930" width="1000" height="330" fill="url(#hat2)"/></g></svg></div>
-
-  <div class="ly" id="pura" data-a="pura" data-k=".14"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><defs><g id="pg"><rect x="300" y="1150" width="400" height="44"/><rect x="360" y="1080" width="280" height="72"/><rect x="395" y="1010" width="210" height="72"/><rect x="425" y="950" width="150" height="62"/><rect x="450" y="900" width="100" height="52"/><path d="M468 902L500 790L532 902Z"/><path d="M425 950l8-26 8 26zM559 950l8-26 8 26zM395 1010l8-24 8 24zM589 1010l8-24 8 24zM360 1080l8-22 8 22zM624 1080l8-22 8 22z"/><rect x="225" y="1090" width="90" height="60"/><rect x="245" y="1040" width="50" height="52"/><path d="M247 1042L270 985L293 1042Z"/><rect x="685" y="1090" width="90" height="60"/><rect x="705" y="1040" width="50" height="52"/><path d="M707 1042L730 985L753 1042Z"/></g></defs><g transform="translate(0 -200)"><use href="#pg" class="pr"/><use href="#pg" fill="url(#hat2)"/><path class="pr2" d="M474 1152V1105a26 26 0 0 1 52 0V1152Z"/></g></svg></div>
-
-  <div class="ly" id="pohon" data-a="pohon" data-k=".2"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><g transform="translate(0 -200)">
-   <g class="gy tp2b" data-f="330,1225,75,30,32,1.1" style="animation-delay:-1s"></g><g class="gy tp2" data-f="210,1180,95,36,31,1.1" style="animation-delay:-3s"></g>
-   <g class="gy tp2b" data-f="670,1225,75,30,34,1.1" style="animation-delay:-2s"></g><g class="gy tp2" data-f="790,1180,95,36,33,1.1" style="animation-delay:-4s"></g>
-   <g class="gy tp1b" data-f="110,980,140,60,12,1.3" style="animation-delay:-2s"></g><g class="gy tp1" data-f="60,780,150,60,11,1.3" style="animation-delay:-4s;animation-duration:7s"></g><g class="gy tp1" data-f="20,1150,160,60,13,1.3" style="animation-delay:-1s"></g>
-   <g class="gy tp1" data-f="890,1000,140,60,22,1.3" style="animation-delay:-3s"></g><g class="gy tp1b" data-f="950,820,150,60,21,1.3" style="animation-delay:-5s;animation-duration:7s"></g><g class="gy tp1b" data-f="990,1160,160,60,23,1.3" style="animation-delay:-2s"></g>
-  </g></svg></div>
-
-  <div class="ly" id="air" data-a="air" data-k=".28"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><g transform="translate(0 -200)"><path class="land" d="M0 1190C250 1170 400 1200 500 1185C620 1170 800 1190 1000 1180V1600H0Z"/><path class="aw" d="M470 1190C455 1300 330 1330 260 1450C230 1500 200 1560 190 1600H830C820 1550 790 1490 740 1440C670 1340 560 1300 530 1190Z"/><path fill="#fff" opacity=".6" d="M490 1200C480 1300 430 1360 400 1440C470 1380 520 1300 510 1200Z"/><g stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"><path d="M330 1500H420M560 1380H640M600 1550H720M380 1420H440"/></g></g></svg></div>
-
-  <div class="ly" id="depan" data-a="depan" data-k=".4"><svg viewBox="0 0 1000 1400" preserveAspectRatio="xMidYMax slice"><g transform="translate(0 -200)">
-   <g class="gy bg1" data-f="40,1520,170,55,41,1.8" style="--a:2.6deg"></g><g class="gy bg1" data-f="960,1520,170,55,43,1.8" style="--a:2.6deg;animation-delay:-3s"></g>
-   <g class="gy bg2" data-f="150,1590,130,45,42,2" style="--a:3deg;animation-delay:-2s"></g><g class="gy bg2" data-f="850,1590,130,45,44,2" style="--a:3deg;animation-delay:-4s"></g>
-   <use href="#orc" transform="translate(100 1440) scale(1.5)"/><use href="#orc" transform="translate(225 1520) scale(1.2)"/><use href="#orc" transform="translate(70 1550) scale(1.3)"/>
-   <use href="#orc" transform="translate(900 1440) scale(1.5)"/><use href="#orc" transform="translate(775 1520) scale(1.2)"/><use href="#orc" transform="translate(930 1550) scale(1.3)"/>
-  </g></svg></div>
+  <div class="ly" id="gunung" data-k="0.03"><i data-a="gunung"></i></div>
+  <div class="ly" id="desa" data-k="0.05"><i data-a="desa"></i></div>
+  <div class="ly" id="pura" data-k="0.07"><i data-a="pura"></i></div>
+  <div class="ly" id="pohonL" data-k="0.1"><i data-a="pohon-kiri"></i></div>
+  <div class="ly" id="pohonR" data-k="0.1"><i data-a="pohon-kanan"></i></div>
+  <div class="ly" id="air" data-k="0.03"><i data-a="air"></i></div>
+  <div class="ly" id="depan" data-k="0.04"><i data-a="depan"></i></div>
  </div>
 
  <div id="judul">
   <div class="r sm shine">Pawiwahan</div>
-  <h1 class="r nm shine" data-o="10">Widhyaadnyana</h1>
-  <div class="r nm amp" data-o="25">&amp;</div>
-  <h1 class="r nm shine" data-o="30">Elita</h1>
-  <div class="r" data-o="40" style="margin-top:8px;color:var(--ink)">Rabu, 30 Desember 2026</div>
- </div>
-
- <div class="glow"></div>
- <div id="pintu"><div class="daun kiri" data-a="pintu-kiri"></div><div class="daun kanan" data-a="pintu-kanan"></div><div class="kusen"></div></div>
-
- <div id="cover">
-  <div class="r sm shine">Undangan Pawiwahan</div>
-  <div class="r nm shine" data-o="20">Widhyaadnyana &amp; Elita</div>
+  <div class="nama"><h1 class="r nm shine" data-o="10">Widhyaadnyana</h1><div class="r nm amp" data-o="25">&amp;</div><h1 class="r nm shine" data-o="30">Elita</h1></div>
   <div class="r" data-o="40">Rabu, 30 Desember 2026</div>
-  <div class="r sm" style="margin-top:26px" data-o="60">Kepada Yth.</div>
-  <div class="r nm2 tamu" data-o="70"></div>
-  <button id="buka" class="btn">Buka Undangan</button>
+  <div class="r sm untuk" data-o="55">Undangan untuk</div>
+  <div class="r nm2 tamu" data-o="65"></div>
  </div>
-</div></div>
+
+ <div id="pintu"><div class="gerbang"><div class="lubang"><div class="daun kiri"></div><div class="daun kanan"></div></div><img class="gapura" src="assets/gapura.webp" alt=""></div></div>
+ <div id="cover"><button id="buka" class="btn">Buka Undangan</button></div>
+</div>
 
 <nav id="tab"><a data-t="beranda">Beranda</a><a data-t="mempelai">Mempelai</a><a data-t="acara">Acara</a><a data-t="ucapan">Ucapan</a></nav>
 <button id="mus" title="Musik">♪</button>
@@ -212,13 +185,13 @@ textarea{resize:vertical;min-height:84px}
   <p class="up k" style="margin-bottom:14px">Kepada Yth. <b class="tamu" style="color:var(--ink)"></b></p>
   <p class="up k">Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada Upacara Pawiwahan putra-putri kami.</p>
   <svg class="orn up" viewBox="0 0 200 24"><path d="M0 12H80M120 12H200" stroke="#b99555" stroke-width="1"/><use href="#jepun" transform="translate(100 13) scale(.8)"/></svg>
-  <p class="up k" style="font-style:italic">“Wahai pasangan suami istri, semoga kalian tetap bersatu dan tidak pernah terpisahkan.”<br><small>Reg Veda X.85.42 (terjemahan bebas)</small></p>
+  <p class="up k" style="font-style:italic">“Wahai pasangan suami istri, semoga kalian tetap bersatu dan tidak pernah terpisahkan.”<br><small>Reg Veda X.85.42</small></p>
 </section>
 
 <section class="p" id="mempelai" data-tab="mempelai">
   <div class="r lb">Mempelai</div>
   <div class="mono up"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="50"/><text x="60" y="78" text-anchor="middle">W</text></svg></div>
-  <div class="r nm d">Ida Bagus Widhyaadnyana, S.E., M.M.</div>
+  <div class="r nm d">Ida Bagus Widhyaadnyana, S.E., M.M.</div>
   <p class="up k" style="margin-top:8px">Putra dari Ida Pedanda Putra Pemayun<br>dan Alm. Ida Ayu Putri Setiawati, S.Sos</p>
   <svg class="orn up" viewBox="0 0 200 24"><path d="M0 12H80M120 12H200" stroke="#b99555" stroke-width="1"/><use href="#jepun" transform="translate(100 13) scale(.8)"/></svg>
   <div class="mono up"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="50"/><text x="60" y="78" text-anchor="middle">E</text></svg></div>
@@ -232,7 +205,7 @@ textarea{resize:vertical;min-height:84px}
     <div class="nm" style="font-size:2.2rem">Rabu, 30 Desember 2026</div>
     <p>Pukul 10.00 WITA – selesai</p>
     <p class="k" style="margin:10px 0 20px">Jl. Raya Buduk No.38, Buduk, Kec. Mengwi,<br>Kabupaten Badung, Bali 80351</p>
-    <div class="bs"><a id="maps" class="btn g" target="_blank" rel="noopener">Lihat Lokasi</a><a id="kal" class="btn g" target="_blank" rel="noopener">Simpan Tanggal</a></div>
+    <div class="bs"><a id="maps" class="btn" target="_blank" rel="noopener">Lihat Lokasi</a><a id="kal" class="btn" target="_blank" rel="noopener">Simpan Tanggal</a></div>
   </div>
   <div class="cd up"><div><b id="c0">00</b><small>Hari</small></div><div><b id="c1">00</b><small>Jam</small></div><div><b id="c2">00</b><small>Menit</small></div><div><b id="c3">00</b><small>Detik</small></div></div>
 </section>
@@ -245,7 +218,7 @@ textarea{resize:vertical;min-height:84px}
     <div class="rd"><label><input type="radio" name="hadir" value="Hadir" checked> Hadir</label><label><input type="radio" name="hadir" value="Berhalangan"> Berhalangan</label></div>
     <select name="jumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option></select>
     <textarea name="ucapan" placeholder="Ucapan dan doa" required maxlength="500"></textarea>
-    <button class="btn g" style="align-self:center">Kirim</button>
+    <button class="btn" style="align-self:center">Kirim</button>
     <div id="pesan"></div>
   </form>
   <div id="daftar"></div>
@@ -279,21 +252,10 @@ $("[name=nama]").value=tamu;
 $("#maps").href=MAPS;
 $("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pawiwahan Widhyaadnyana & Elita")+"&dates=20261230T020000Z/20261230T060000Z&location="+encodeURIComponent("Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351");
 
-// daun-daun dibuat otomatis, digoyang lewat CSS
-function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
-$$("g[data-f]").forEach(g=>{const[cx,cy,r,n,seed,u]=g.dataset.f.split(",").map(Number),R=rnd(seed);
- for(let i=0;i<n;i++){const a=R()*6.283,d=Math.sqrt(R())*r,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.9;
-  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
-  p.setAttribute("d","M0 0C9-9 9-24 0-38C-9-24-9-9 0 0Z");
-  p.setAttribute("transform","translate("+x.toFixed(0)+" "+y.toFixed(0)+") rotate("+(R()*360).toFixed(0)+") scale("+(u*(.7+R()*.8)).toFixed(2)+")");
-  p.setAttribute("fill-opacity",(.65+R()*.35).toFixed(2));g.append(p)}});
-
-// daun pintu kayu berukir
-const DOOR='<svg viewBox="0 0 250 1000" preserveAspectRatio="none" fill="none" stroke="#a9c3ea" stroke-opacity=".55" stroke-width="2"><rect x="12" y="12" width="226" height="976" rx="4"/><path d="M34 960V280C34 160 84 96 125 96C166 96 216 160 216 280V960Z"/><path d="M52 940V290C52 185 92 130 125 130C158 130 198 185 198 290V940Z" stroke-opacity=".35"/><circle cx="125" cy="560" r="58"/><circle cx="125" cy="560" r="44" stroke-opacity=".35"/><path d="M125 502V618M67 560H183M84 519L166 601M166 519L84 601" stroke-opacity=".4"/><path d="M125 300C150 330 150 360 125 380C100 360 100 330 125 300Z"/><path d="M125 760C150 790 150 820 125 840C100 820 100 790 125 760Z"/><circle cx="125" cy="560" r="6" fill="#e2c57d" stroke="none"/><circle cx="231" cy="520" r="9" stroke="#e2c57d" stroke-opacity=".9" stroke-width="3"/></svg>';
-$$(".daun").forEach(d=>d.insertAdjacentHTML("afterbegin",DOOR));
-
-// aset buatan sendiri menggantikan gambar bawaan
-$$("[data-a]").forEach(e=>{const i=new Image();i.onload=()=>{e.style.backgroundImage="url("+i.src+")";e.classList.add("img")};i.src="assets/"+e.dataset.a+".webp"});
+// pemandangan: versi HP (tegak) atau PC (lebar)
+const lebar=matchMedia("(min-aspect-ratio:1/1)");
+function muatGambar(){const v=lebar.matches?"pc":"hp";$$("[data-a]").forEach(e=>e.style.backgroundImage="url(assets/view/"+e.dataset.a+"-"+v+".webp)")}
+lebar.addEventListener("change",muatGambar);muatGambar();
 
 // teks muncul huruf demi huruf
 $$(".r").forEach(el=>{const t=el.textContent;el.textContent="";let n=+(el.dataset.o||0);
@@ -301,7 +263,6 @@ $$(".r").forEach(el=>{const t=el.textContent;el.textContent="";let n=+(el.datase
   [...kata].forEach(c=>{const s=document.createElement("span");s.className="h";s.style.setProperty("--i",n++);s.textContent=c;w.append(s)});el.append(w)})});
 const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.25,rootMargin:"0px 0px -6% 0px"});
 $$("#sesi .r,#sesi .up,#sesi .gr").forEach(e=>io.observe(e));
-setTimeout(()=>$$("#cover .r").forEach(e=>e.classList.add("on")),350);
 
 // musik
 const au=new Audio("assets/musik.mp3");au.loop=true;au.onerror=()=>{const m=$("#mus");if(m)m.remove()};
@@ -310,8 +271,8 @@ $("#mus").onclick=()=>{au.paused?au.play():au.pause()};
 // buka undangan
 let selesai=false;
 $("#buka").onclick=()=>{const b=document.body;b.classList.add("buka");au.play().catch(()=>{});
- setTimeout(()=>$$("#judul .r").forEach(e=>e.classList.add("on")),3400);
- setTimeout(()=>{selesai=true;b.classList.add("selesai");b.classList.remove("kunci");scrollTo(0,0);$("#pintu").style.display="none"},4600)};
+ setTimeout(()=>$$("#judul .r").forEach(e=>e.classList.add("on")),3600);
+ setTimeout(()=>{selesai=true;b.classList.add("selesai");b.classList.remove("kunci");scrollTo(0,0);$("#pintu").style.display="none"},4800)};
 
 // tab navigasi
 const secs=$$("[data-tab]"),tabs=$$("#tab a");
@@ -320,10 +281,10 @@ function aktif(){let cur="beranda";secs.forEach(s=>{if(s.getBoundingClientRect()
 addEventListener("scroll",aktif,{passive:true});aktif();
 
 // paralaks lembut
-const L=$$(".ly[data-k]"),J=$("#judul"),mq=matchMedia("(min-width:900px)");let cy=0;
-(function tick(){if(selesai){const s=scrollY,m=mq.matches?Math.min(s*.12,160):Math.min(s,innerHeight*1.2);cy+=(m-cy)*.08;
- L.forEach(l=>l.style.transform="translate3d(0,"+(-cy*l.dataset.k).toFixed(1)+"px,0)");
- if(mq.matches){J.style.opacity=1;J.style.transform=""}else{J.style.opacity=Math.max(0,1-s/(innerHeight*.5));J.style.transform="translateY("+(-s*.25).toFixed(1)+"px)"}}
+const L=$$(".ly[data-k]"),J=$("#judul");let cy=0;
+(function tick(){if(selesai){const s=scrollY;cy+=(Math.min(s,innerHeight)-cy)*.08;
+ L.forEach(l=>l.style.transform="translate3d(0,"+(-cy*l.dataset.k*.5).toFixed(1)+"px,0)");
+ J.style.opacity=Math.max(0,1-s/(innerHeight*.45));J.style.transform="translateY("+(-s*.3).toFixed(1)+"px)"}
  requestAnimationFrame(tick)})();
 
 // hitung mundur
@@ -350,7 +311,7 @@ function render(a){const w=$("#daftar");w.textContent="";
    ak.append(tombol("Ubah",()=>{const ta=document.createElement("textarea");ta.value=x.ucapan;ta.maxLength=500;
      const bw=document.createElement("div");bw.className="bw";
      bw.append(tombol("Simpan",async()=>{await aksi({aksi:"ubah",id:x.id,token:milik[x.id],ucapan:ta.value});muat()}),tombol("Batal",muat));
-     bw.querySelectorAll("button").forEach(b=>b.className="btn g");p.replaceWith(ta);ak.replaceWith(bw)}),
+     bw.querySelectorAll("button").forEach(b=>b.className="btn");p.replaceWith(ta);ak.replaceWith(bw)}),
     tombol("Hapus",async()=>{if(confirm("Hapus ucapan ini?")){await aksi({aksi:"hapus",id:x.id,token:milik[x.id]});delete milik[x.id];simpanM();muat()}}));
    el.append(ak)}
   w.append(el)})}
