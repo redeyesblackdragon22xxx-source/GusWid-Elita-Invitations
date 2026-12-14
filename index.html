@@ -23,7 +23,7 @@ a{color:inherit}
 #pura i{background-size:contain}
 .ly:not(#langit){inset:auto;left:50%;bottom:0;width:var(--cw,100%);height:var(--ch,100%);margin-left:calc(var(--cw,100%)/-2)}
 .ly:not(#langit) i{background-size:100% 100%}
-#pura.ly i{background-size:contain}
+#pura.ly i{background-size:var(--pb,contain)}
 #depan.ly{inset:0;width:auto;height:auto;margin:0}
 #langit{opacity:1;transform:none}
 .buka .ly{opacity:1;transform:translate3d(0,0,0)}
@@ -304,12 +304,13 @@ $("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text
 // pemandangan: versi HP (tegak) atau PC (lebar)
 const lebar=matchMedia("(min-aspect-ratio:1/1)");
 const decode=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})};
-let RASIO=0;
+let RASIO=0,PR=0;
 function atur(){if(!RASIO)return;const w=innerWidth,h=innerHeight,k=(w/h)/RASIO,L=1.3;let cw=w,ch=h;
  if(k>L)ch=w/(RASIO*L);else if(k<1/L)cw=h*RASIO/L;
- const st=document.documentElement.style;st.setProperty("--cw",cw+"px");st.setProperty("--ch",ch+"px")}
+ const st=document.documentElement.style;st.setProperty("--cw",cw+"px");st.setProperty("--ch",ch+"px");
+ if(PR)st.setProperty("--pb",(Math.min(1,PR/RASIO)*100).toFixed(2)+"% "+(Math.min(1,RASIO/PR)*100).toFixed(2)+"%")}
 addEventListener("resize",atur);
-function muatGambar(){const v=lebar.matches?"pc":"hp";return Promise.all($$("[data-a]").map(e=>{const src="assets/view/"+e.dataset.a+"-"+v+".webp"+V;e.style.backgroundImage="url("+src+")";const i=new Image();i.src=src;return i.decode().then(()=>{if(e.dataset.a=="gunung"){RASIO=i.naturalWidth/i.naturalHeight;atur()}}).catch(()=>{})}))}
+function muatGambar(){const v=lebar.matches?"pc":"hp";return Promise.all($$("[data-a]").map(e=>{const src="assets/view/"+e.dataset.a+"-"+v+".webp"+V;e.style.backgroundImage="url("+src+")";const i=new Image();i.src=src;return i.decode().then(()=>{if(e.dataset.a=="gunung"){RASIO=i.naturalWidth/i.naturalHeight;atur()}if(e.dataset.a=="pura"){PR=i.naturalWidth/i.naturalHeight;atur()}}).catch(()=>{})}))}
 lebar.addEventListener("change",muatGambar);
 const siap=Promise.race([
  Promise.all([muatGambar(),decode("assets/pintu-kiri.webp"+V),decode("assets/pintu-kanan.webp"+V),...$$("#stage img").map(i=>i.decode().catch(()=>{}))]),
