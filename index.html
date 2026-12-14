@@ -26,12 +26,15 @@ a{color:inherit}
 #pura.ly i{background-size:var(--pb,contain)}
 #air i{inset:auto calc(var(--air-lebar,3%)*-1) 0;height:calc(100% + var(--air-naik,4%))}
 #depan.ly{inset:0;width:auto;height:auto;margin:0}
-/* pohon menempel ke tepi layar, bukan ke tepi layer yang terpotong */
-#pohonL.ly,#pohonR.ly{--ps:.7}   /* iPad / layar lebar, sebelumnya 1 */
+/* pohon: ukuran mengikuti lebar layar, menempel di pojok bawah */
+:root{--pw:.5}   /* iPad & layar lebar: 0.5 = lebar pohon setengah lebar layar */
+#pohonL.ly,#pohonR.ly{width:calc(100vw*var(--pw));height:auto;aspect-ratio:var(--ra,1.5);margin-left:0}
+#pohonL.ly{left:0}
+#pohonR.ly{left:auto;right:0}
 
+/* iPhone (layar sangat tegak) */
 @media (max-aspect-ratio:3/5){
- :root{--air-naik:14%}
- #pohonL.ly,#pohonR.ly{--ps:.95}  /* iPhone, sebelumnya 1.3 */
+ :root{--pw:1.1;--air-naik:14%}
 }
 
 /* iPhone (layar sangat tegak): air naik, pohon diperbesar */
