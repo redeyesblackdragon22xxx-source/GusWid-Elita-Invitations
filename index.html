@@ -334,11 +334,12 @@ $("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text
 
 // pemandangan: aset HP (tegak) atau PC (lebar) dipilih dari rasio layar
 const BATAS_PC=0.72;   // lebar/tinggi layar >= angka ini → pakai aset PC
-const pilih=()=>innerWidth/innerHeight>=BATAS_PC?"pc":"hp";
+const ST=$("#stage");
+const pilih=()=>ST.clientWidth/ST.clientHeight>=BATAS_PC?"pc":"hp";
 let set=pilih();
 const decode=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})};
 let RASIO=0,PR=0;
-function atur(){if(!RASIO)return;const w=innerWidth,h=innerHeight,k=(w/h)/RASIO,L=1.04;let cw=w,ch=h;
+function atur(){if(!RASIO)return;const w=ST.clientWidth,h=ST.clientHeight,k=(w/h)/RASIO,L=1.04;let cw=w,ch=h;
  if(k>L)ch=w/(RASIO*L);else if(k<1/L)cw=h*RASIO/L;
  const st=document.documentElement.style;st.setProperty("--cw",cw+"px");st.setProperty("--ch",ch+"px");st.setProperty("--pr",RASIO);
  if(PR)st.setProperty("--pb",(Math.min(1,PR/RASIO)*100).toFixed(2)+"% "+(Math.min(1,RASIO/PR)*100).toFixed(2)+"%")}
