@@ -41,7 +41,11 @@ a{color:inherit}
 
 /* iPad tegak: lebih kecil + lebih keluar */
 @media (min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){
- :root{--pz:1.1;--gx:-5%;--gy:-5%}
+ :root{--pz:0.95;--gx:-4%;--gy:-4%}
+}
+/* iPad mendatar (rasio sekitar 4:3) */
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:7/5){
+ :root{--pz:1.0;--gx:-3%;--gy:-5%}
 }
 /* PC / layar lebar: tetap seperti semula, jangan diubah */
 @media (min-aspect-ratio:1/1){
