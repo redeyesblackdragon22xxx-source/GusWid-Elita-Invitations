@@ -390,13 +390,6 @@ let selesai=false;
 $("#buka").onclick=async()=>{
  const b=document.body,tbl=$("#buka");
  au.play().catch(()=>{});
- document.documentElement.requestFullscreen?.()?.catch(()=>{});
-// ketuk untuk membuka
-history.scrollRestoration="manual";
-let selesai=false;
-$("#buka").onclick=async()=>{
- const b=document.body,tbl=$("#buka");
- au.play().catch(()=>{});
  tbl.disabled=true;tbl.style.cursor="progress";
  await siap;
  requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("buka")));
