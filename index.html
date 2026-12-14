@@ -110,19 +110,15 @@ a{color:inherit}
 .btn:hover{background:var(--blue)}
 
 /* NAVIGASI */
-#tab{left:0;right:0;bottom:0;transform:none;opacity:1;border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(255,253,249,0);border-top:1px solid transparent;box-shadow:none;transition:background-color 1s,border-color 1s}
-#tab a{opacity:0;transition:opacity 1s,background .3s,color .3s}
- .selesai #tab{transform:none;background:#fffdf9;border-top-color:var(--gold)}
- .selesai #tab a{opacity:1}
-#tab a{padding:9px 15px;border-radius:30px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
-#tab a.on{background:var(--ink);color:#fff}
-#mus{position:fixed;top:16px;right:16px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:#fffdf9;cursor:pointer;display:none;place-items:center}
-.selesai #mus{display:grid}
-#mus svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#mus .x,#mus.mati .w{display:none}
-#mus.mati .x{display:inline}
-#mus.mati{background:var(--ink)}
-#mus.mati svg{stroke:#fff}
+#tab{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:space-around;
+ padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+ background:#7f9cc8;border-top:1px solid #7f9cc8;
+ pointer-events:none;transition:background-color 1.2s ease,border-color 1.2s ease}
+#tab a{padding:9px 15px;border-radius:30px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;cursor:pointer;
+ opacity:0;transition:opacity 1.2s ease,background .3s,color .3s}
+.selesai #tab{background:#fffdf9;border-top-color:var(--gold);pointer-events:auto}
+.selesai #tab a{opacity:1;color:var(--ink)}
+.selesai #tab a.on{background:var(--ink);color:#fff}
 
 /* ISI */
 main{position:relative;z-index:2;width:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
@@ -173,29 +169,8 @@ textarea{resize:vertical;min-height:84px}
 .r.on .h{opacity:1;transform:none}
 
 /* HP */
-@media (max-aspect-ratio:1/1){
-#tab{
-  left:0; right:0; bottom:0;
-  background:#7f9cc8;              /* sama dengan ujung bawah gradient #stage */
-  padding-bottom:env(safe-area-inset-bottom);
-  transition:none;                 /* hapus transisi background */
-}
-#tab a{
-  color:#fff;
-  opacity:0;
-  transition:opacity 1s;           /* hanya tulisan yang fade-in */
-}
-.selesai #tab a{opacity:1}
- .pj{width:min(42vw,300px);bottom:-4px}
- .pj.ki{left:-4px}.pj.ka{right:-4px}
- .pj-pintu{display:block;position:absolute;bottom:-4px;width:54vw;z-index:3;pointer-events:none;transition:transform 2s ease,opacity 1.4s ease;filter:drop-shadow(0 0 2px rgba(8,22,55,.95)) drop-shadow(0 0 1px rgba(8,22,55,.9)) drop-shadow(0 8px 14px rgba(8,22,55,.6))}
- .pj-pintu.ki{left:calc(-8vw - 6px)}.pj-pintu.ka{right:calc(-8vw - 6px)}
- .buka .pj-pintu.ki{transform:translate(-45%,25%);opacity:0}
- .buka .pj-pintu.ka{transform:translate(45%,25%);opacity:0}
- .daun::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(transparent,rgba(14,36,80,.62));z-index:1}
- #hint{bottom:70px}
- section.p:last-child{padding-bottom:140px}
-}
+#tab a{padding:9px 12px;letter-spacing:.1em}
+
 /* PC */
 @media (min-aspect-ratio:1/1){
  #judul{top:3.5svh;left:18%;right:18%}
@@ -268,6 +243,7 @@ textarea{resize:vertical;min-height:84px}
 </div>
 
 <nav id="tab"><a data-t="beranda">Beranda</a><a data-t="mempelai">Mempelai</a><a data-t="acara">Acara</a><a data-t="ucapan">Ucapan</a></nav>
+<div id="atas"></div>
 <button id="mus" title="Matikan musik" aria-label="Matikan musik"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <main>
@@ -404,6 +380,7 @@ $("#buka").onclick=async()=>{
 };
 
 // tab navigasi
+
 const secs=$$("[data-tab]"),tabs=$$("#tab a");
 tabs.forEach(a=>a.onclick=()=>{const id=a.dataset.t;if(id=="beranda")scrollTo({top:0,behavior:"smooth"});else document.getElementById(id).scrollIntoView({behavior:"smooth"})});
 function aktif(){let cur="beranda";secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.dataset.tab});tabs.forEach(a=>a.classList.toggle("on",a.dataset.t==cur))}
