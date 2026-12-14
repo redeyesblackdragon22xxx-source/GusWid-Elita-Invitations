@@ -26,16 +26,29 @@ a{color:inherit}
 #pura.ly i{background-size:var(--pb,contain)}
 #air i{inset:auto calc(var(--air-lebar,3%)*-1) 0;height:calc(100% + var(--air-naik,4%))}
 #depan.ly{inset:0;width:auto;height:auto;margin:0}
-#pohonL.ly,#pohonR.ly{width:calc(100vw*var(--pw));height:auto;aspect-ratio:var(--ra,1.5);margin-left:0}
-#pohonL.ly{left:0}
-#pohonR.ly{left:auto;right:0}
+
+/* POHON: tinggi mengikuti layar, menempel di tepi, bawah keluar layar */
+:root{--pz:1.3;--gx:-2%;--gy:-6%}
+#pohonL.ly,#pohonR.ly{left:0;right:0;top:0;bottom:0;width:auto;height:auto;margin:0}
+#pohonL.ly i,#pohonR.ly i{
+ inset:auto;bottom:var(--gy);
+ height:calc(100% * var(--pz));
+ width:calc(100% * var(--pz) * var(--pr,.5));
+ background-size:100% 100%;
+}
+#pohonL.ly i{left:var(--gx);right:auto;transform-origin:0 100%}
+#pohonR.ly i{right:var(--gx);left:auto;transform-origin:100% 100%}
+@media (max-aspect-ratio:3/5){
+ :root{--air-naik:14%}
+}
+
 #langit{opacity:1;transform:none}
 .buka .ly{opacity:1;transform:translate3d(0,0,0)}
 .selesai .ly{transition:none}
 .buka #gunung{transition-delay:.5s}.buka #desa{transition-delay:.7s}.buka #pura{transition-delay:.9s}
 .buka #pohonL,.buka #pohonR{transition-delay:1.15s}.buka #air{transition-delay:1.35s}.buka #depan{transition-delay:1.6s}
-#pohonL i{inset:-14px;transform-origin:0 100%;animation:goy 6s ease-in-out infinite alternate}
-#pohonR i{inset:-14px;transform-origin:100% 100%;animation:goy 7s ease-in-out -3s infinite alternate}
+#pohonL i{animation:goy 6s ease-in-out infinite alternate}
+#pohonR i{animation:goy 7s ease-in-out -3s infinite alternate}
 .pj{position:absolute;bottom:-4px;width:min(27vw,48svh);height:auto;display:block}
 .pj.ki{left:-4px;transform-origin:0 100%;animation:goy 5s ease-in-out -1s infinite alternate}
 .pj.ka{right:-4px;transform-origin:100% 100%;animation:goy 6s ease-in-out -3s infinite alternate}
@@ -171,20 +184,6 @@ textarea{resize:vertical;min-height:84px}
  #sesi section.p{max-width:620px;padding:56px 52px;margin:0 auto 38svh;background:#fffdf9;border:1px solid var(--line);outline:1px solid rgba(185,149,85,.55);outline-offset:-10px;box-shadow:0 24px 70px rgba(20,48,92,.18)}
  #sesi section.p:last-child{margin-bottom:0}
  .kt{box-shadow:none}
-}
-/* POHON: menempel di tepi, bawah keluar layar, daun melebar ke dalam */
-:root{--pz:1.3;--gx:-2%;--gy:-6%;--air-naik:4%}
-#pohonL.ly,#pohonR.ly{left:0;right:0;top:0;bottom:0;width:auto;height:auto;margin:0}
-#pohonL.ly i,#pohonR.ly i{
- inset:auto;bottom:var(--gy);
- width:calc(100% * var(--pz));height:calc(100% * var(--pz));
- background-size:cover;
-}
-#pohonL.ly i{left:var(--gx);right:auto;background-position:left bottom;transform-origin:0 100%}
-#pohonR.ly i{right:var(--gx);left:auto;background-position:right bottom;transform-origin:100% 100%}
-
-@media (max-aspect-ratio:3/5){
- :root{--pz:1.4;--gx:-3%;--gy:-6%;--air-naik:14%}
 }
 @media (prefers-reduced-motion:reduce){.ly,.daun,.gerbang,#pintu,#scene,.up,.r .h{transition-duration:.01s!important;transition-delay:0s!important}.ly i,.daun::after{animation:none}}
 </style></head>
