@@ -326,7 +326,7 @@ const decode=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})
 let RASIO=0,PR=0;
 function atur(){if(!RASIO)return;const w=innerWidth,h=innerHeight,k=(w/h)/RASIO,L=1.04;let cw=w,ch=h;
  if(k>L)ch=w/(RASIO*L);else if(k<1/L)cw=h*RASIO/L;
- const st=document.documentElement.style;st.setProperty("--cw",cw+"px");st.setProperty("--ch",ch+"px");
+ const st=document.documentElement.style;st.setProperty("--cw",cw+"px");st.setProperty("--ch",ch+"px");st.setProperty("--pr",RASIO);
  if(PR)st.setProperty("--pb",(Math.min(1,PR/RASIO)*100).toFixed(2)+"% "+(Math.min(1,RASIO/PR)*100).toFixed(2)+"%")}
 addEventListener("resize",()=>{atur();if(pilih()!==set){set=pilih();muatGambar()}});
 function muatGambar(){const v=pilih();return Promise.all($$("[data-a]").map(e=>{const src="assets/view/"+e.dataset.a+"-"+v+".webp"+V;e.style.backgroundImage="url("+src+")";const i=new Image();i.src=src;return i.decode().then(()=>{if(e.dataset.a=="gunung"){RASIO=i.naturalWidth/i.naturalHeight;atur()}if(e.dataset.a=="pura"){PR=i.naturalWidth/i.naturalHeight;atur()}}).catch(()=>{})}))}
