@@ -28,7 +28,7 @@ a{color:inherit}
 #pohonL i{inset:-14px;transform-origin:0 100%;animation:goy 6s ease-in-out infinite alternate}
 #pohonR i{inset:-14px;transform-origin:100% 100%;animation:goy 7s ease-in-out -3s infinite alternate}
 /* bunga sudut: selalu utuh, menempel di pojok */
-.pj{position:absolute;bottom:-4px;width:min(23vw,44svh);height:auto;display:block}
+.pj{position:absolute;bottom:-4px;width:min(27vw,48svh);height:auto;display:block}
 .pj.ki{left:-4px;transform-origin:0 100%;animation:goy 5s ease-in-out -1s infinite alternate}
 .pj.ka{right:-4px;transform-origin:100% 100%;animation:goy 6s ease-in-out -3s infinite alternate}
 @keyframes goy{from{transform:rotate(-.6deg)}to{transform:rotate(.7deg)}}
@@ -49,18 +49,9 @@ a{color:inherit}
 
 /* ===== PINTU ===== */
 #pintu{position:absolute;inset:0;z-index:5;transition:opacity 1.6s 1.7s}
-.gerbang{position:absolute;left:50%;bottom:66px;width:min(112vw,calc((100svh - 120px)*.6667));aspect-ratio:1000/1500;transform:translateX(-50%);transform-origin:50% 64.5%;transition:transform 3s cubic-bezier(.55,0,.25,1) .7s;will-change:transform}
-.lubang{position:absolute;left:33.8%;right:33.8%;top:43.2%;bottom:14.13%;perspective:900px}
-.gapura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.buka .gerbang{transform:translateX(-50%) scale(5.2)}
-/* penunjuk ketuk */
-.ketuk{position:absolute;left:50%;top:65%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:grid;place-items:center;background:rgba(19,42,84,.82);border:2px solid #fff;pointer-events:none;transition:opacity .4s}
-.ketuk::before,.ketuk::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;animation:riak 2s ease-out infinite}
-.ketuk::after{animation-delay:1s}
-.ketuk svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:tekan 2s ease-in-out infinite}
-@keyframes riak{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
-@keyframes tekan{50%{transform:scale(.82) translateY(3px)}}
-.buka .ketuk{opacity:0}
+.gerbang{position:absolute;inset:0;transform-origin:50% 62%;transition:transform 3s cubic-bezier(.55,0,.25,1) .7s;will-change:transform}
+.lubang{position:absolute;inset:0;perspective:1600px}
+.gapura{display:none}
 .daun{position:absolute;top:0;bottom:0;width:50.2%;background:#16294f 0 0/100% 100% no-repeat;overflow:hidden;backface-visibility:hidden;transition:transform 2.4s cubic-bezier(.65,0,.25,1)}
 .kiri{left:0;transform-origin:left;background-image:url(assets/pintu-kiri.webp)}
 .kanan{right:0;transform-origin:right;background-image:url(assets/pintu-kanan.webp)}
@@ -69,11 +60,9 @@ a{color:inherit}
 .buka #pintu{opacity:0;pointer-events:none}
 .buka .daun::after{display:none}
 
-/* ===== SAMPUL: ketuk di mana saja untuk membuka ===== */
-#cover{position:absolute;inset:0;z-index:6;transition:opacity .5s}
+/* ===== SAMPUL: hanya tombol, pintu bersih ===== */
+#cover{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));height:auto;z-index:6;display:flex;justify-content:center;transition:opacity .7s}
 .buka #cover{opacity:0;pointer-events:none}
-#buka{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(16px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
-#buka span{display:inline-block;padding:9px 24px;border-radius:40px;background:#132a54;color:#fff;border:1px solid var(--gold2);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 20px rgba(10,25,60,.35)}
 .sm{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);--tc:var(--gold2)}
 .nm{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15}
 .nm2{font-size:1.6rem;font-weight:600;line-height:1.3}
@@ -89,7 +78,7 @@ a{color:inherit}
 #tab a{padding:9px 15px;border-radius:30px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
 #tab a.on{background:var(--ink);color:#fff}
 #mus{position:fixed;top:16px;right:16px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer;display:none}
-
+.selesai #mus{display:block}
 
 /* ===== ISI ===== */
 main{position:relative;z-index:2;margin-left:0;width:100%;pointer-events:none;opacity:0;transition:opacity 1.2s}
@@ -143,22 +132,19 @@ p.k{color:#233a66}
 #tab a.on{color:#fff}
 #hint{color:var(--ink);font-weight:700;letter-spacing:.2em;bottom:84px;text-shadow:0 0 10px #fff,0 0 6px #fff,0 0 3px #fff;animation:none}
 #hint span{display:inline-block;padding:4px 20px 6px;background:rgba(255,253,249,.94);border:1px solid var(--gold);border-radius:30px;text-shadow:none;animation:mel 2.4s ease-in-out infinite}
-#mus{display:flex;align-items:center;gap:7px;width:auto;height:40px;padding:0 14px 0 11px;border-radius:40px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 14px rgba(10,25,60,.25);border-color:var(--gold);background:#fffdf9}
-
+#mus{place-items:center;border-color:var(--gold);background:#fffdf9}
+.selesai #mus{display:grid}
 #mus svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #mus .x,#mus.mati .w{display:none}
 #mus.mati .x{display:inline}
 #mus.mati{background:var(--ink)}
 #mus.mati svg{stroke:#fff}
-#mus.mati{color:#fff}
 @media (max-aspect-ratio:1/1){
  /* HP: menu jadi bilah rata bawah, bunga duduk di atasnya (tidak tertutup) */
  #tab{left:0;right:0;bottom:0;transform:translateY(100%);border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--gold)}
  .selesai #tab{transform:none}
- .pj{width:44vw;bottom:calc(52px + env(safe-area-inset-bottom))}
+ .pj{width:46vw;bottom:calc(52px + env(safe-area-inset-bottom))}
  #hint{bottom:70px}
- #judul{top:max(8svh,66px)}
- #tab a{padding:9px 10px;letter-spacing:.08em}
  section.p:last-child{padding-bottom:140px}
 }
 @media (min-aspect-ratio:1/1){#sesi section.p{background:#fffdf9}}
@@ -177,7 +163,11 @@ p.k{color:#233a66}
  #judul .nama h1{font-size:min(5vw,9svh);white-space:nowrap}
  #judul .amp{font-size:min(3.6vw,6svh)}
  #judul .untuk{margin-top:1svh}
- .gerbang{bottom:62px;width:auto;height:calc(100svh - 70px)}
+ .gerbang{inset:auto;left:50%;bottom:74px;height:calc(100svh - 94px);aspect-ratio:1000/1670;transform:translateX(-50%);}
+ .gapura{display:block;position:absolute;inset:0;width:100%;height:100%}
+ .lubang{left:29.1%;top:37.8%;width:41.8%;height:53.8%;inset:37.8% 29.1% 8.4% 29.1%;width:auto;height:auto}
+ .buka .gerbang{transform:translateX(-50%) scale(4.6)}
+ #cover{bottom:18px}
  #sesi{background:none;padding:0 24px}
  section.p{max-width:620px;padding:56px 52px;margin:0 auto 38svh;background:rgba(255,255,255,.95);border:1px solid var(--line);outline:1px solid rgba(185,149,85,.55);outline-offset:-10px;box-shadow:0 24px 70px rgba(20,48,92,.18)}
  section.p:last-child{margin-bottom:0;padding-bottom:56px}
@@ -213,12 +203,12 @@ p.k{color:#233a66}
   <div class="r nm2 tamu" data-o="65"></div>
  </div>
 
- <div id="pintu"><div class="gerbang"><div class="lubang"><div class="daun kiri"></div><div class="daun kanan"></div></div><img class="gapura" src="assets/gapura.webp" alt="Kori dengan hiasan pernikahan"><div class="ketuk"><svg viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 013 0V10m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v5c0 4-2.5 6.5-6 6.5-2.5 0-4-1-5.500-3.500L3.500 14c-.8-1.500 1-2.800 2.300-1.500L9 15.500z"/></svg></div></div></div>
- <div id="cover"><button id="buka" aria-label="Buka undangan"><span>Ketuk pintu untuk membuka</span></button></div>
+ <div id="pintu"><div class="gerbang"><div class="lubang"><div class="daun kiri"></div><div class="daun kanan"></div></div><img class="gapura" src="assets/gapura.webp" alt=""></div></div>
+ <div id="cover"><button id="buka" class="btn">Buka Undangan</button></div>
 </div>
 
 <nav id="tab"><a data-t="beranda">Beranda</a><a data-t="mempelai">Mempelai</a><a data-t="acara">Acara</a><a data-t="ucapan">Ucapan</a></nav>
-<button id="mus" title="Matikan musik" aria-label="Matikan musik"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Musik nyala</span></button>
+<button id="mus" title="Matikan musik" aria-label="Matikan musik"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <main>
 <div id="hero" data-tab="beranda"><div id="hint"><span>Yuk, intip undangannya ↓</span></div></div>
@@ -308,18 +298,15 @@ $$(".r").forEach(el=>{const t=el.textContent;el.textContent="";let n=+(el.datase
 const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.25,rootMargin:"0px 0px -6% 0px"});
 $$("#sesi .r,#sesi .up,#sesi .gr").forEach(e=>io.observe(e));
 
-// musik: tombol selalu berubah sesuai pilihan tamu
-const au=new Audio("assets/musik.mp3");au.loop=true;au.volume=.8;
-let bunyi=true;
-function ikon(){const m=$("#mus"),t=bunyi?"Musik nyala":"Musik mati";m.classList.toggle("mati",!bunyi);m.querySelector("span").textContent=t;m.setAttribute("aria-pressed",!bunyi)}
-function putar(){au.muted=false;au.play().catch(()=>{bunyi=false;ikon()})}
-$("#mus").onclick=()=>{bunyi=!bunyi;ikon();if(bunyi)putar();else{au.muted=true;au.pause()}};
-let tadi=false;document.addEventListener("visibilitychange",()=>{if(document.hidden){tadi=!au.paused;au.pause()}else if(tadi&&bunyi)putar()});
-ikon();
+// musik (pelan) + ikon berubah saat dimatikan
+const au=new Audio("assets/musik.mp3");au.loop=true;au.volume=.6;au.onerror=()=>{const m=$("#mus");if(m)m.remove()};
+const ikon=()=>{const m=$("#mus");if(!m)return;m.classList.toggle("mati",au.paused);const t=au.paused?"Nyalakan musik":"Matikan musik";m.title=t;m.setAttribute("aria-label",t)};
+au.onplay=au.onpause=ikon;ikon();
+$("#mus").onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
 
 // buka undangan
 let selesai=false;
-$("#buka").onclick=async()=>{const b=document.body;if(bunyi)putar();$("#buka").disabled=true;await siap;b.classList.add("buka");
+$("#buka").onclick=async()=>{const b=document.body;au.play().catch(()=>{});$("#buka").disabled=true;await siap;b.classList.add("buka");
  setTimeout(()=>$$("#judul .r").forEach(e=>e.classList.add("on")),2600);
  setTimeout(()=>{selesai=true;b.classList.add("selesai");b.classList.remove("kunci");scrollTo(0,0);$("#pintu").style.display="none"},4800)};
 
