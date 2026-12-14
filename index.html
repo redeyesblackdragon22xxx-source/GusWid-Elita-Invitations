@@ -174,8 +174,18 @@ textarea{resize:vertical;min-height:84px}
 
 /* HP */
 @media (max-aspect-ratio:1/1){
- #tab{bottom:calc(14px + env(safe-area-inset-bottom))}
- #tab a{padding:9px 12px;letter-spacing:.1em}
+#tab{
+  left:0; right:0; bottom:0;
+  background:#7f9cc8;              /* sama dengan ujung bawah gradient #stage */
+  padding-bottom:env(safe-area-inset-bottom);
+  transition:none;                 /* hapus transisi background */
+}
+#tab a{
+  color:#fff;
+  opacity:0;
+  transition:opacity 1s;           /* hanya tulisan yang fade-in */
+}
+.selesai #tab a{opacity:1}
  .pj{width:min(42vw,300px);bottom:-4px}
  .pj.ki{left:-4px}.pj.ka{right:-4px}
  .pj-pintu{display:block;position:absolute;bottom:-4px;width:54vw;z-index:3;pointer-events:none;transition:transform 2s ease,opacity 1.4s ease;filter:drop-shadow(0 0 2px rgba(8,22,55,.95)) drop-shadow(0 0 1px rgba(8,22,55,.9)) drop-shadow(0 8px 14px rgba(8,22,55,.6))}
