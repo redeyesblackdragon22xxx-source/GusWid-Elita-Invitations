@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undangan Pernikahan</title>
+<meta name="claude:search" content="Undangan pernikahan digital Widhya dan Elita, Bali, 30 Desember 2026. Pembukaan pintu kayu Bali dengan adegan pura, detail acara, hitung mundur, RSVP, buku ucapan dan amplop digital. Tema putih dan biru.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Pinyon+Script&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock">
+
+<div id="intro">
+<div class="stage" id="stage">
+ <div class="scene"><img id="sceneImg" alt="" decoding="async"></div>
+ <div class="arch"><img id="archImg" alt=""></div>
+ <div class="names">
+  <h2>The Wedding of</h2>
+  <span class="script nn" data-k="couple">Widhya &amp; Elita</span>
+  <p class="when" data-k="dateText">Rabu, 30 Desember 2026</p>
+  <button class="btn" id="enter">Lihat undangan</button>
+ </div>
+ <div class="door dl"></div><div class="door dr"></div>
+ <div class="cover">
+  <small>Om Swastyastu</small>
+  <span class="script" data-k="couple">Widhya &amp; Elita</span>
+  <small>Kepada Yth.</small><b id="gname" style="font:400 1.25rem Marcellus,serif">Bapak/Ibu/Saudara/i</b>
+  <button class="btn" id="go">Buka undangan</button>
+ </div>
+</div>
+</div>
+
+<main>
+<section class="sec">
+ <h2>Om Swastyastu</h2>
+ <p class="mut">Atas asung kerta wara nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+</section>
+
+<section class="sec">
+ <h2>Mempelai</h2>
+ <img id="couple" class="couple" alt="Foto mempelai" hidden>
+ <div class="pair">
+  <div><span class="script" data-k="groomFull">Ida Bagus Widhyaadnyana, S.E., M.M.</span><p class="mut" data-k="groomParents">Putra dari<br>Ida Pedanda Putra Pemayun<br>dan Alm. Ida Ayu Putri Setiawati, S.Sos</p></div>
+  <div><span class="script" data-k="brideFull">Komang Elita Ananda</span><p class="mut" data-k="brideParents">Putri dari<br>Wayan Widiada<br>dan Tri Rahayu Ning Tiastuti</p></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Waktu dan tempat</h2>
+ <p><b data-k="dateText">Rabu, 30 Desember 2026</b><br><span data-k="timeText">Pukul 10.00 WITA – selesai</span></p>
+ <div class="cd" aria-live="off"><div><b id="d">0</b>hari</div><div><b id="h">0</b>jam</div><div><b id="m">0</b>menit</div><div><b id="s">0</b>detik</div></div>
+ <div class="card"><p style="margin:0" data-k="address">Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351</p>
+ <div class="row"><a class="btn" data-h="mapsUrl" href="https://share.google/63j1pmf4rZbapmUO4" target="_blank" rel="noopener">Buka di Google Maps</a>
+ <a class="btn ghost" id="cal" target="_blank" rel="noopener" href="#">Simpan ke kalender</a></div></div>
+</section>
+
+<section class="sec" id="rsvp">
+ <h2>Konfirmasi kehadiran</h2>
+ <p class="mut" data-k="rsvpNote">Mohon isi sebelum 25 Desember 2026.</p>
+ <div class="card"><form id="f">
+  <div><label for="n">Nama</label><input id="n" required autocomplete="name"></div>
+  <fieldset><legend class="sr" style="font-weight:500;margin-bottom:.3rem">Apakah Anda hadir?</legend>
+   <label><input type="radio" name="st" value="Hadir" checked> Hadir</label><label><input type="radio" name="st" value="Tidak hadir"> Tidak hadir</label></fieldset>
+  <div><label for="j">Jumlah tamu</label><select id="j"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div><label for="w">Ucapan dan doa</label><textarea id="w" rows="3"></textarea></div>
+  <button class="btn" type="submit">Kirim konfirmasi</button>
+  <div id="ok" role="status">Terima kasih, konfirmasi Anda sudah tercatat.</div>
+ </form></div>
+</section>
+
+<section class="sec">
+ <h2>Ucapan</h2>
+ <div id="wishes"><p class="mut">Belum ada ucapan. Jadilah yang pertama.</p></div>
+</section>
+
+<section class="sec">
+ <h2>Amplop digital</h2>
+ <p class="mut">Doa restu Anda sudah sangat berarti. Jika ingin memberi tanda kasih, dapat melalui rekening berikut.</p>
+ <div class="card"><p style="margin:0" data-k="bankName">Bank (contoh)</p><p class="rek" id="rek" data-k="bankNo">0000 0000 00</p><p class="mut" style="margin:0" data-k="bankOwner">a.n. (nama pemilik rekening)</p>
+ <div class="row"><button class="btn ghost" id="cp">Salin nomor</button></div></div>
+</section>
+
+<section class="sec">
+ <h2>Om Shanti, Shanti, Shanti Om</h2>
+ <p class="mut">Terima kasih atas doa dan kehadiran Anda.</p>
+ <div class="script" style="font-size:2.6rem;color:var(--blue)" data-k="couple">Widhya &amp; Elita</div>
+</section>
+<footer><button class="btn ghost" id="again">Putar ulang pembukaan</button></footer>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
