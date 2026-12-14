@@ -4,21 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pawiwahan Widhya & Elita</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e2a52;--biru:#1f5fa8;--muda:#dcecfb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.7 Lato,sans-serif;color:var(--navy);background:var(--navy);text-align:center}
+body.terkunci{overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.2}
+h2{font-size:2rem;margin-bottom:14px} h3{font-size:1.6rem}
+.hp{max-width:480px;margin:auto;background:#fff;overflow:hidden}
+.cover{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:10;perspective:1200px;overflow:hidden}
+.pintu{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 60%;transition:transform 1.8s ease-in,opacity 1.2s ease .6s}
+.daun{position:absolute;top:0;bottom:0;width:50%;background-size:200% 100%;transition:transform 1.8s cubic-bezier(.6,0,.3,1)}
+.kiri{left:0;transform-origin:left;background-position:left}
+.kanan{right:0;transform-origin:right;background-position:right}
+.buka .kiri{transform:rotateY(100deg)} .buka .kanan{transform:rotateY(-100deg)}
+.cover.masuk .pintu{transform:scale(2.4);opacity:0}
+.penjor{position:absolute;bottom:0;width:48%;height:88%;object-fit:contain;object-position:left bottom;transition:1.6s;pointer-events:none}
+.pj-kiri{left:0} .pj-kanan{right:0;transform:scaleX(-1)}
+.buka .pj-kiri{transform:translateX(-100%);opacity:0}
+.buka .pj-kanan{transform:scaleX(-1) translateX(-100%);opacity:0}
+.bunga{position:absolute;bottom:0;left:0;width:100%;transition:1.6s;pointer-events:none}
+.buka .bunga{transform:translateY(60%) scale(1.3);opacity:0}
+.kartu{position:absolute;z-index:2;left:10%;right:10%;bottom:12%;background:rgba(255,255,255,.95);border:2px solid var(--biru);border-radius:160px 160px 16px 16px;padding:40px 16px 20px;transition:opacity .5s}
+.kartu h2{margin:0}
+.buka .kartu{opacity:0;pointer-events:none}
+button,.tombol{display:inline-block;background:var(--biru);color:#fff;border:2px solid var(--biru);border-radius:40px;padding:11px 24px;margin:8px 4px;font:700 1rem Lato,sans-serif;text-decoration:none;cursor:pointer}
+.garis{background:#fff;color:var(--biru)}
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(#a9cbf0,#eef5fd 50%,#b9d2ee)}
+.lapis{position:absolute;inset:0;pointer-events:none}
+.l{position:absolute;left:0;width:100%;transform:translateY(12%) scale(1.25);transition:transform 3.2s cubic-bezier(.2,.6,.2,1)}
+.masuk .l{transform:none}
+.langit{top:0;height:100%;object-fit:cover}
+.gunung{top:8%} .desa{top:36%} .pura{bottom:19%} .semak{bottom:11%} .depan{bottom:0}
+.pohon{position:absolute;bottom:12%;width:46%;height:75%;object-fit:contain;object-position:left bottom;transition:transform 3s}
+.p-kiri{left:0;transform:translateX(-70%)}
+.p-kanan{right:0;transform:scaleX(-1) translateX(-70%)}
+.masuk .p-kiri{transform:none} .masuk .p-kanan{transform:scaleX(-1)}
+.gapura{position:absolute;bottom:0;width:50%;height:85%;object-fit:contain;object-position:right bottom;transition:transform 2.4s cubic-bezier(.6,0,.2,1)}
+.g-kiri{left:0} .g-kanan{right:0;transform:scaleX(-1)}
+.masuk .g-kiri{transform:translateX(-105%)}
+.masuk .g-kanan{transform:scaleX(-1) translateX(-105%)}
+.burung{position:absolute;width:11%;animation:terbang 7s ease-in-out infinite alternate}
+.b1{top:13%;left:18%} .b2{top:8%;right:18%;animation-delay:-3s}
+@keyframes terbang{to{transform:translate(24px,-16px)}}
+.bingkai{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+.kabut{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 32% at 50% 36%,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:0;transition:opacity 1.5s 2.6s}
+.masuk .kabut{opacity:1}
+.nama{position:absolute;top:20%;left:0;right:0;opacity:0;transform:translateY(40px);transition:1.4s 2.8s;text-shadow:0 0 10px #fff}
+.nama h1{font:400 clamp(3.4rem,17vw,5rem)/1.1 'Great Vibes',cursive}
+.nama h1 span{display:block;color:var(--biru);font-size:.6em}
+.masuk .nama{opacity:1;transform:none}
+section{position:relative;padding:60px 26px}
+.biru{background:var(--navy);color:#fff}
+.rise{opacity:0;transform:translateY(70px);transition:1s}
+.rise.tampil{opacity:1;transform:none}
+.kotak{background:#fff;color:var(--navy);border:6px double var(--biru);border-radius:200px 200px 14px 14px;padding:52px 18px 30px}
+.dan{font:400 3.5rem 'Great Vibes',cursive}
+.hitung{display:flex;justify-content:center;gap:8px;margin:20px 0}
+.hitung div{background:var(--muda);border-radius:12px;padding:10px;min-width:68px;font-size:.85rem}
+.hitung b{display:block;font-size:1.6rem}
+input,select,textarea{width:100%;font:inherit;color:var(--navy);padding:11px 14px;margin-bottom:10px;border:2px solid var(--muda);border-radius:10px;background:#fff}
+#ucapan div,#rekening div{text-align:left;background:var(--muda);color:var(--navy);border-radius:12px;padding:12px 16px;margin-top:10px}
+.penutup{background:var(--muda)}
+#suara{position:fixed;right:12px;bottom:12px;z-index:9;width:46px;height:46px;padding:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
 </head>
 <body class="terkunci">
 
 <div class="cover" id="cover">
-  <div class="pintu">
-    <div class="daun kiri"></div>
-    <div class="daun kanan"></div>
-  </div>
+  <div class="pintu"><div class="daun kiri"></div><div class="daun kanan"></div></div>
+  <img class="penjor pj-kiri" data-img="penjor" alt="">
+  <img class="penjor pj-kanan" data-img="penjor" alt="">
+  <img class="bunga" data-img="bunga" alt="">
   <div class="kartu">
     <p>Undangan Pawiwahan</p>
-    <h2 data-t="judul"></h2>
-    <p data-t="tanggal"></p>
-    <p class="kecil">Kepada Yth.</p>
+    <h2>Widhya &amp; Elita</h2>
+    <p>Rabu, 30 Desember 2026</p>
+    <p>Kepada Yth.</p>
     <h3 id="tamu">Bapak/Ibu/Saudara/i</h3>
     <button id="buka">Buka Undangan</button>
   </div>
@@ -26,24 +91,34 @@
 
 <main class="hp">
   <header class="hero" id="hero">
-    <div class="lapis" data-speed="0.15">
-      <img class="awan a1" data-img="cloud" alt="">
-      <img class="awan a2" data-img="cloud" alt="">
+    <div class="lapis" data-speed="0.05"><img class="l langit" data-img="langit" alt=""></div>
+    <div class="lapis" data-speed="0.10"><img class="l gunung" data-img="gunung" alt=""></div>
+    <div class="lapis" data-speed="0.16"><img class="l desa" data-img="desa" alt=""></div>
+    <div class="lapis" data-speed="0.22"><img class="l pura" data-img="pura" alt=""></div>
+    <div class="lapis" data-speed="0.28">
+      <img class="pohon p-kiri" data-img="pohon" alt="">
+      <img class="pohon p-kanan" data-img="pohon" alt="">
     </div>
-    <div class="lapis" data-speed="0.35"><img class="pura" data-img="pura" alt=""></div>
-    <div class="lapis" data-speed="0.08">
+    <div class="lapis" data-speed="0.20"><img class="l semak" data-img="semak" alt=""></div>
+    <div class="lapis" data-speed="0.08"><img class="l depan" data-img="depan" alt=""></div>
+    <div class="lapis" data-speed="0.18">
+      <img class="burung b1" data-img="burung" alt="">
+      <img class="burung b2" data-img="burung" alt="">
+    </div>
+    <div class="lapis">
       <img class="gapura g-kiri" data-img="gapura" alt="">
       <img class="gapura g-kanan" data-img="gapura" alt="">
     </div>
+    <img class="bingkai" data-img="bingkai" alt="">
+    <div class="kabut"></div>
     <div class="nama">
-      <p>Pawiwahan</p>
-      <h1>Widhyaadnyana<span>&</span>Elita</h1>
-      <p data-t="tanggal"></p>
+      <p>The Wedding of</p>
+      <h1>Widhya<span>&amp;</span>Elita</h1>
+      <p>Rabu, 30 Desember 2026</p>
     </div>
   </header>
 
   <section class="rise">
-    <img class="jepun" data-img="jepun" alt="">
     <h2>Om Swastyastu</h2>
     <p>Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada Upacara Pawiwahan putra-putri kami.</p>
   </section>
@@ -62,10 +137,10 @@
 
   <section class="rise">
     <h2>Waktu &amp; Tempat</h2>
-    <p><strong data-t="tanggal"></strong><br><span data-t="jam"></span></p>
-    <p data-t="alamat"></p>
+    <p><strong>Rabu, 30 Desember 2026</strong><br>Pukul 10.00 WITA - selesai</p>
+    <p>Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351</p>
     <div id="hitung" class="hitung"></div>
-    <a class="tombol" id="maps" target="_blank" rel="noopener">Lihat Lokasi</a>
+    <a class="tombol" href="https://share.google/63j1pmf4rZbapmUO4" target="_blank" rel="noopener">Lihat Lokasi</a>
     <a class="tombol garis" id="kalender" target="_blank" rel="noopener">Simpan ke Kalender</a>
   </section>
 
@@ -93,16 +168,87 @@
   </section>
 
   <section class="rise penutup">
-    <img class="jepun" data-img="jepun" alt="">
     <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
     <h2>Om Shanti, Shanti, Shanti Om</h2>
     <p>Kami yang berbahagia,<br>Keluarga Besar Kedua Mempelai</p>
     <button class="garis" id="ulang">Lihat Pembukaan Lagi</button>
   </section>
 </main>
-
 <button id="suara" hidden>♪</button>
-<script src="/js/config.js"></script>
-<script src="/js/app.js"></script>
-</body>
-</html>
+
+<script>
+// ===== PENGATURAN =====
+const C = {
+  rsvpUrl: "",    // URL /exec dari Apps Script
+  musik: "",      // contoh: "/assets/musik.mp3"
+  rekening: [],   // contoh: [{bank:"BCA", nomor:"123", nama:"..."}]
+  gambar: {}      // contoh: {door:"/assets/pintu.png"}
+};
+
+// ===== GAMBAR BAWAAN =====
+const svg = (w, h, isi) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${isi}</svg>`;
+const uri = s => "data:image/svg+xml," + encodeURIComponent(s);
+const kuntum = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" stroke="#1f5fa8">${[0,72,144,216,288].map(a => `<ellipse cy="-9" rx="6" ry="9" transform="rotate(${a})"/>`).join("")}<circle r="4" fill="#f6c945"/></g>`;
+const rimbun = (w, y, h, warna) => {
+  let s = `<rect y="${y}" width="${w}" height="${h - y}" fill="${warna}"/>`;
+  for (let x = 0; x <= w; x += 30) s += `<circle cx="${x}" cy="${y + x % 90 / 6}" r="${24 + x % 60 / 5}" fill="${warna}"/>`;
+  return s;
+};
+const deret = (w, y, n, s) => Array.from({length: n}, (_, i) => kuntum(i * w / n + 15, y + (i % 3) * 14, s)).join("");
+const bangau = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#0e2a52" stroke-width="2" fill="#fff"><path d="M8 20L4 58M18 20L22 58" fill="none"/><ellipse cx="14" cy="14" rx="20" ry="11"/><path d="M28 10C44 0 24-18 40-28L56-24L40-21C36-10 48 6 30 18Z"/></g>`;
+
+let atas = "M0 0H480V26";
+for (let x = 480; x > 0; x -= 80) atas += `Q${x - 40} 76 ${x - 80} 26`;
+
+const SENI = {
+  door: svg(1080, 1920, `<rect width="1080" height="1920" fill="#16386a"/><g fill="none" stroke="#fff" stroke-width="10"><path id="s" d="M60 60H510V1860H60ZM100 100H470V620H100ZM100 670H470V1250H100ZM100 1300H470V1820H100Z"/><path id="u" d="M285 150Q430 260 450 360Q430 470 285 570Q140 470 120 360Q140 260 285 150ZM285 240L390 360L285 480L180 360ZM285 720L440 960L285 1200L130 960ZM285 1350Q450 1560 285 1770Q120 1560 285 1350Z"/><use href="#s" x="510"/><use href="#u" x="510"/></g><g fill="#8fc1ef">${[360,960,1560].map(y => `<circle cx="285" cy="${y}" r="50"/><circle cx="795" cy="${y}" r="50"/>`).join("")}</g><path d="M540 0V1920" stroke="#8fc1ef" stroke-width="16"/><g fill="#fff"><circle cx="500" cy="960" r="22"/><circle cx="580" cy="960" r="22"/></g>`),
+  penjor: svg(200, 800, `<path d="M20 800C10 420 40 50 190 150" fill="none" stroke="#f1e3ac" stroke-width="10"/>${[[30,330],[45,240],[68,178],[100,138],[140,125],[186,148]].map(([x,y]) => `<path d="M${x} ${y}v110" stroke="#f1e3ac" stroke-width="5" stroke-dasharray="12 5"/>${kuntum(x, y + 122, .8)}`).join("")}${kuntum(30,740,1.8)}${kuntum(68,775,1.4)}`),
+  bunga: svg(480, 130, rimbun(480, 90, 130, "#2f6ea8") + deret(480, 65, 12, 1.5)),
+  gunung: svg(480, 260, `<path d="M0 260V190L60 140L110 165L240 20L300 105L345 90L480 220V260Z" fill="#6f9fd6"/><path d="M240 20L200 70L222 63L228 92L250 62L275 80ZM240 20L255 90L238 150L280 110L300 105Z" fill="#dcecfb"/><g fill="#fff" opacity=".85"><ellipse cx="90" cy="180" rx="90" ry="18"/><ellipse cx="390" cy="160" rx="85" ry="16"/></g>`),
+  desa: svg(480, 130, `<g fill="#4a7fb8">${[0,68,136,204,272,340,408].map((x,i) => `<path transform="translate(${x} ${i % 2 * 14})" d="M0 70L36 36L72 70H62V130H10V70Z"/>`).join("")}</g>${[40,175,310,445].map(x => `<path d="M${x} 110Q${x+8} 60 ${x} 30" stroke="#2f5f96" stroke-width="5" fill="none"/><path d="M${x} 30q-30-18-34 14q18-18 34-14q30-18 34 14q-18-18-34-14q-4-30-28-24q24 6 28 24q4-30 28-24q-24 6-28 24" fill="#2f5f96"/>`).join("")}`),
+  pura: svg(1080, 900, `<g fill="#0e2a52"><path d="M522 190h36v470h-36zM470 560h140v110H470zM390 560H690L630 525H450ZM408 505H672L619 470H461ZM426 450H654L608 415H472ZM444 395H636L598 360H482ZM462 340H618L587 305H493ZM480 285H600L576 250H504ZM498 230H582L565 195H515ZM540 140L555 195H525Z"/><path id="m" d="M226 380h28v320h-28zM180 620h120v70H180zM130 620H350L306 588H174ZM148 570H332L295 538H185ZM166 520H314L284 488H196ZM184 470H296L274 438H206ZM202 420H278L263 388H217ZM240 345L254 388H226Z"/><use href="#m" x="600"/></g><path fill="#1f5fa8" d="M420 660h240v40H420zM370 700h340v40H370zM310 740h460v40H310zM240 780h600v40H240zM160 820h760v40H160zM0 860h1080v40H0z"/><path stroke="#fff" stroke-width="6" d="M420 700h240M370 740h340M310 780h460M240 820h600M160 860h760"/>`),
+  pohon: svg(220, 600, `<path d="M0 600Q60 420 30 200L55 195Q100 420 55 600ZM45 330Q90 280 140 270L142 282Q95 300 55 355Z" fill="#0e2a52"/>${[[30,160,60],[85,125,55],[20,95,50],[110,185,45],[65,215,50],[145,265,38],[60,60,42]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2f6ea8"/><circle cx="${x+8}" cy="${y-10}" r="${r*.7}" fill="#4f8ac4"/>`).join("")}${[[35,110],[90,95],[120,170],[60,185],[25,170],[150,260],[70,45],[95,220]].map(([x,y]) => kuntum(x,y)).join("")}`),
+  semak: svg(480, 140, rimbun(480, 70, 140, "#3f79b5") + deret(480, 55, 14, .9)),
+  depan: svg(480, 230, `<path d="M0 70Q120 30 220 65Q300 30 480 60V230H0Z" fill="#5b8fc4"/><path d="M225 62C200 110 300 120 240 160C180 195 90 200 60 230H420C360 180 290 190 320 150C360 110 240 100 250 62Z" fill="#dcecfb"/>${bangau(70,85,1.2)}<g transform="translate(480 0) scale(-1 1)">${bangau(80,100,1)}</g>${rimbun(480, 205, 230, "#1f5fa8")}${deret(480, 180, 11, 1.4)}`),
+  burung: svg(60, 40, `<path d="M2 14Q20 2 30 22Q40 2 58 14Q42 14 34 30L30 38L26 30Q18 14 2 14Z" fill="#fff" stroke="#1f5fa8" stroke-width="2"/>`),
+  gapura: svg(300, 900, `<path fill="#1f5fa8" d="M300 30L280 70H270V120H240V200H205V300H165V420H120V560H70V720H30V900H300Z"/><g fill="#fff"><path d="M250 112h50v18h-50zM215 192h85v18h-85zM175 292h125v20h-125zM130 412h170v22h-170zM80 552h220v24H80zM40 712h260v26H40zM20 860h280v40H20z"/><path d="M250 610l30 45l-30 45l-30-45zM245 455l25 38l-25 38l-25-38zM150 610l30 45l-30 45l-30-45zM255 765l28 40l-28 40l-28-40zM100 765l28 40l-28 40l-28-40z"/></g>`),
+  bingkai: svg(480, 80, `<path d="${atas}Z" fill="#0e2a52"/><path d="${atas}" fill="none" stroke="#fff" stroke-width="3"/>${[0,80,160,240,320,400,480].map(x => kuntum(x,28)).join("")}`)
+};
+
+// ===== LOGIKA =====
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+history.scrollRestoration = "manual";
+scrollTo(0, 0);
+
+// File assets/nama.webp menggantikan gambar bawaan
+$$("[data-img]").forEach(el => {
+  const k = el.dataset.img;
+  el.onerror = () => { el.onerror = null; SENI[k] ? el.src = uri(SENI[k]) : el.remove(); };
+  el.src = C.gambar[k] || `/assets/${k}.webp`;
+});
+const pasangPintu = src => $$(".daun").forEach(d => d.style.backgroundImage = `url("${src}")`);
+pasangPintu(uri(SENI.door));
+const foto = new Image();
+foto.onload = () => pasangPintu(foto.src);
+foto.src = C.gambar.door || "/assets/door.webp";
+
+// Nama tamu dari /nadine atau ?to=Nadine
+let slug = new URLSearchParams(location.search).get("to");
+if (!slug && location.protocol !== "file:") {
+  slug = location.pathname.split("/").filter(Boolean).pop();
+  if (slug === "index.html") slug = "";
+  try { slug = decodeURIComponent(slug || ""); } catch { slug = ""; }
+}
+if (slug) {
+  const nama = slug.replace(/[-_]+/g, " ").replace(/\b\w/g, h => h.toUpperCase());
+  $("#tamu").textContent = nama;
+  $("#rsvp").nama.value = nama;
+}
+
+const musik = C.musik ? new Audio(C.musik) : null;
+if (musik) musik.loop = true;
+$("#buka").onclick = () => {
+  const cover = $("#cover");
+  cover.classList.add("buka");
+  if (musik) { musik.play().catch(() => {}); $("#suara").h
