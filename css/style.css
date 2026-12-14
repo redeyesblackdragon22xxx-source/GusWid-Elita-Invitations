@@ -52,3 +52,23 @@ input,select,textarea{width:100%;font:inherit;color:var(--navy);padding:11px 14p
 #suara{position:fixed;right:12px;bottom:12px;z-index:9;width:46px;height:46px;padding:0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* ===== 1. Gambar pura/gapura: jangan kebesaran (PC & HP) ===== */
+img[src*="gapura"] {
+  width: auto !important;
+  height: auto !important;
+  max-width: min(92vw, 560px) !important;   /* PC: dibatasi 560px */
+  max-height: 58vh !important;              /* tidak lebih dari 58% tinggi layar */
+  object-fit: contain;
+}
+
+/* HP */
+@media (max-width: 600px) {
+  img[src*="gapura"] {
+    max-width: 88vw !important;
+    max-height: 48vh !important;
+  }
+
+  /* ===== 2. Bunga depan pintu: geser mendekati pintu ===== */
+  img[src*="depan-kiri"]  { transform: translateX(14vw)  !important; }
+  img[src*="depan-kanan"] { transform: translateX(-14vw) !important; }
+}
