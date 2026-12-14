@@ -16,8 +16,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 
 /* PEMANDANGAN */
-#stage{position:fixed;inset:0;height:100lvh;z-index:1;overflow:hidden;background:linear-gradient(#e4eefb 0,#f3f6fc 30%,#dde8f7 75%,#7f9cc8 100%)}#scene{position:absolute;inset:0;transform:scale(1.1);transform-origin:50% 70%;transition:transform 4.6s cubic-bezier(.2,.7,.2,1)}
-.buka #scene{transform:none}
+#stage{position:fixed;inset:0;height:100lvh;z-index:1;overflow:hidden;background:linear-gradient(#e4eefb 0,#f3f6fc 30%,#dde8f7 75%,#7f9cc8 100%)}.buka #scene{transform:none}
 .ly{position:absolute;inset:0;opacity:0;transform:translate3d(0,26%,0);transition:transform 2.2s cubic-bezier(.22,.7,.2,1),opacity 1.4s ease;will-change:transform,opacity}
 .ly i{position:absolute;inset:0;background:50% 100%/cover no-repeat}
 #pura i{background-size:contain}
@@ -111,8 +110,10 @@ a{color:inherit}
 .btn:hover{background:var(--blue)}
 
 /* NAVIGASI */
-#tab{position:fixed;z-index:8;bottom:16px;left:50%;transform:translate(-50%,20px);display:flex;gap:2px;padding:5px;border-radius:40px;background:rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(20,48,92,.2);opacity:0;pointer-events:none;transition:opacity .8s,transform .8s;white-space:nowrap}
-.selesai #tab{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#tab{left:0;right:0;bottom:0;transform:none;opacity:1;border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:rgba(255,253,249,0);border-top:1px solid transparent;box-shadow:none;transition:background-color 1s,border-color 1s}
+#tab a{opacity:0;transition:opacity 1s,background .3s,color .3s}
+ .selesai #tab{transform:none;background:#fffdf9;border-top-color:var(--gold)}
+ .selesai #tab a{opacity:1}
 #tab a{padding:9px 15px;border-radius:30px;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
 #tab a.on{background:var(--ink);color:#fff}
 #mus{position:fixed;top:16px;right:16px;z-index:9;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:#fffdf9;cursor:pointer;display:none;place-items:center}
