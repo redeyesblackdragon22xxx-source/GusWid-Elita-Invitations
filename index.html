@@ -21,6 +21,9 @@ a{color:inherit}
 .ly{position:absolute;inset:0;opacity:0;transform:translate3d(0,26%,0);transition:transform 2.2s cubic-bezier(.22,.7,.2,1),opacity 1.4s ease;will-change:transform,opacity}
 .ly i{position:absolute;inset:0;background:50% 100%/cover no-repeat}
 #pura i{background-size:contain}
+.pas .ly:not(#langit) i{background-size:contain}
+.sela .ly:not(#langit) i{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sela .alas{height:14%;background:linear-gradient(rgba(127,156,200,0),#7f9cc8 75%)}
 #langit{opacity:1;transform:none}
 .buka .ly{opacity:1;transform:translate3d(0,0,0)}
 .selesai .ly{transition:none}
@@ -137,8 +140,8 @@ textarea{resize:vertical;min-height:84px}
 @media (max-aspect-ratio:1/1){
  #tab{left:0;right:0;bottom:0;transform:translateY(100%);border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--gold)}
  .selesai #tab{transform:none}
- .pj{width:42vw;bottom:calc(52px + env(safe-area-inset-bottom))}
- .pj.ki{left:7vw}.pj.ka{right:7vw}
+ .pj{width:min(42vw,300px);bottom:-4px}
+ .pj.ki{left:-4px}.pj.ka{right:-4px}
  .pj-pintu{display:block;position:absolute;bottom:-4px;width:46vw;z-index:3;pointer-events:none;transition:transform 2s ease,opacity 1.4s ease;filter:drop-shadow(0 0 2px rgba(8,22,55,.95)) drop-shadow(0 0 1px rgba(8,22,55,.9)) drop-shadow(0 8px 14px rgba(8,22,55,.6))}
  .pj-pintu.ki{left:-6px}.pj-pintu.ka{right:-6px}
  .buka .pj-pintu.ki{transform:translate(-45%,25%);opacity:0}
@@ -300,7 +303,10 @@ $("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text
 // pemandangan: versi HP (tegak) atau PC (lebar)
 const lebar=matchMedia("(min-aspect-ratio:1/1)");
 const decode=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})};
-function muatGambar(){const v=lebar.matches?"pc":"hp";return Promise.all($$("[data-a]").map(e=>{const src="assets/view/"+e.dataset.a+"-"+v+".webp"+V;e.style.backgroundImage="url("+src+")";return decode(src)}))}
+let RASIO=0;
+function atur(){if(!RASIO)return;const a=innerWidth/innerHeight,p=a>RASIO?1-RASIO/a:1-a/RASIO;document.body.classList.toggle("pas",p>.08);document.body.classList.toggle("sela",p>.08&&a>RASIO)}
+addEventListener("resize",atur);
+function muatGambar(){const v=lebar.matches?"pc":"hp";return Promise.all($$("[data-a]").map(e=>{const src="assets/view/"+e.dataset.a+"-"+v+".webp"+V;e.style.backgroundImage="url("+src+")";const i=new Image();i.src=src;return i.decode().then(()=>{if(e.dataset.a=="gunung"){RASIO=i.naturalWidth/i.naturalHeight;atur()}}).catch(()=>{})}))}
 lebar.addEventListener("change",muatGambar);
 const siap=Promise.race([
  Promise.all([muatGambar(),decode("assets/pintu-kiri.webp"+V),decode("assets/pintu-kanan.webp"+V),...$$("#stage img").map(i=>i.decode().catch(()=>{}))]),
