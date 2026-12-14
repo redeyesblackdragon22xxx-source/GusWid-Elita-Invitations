@@ -1,43 +1,109 @@
+const C = window.CONFIG;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+history.scrollRestoration = "manual";
+scrollTo(0, 0);
 
-(function(){
-var $=function(i){return document.getElementById(i)},st=$("stage"),intro=$("intro"),T=[];
-var C=window.CONFIG||{},TT=C.t||{},im=C.images||{};
-document.querySelectorAll("[data-k]").forEach(function(e){var v=TT[e.dataset.k];if(v!=null)e.textContent=v});
-document.querySelectorAll("[data-h]").forEach(function(e){var v=TT[e.dataset.h];if(v)e.href=v});
-function setImg(id,src){var e=$(id);if(src)e.src=src;else e.style.display="none"}
-setImg("sceneImg",im.scene);setImg("archImg",im.arch);
-if(im.door)document.querySelectorAll(".door").forEach(function(d){d.style.backgroundImage="url('"+im.door+"')"});
-if(im.couple){var cp=$("couple");cp.src=im.couple;cp.hidden=false}
-if(TT.couple)document.title="Undangan Pernikahan "+TT.couple;
-var ev=new Date(C.eventISO),fm=function(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,"")};
-$("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pernikahan "+(TT.couple||""))+"&dates="+fm(ev)+"/"+fm(new Date(ev.getTime()+(C.durationHours||4)*36e5))+"&location="+encodeURIComponent(TT.address||"");
-function guestRaw(){var q=new URLSearchParams(location.search).get("to");if(q)return q;var p=location.pathname.replace(/^\/+|\/+$/g,"");if(p&&!/\.\w+$/.test(p)&&p.indexOf("/")<0)return p;return (location.hash||"").slice(1)}
+$$("[data-t]").forEach(e => e.textContent = C[e.dataset.t]);
+$$("[data-img]").forEach(e => e.src = C.images[e.dataset.img]);
+$$(".daun").forEach(e => e.style.backgroundImage = `url("${C.images.door}")`);
 
-// door ornament
-// kelopak jatuh
-for(var k=0;k<16;k++){var p=document.createElement("i");p.className="pt";p.style.left=(Math.random()*95)+"%";p.style.setProperty("--d",(7+Math.random()*6)+"s");p.style.setProperty("--l",(Math.random()*8)+"s");st.appendChild(p)}
-// guest name from #hash
-var h=(function(){try{return decodeURIComponent(guestRaw())}catch(e){return guestRaw()}})().replace(/[-_]+/g," ").trim();
-var g=h?h.replace(/\b\w/g,function(c){return c.toUpperCase()}):"";
-if(g){$("gname").textContent=g;$("n").value=g}
-function later(f,ms){T.push(setTimeout(f,ms))}
-$("go").onclick=function(){st.classList.add("open");later(function(){st.classList.add("rise")},900);later(function(){st.classList.add("nm")},4000);later(function(){st.classList.add("ready")},5200)};
-$("enter").onclick=function(){intro.classList.add("gone");document.body.classList.remove("lock");scrollTo(0,0)};
-$("again").onclick=function(){T.forEach(clearTimeout);st.className="stage";document.body.classList.add("lock");intro.classList.remove("gone");scrollTo(0,0)};
-// countdown
-var tgt=new Date(C.eventISO).getTime();
-function tick(){var x=Math.max(0,tgt-Date.now()),s=Math.floor(x/1e3);$("d").textContent=Math.floor(s/86400);$("h").textContent=Math.floor(s%86400/3600);$("m").textContent=Math.floor(s%3600/60);$("s").textContent=s%60}
-tick();setInterval(tick,1000);
-// RSVP: isi rsvpUrl di js/config.js dengan URL Google Apps Script
-var SCRIPT_URL=C.rsvpUrl||"",list=[];
-try{list=JSON.parse(localStorage.getItem("rsvp")||"[]")}catch(e){}
-function draw(){var w=$("wishes"),r=list.filter(function(x){return x.w});if(!r.length)return;w.innerHTML="";r.slice().reverse().forEach(function(x){var d=document.createElement("div");d.className="wish";var b=document.createElement("b"),p=document.createElement("span");b.textContent=x.n+" ("+x.s+")";p.textContent=x.w;d.append(b,p);w.append(d)})}
-draw();
-if(SCRIPT_URL){try{fetch(SCRIPT_URL).then(function(r){return r.json()}).then(function(x){list=x.reverse();draw()}).catch(function(){})}catch(e){}}
-$("f").onsubmit=function(e){e.preventDefault();
- var r={n:$("n").value.trim(),s:document.querySelector("input[name=st]:checked").value,j:$("j").value,w:$("w").value.trim()};
- list.push(r);try{localStorage.setItem("rsvp",JSON.stringify(list))}catch(x){}
- if(SCRIPT_URL){try{fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(r)})}catch(x){}}
- $("ok").style.display="block";$("w").value="";draw()};
-$("cp").onclick=function(){var b=$("cp");try{navigator.clipboard.writeText($("rek").textContent.replace(/\s/g,"")).then(function(){b.textContent="Tersalin"})}catch(x){b.textContent="Salin manual"}};
-})();
+// Nama tamu dari /nadine atau ?to=Nadine
+let slug = new URLSearchParams(location.search).get("to");
+if (!slug && location.protocol !== "file:") {
+  slug = location.pathname.split("/").filter(Boolean).pop();
+  if (slug === "index.html") slug = "";
+  try { slug = decodeURIComponent(slug || ""); } catch { slug = ""; }
+}
+if (slug) {
+  const nama = slug.replace(/[-_]+/g, " ").replace(/\b\w/g, h => h.toUpperCase());
+  $("#tamu").textContent = nama;
+  $("#rsvp").nama.value = nama;
+}
+
+const musik = C.musik ? new Audio(C.musik) : null;
+if (musik) musik.loop = true;
+
+$("#buka").onclick = () => {
+  const cover = $("#cover");
+  cover.classList.add("buka");
+  if (musik) { musik.play().catch(() => {}); $("#suara").hidden = false; }
+  setTimeout(() => cover.classList.add("masuk"), 1200);
+  setTimeout(() => $("#hero").classList.add("masuk"), 1900);
+  setTimeout(() => { cover.hidden = true; document.body.classList.remove("terkunci"); }, 3100);
+};
+$("#suara").onclick = () => musik.paused ? musik.play() : musik.pause();
+$("#ulang").onclick = () => location.reload();
+
+// Paralaks dan muncul dari bawah
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  addEventListener("scroll", () => requestAnimationFrame(() => {
+    if (scrollY < innerHeight * 1.2)
+      $$("[data-speed]").forEach(e => e.style.transform = `translate3d(0,${scrollY * e.dataset.speed}px,0)`);
+  }), { passive: true });
+}
+const lihat = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) x.target.classList.add("tampil");
+}), { threshold: 0.1 });
+$$(".rise").forEach(e => lihat.observe(e));
+
+// Hitung mundur
+function hitung() {
+  const s = Math.max(0, Math.floor((new Date(C.mulai) - Date.now()) / 1000));
+  const d = { Hari: s / 86400, Jam: s / 3600 % 24, Menit: s / 60 % 60, Detik: s % 60 };
+  $("#hitung").innerHTML = Object.entries(d).map(([k, v]) => `<div><b>${Math.floor(v)}</b>${k}</div>`).join("");
+}
+hitung();
+setInterval(hitung, 1000);
+
+$("#maps").href = C.maps;
+$("#kalender").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+  action: "TEMPLATE", text: "Pawiwahan " + C.judul, dates: C.kalender, location: C.alamat
+});
+
+// Amplop digital
+$("#amplop").hidden = !C.rekening.length;
+C.rekening.forEach(r => {
+  const box = document.createElement("div");
+  box.textContent = `${r.bank} ${r.nomor} a.n. ${r.nama} `;
+  const b = document.createElement("button");
+  b.textContent = "Salin";
+  b.onclick = () => navigator.clipboard.writeText(r.nomor).then(() => b.textContent = "Tersalin");
+  box.append(b);
+  $("#rekening").append(box);
+});
+
+// RSVP dan ucapan
+async function muatUcapan() {
+  if (!C.rsvpUrl) return;
+  try {
+    const data = await (await fetch(C.rsvpUrl)).json();
+    $("#ucapan").replaceChildren(...data.map(u => {
+      const box = document.createElement("div");
+      const b = document.createElement("strong");
+      b.textContent = u.nama;
+      box.append(b, document.createElement("br"), String(u.ucapan));
+      return box;
+    }));
+  } catch {}
+}
+muatUcapan();
+
+$("#rsvp").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, info = $("#info");
+  if (!C.rsvpUrl) { info.textContent = "RSVP belum aktif."; return; }
+  const tombol = form.querySelector("button");
+  tombol.disabled = true;
+  info.textContent = "Mengirim...";
+  try {
+    const res = await fetch(C.rsvpUrl, { method: "POST", body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    if (!(await res.json()).ok) throw 0;
+    info.textContent = "Terima kasih, konfirmasi sudah terkirim.";
+    form.ucapan.value = "";
+    muatUcapan();
+  } catch {
+    info.textContent = "Gagal mengirim, silakan coba lagi.";
+  }
+  tombol.disabled = false;
+};
