@@ -1,14 +1,19 @@
-// Tempel di Google Sheets: Extensions > Apps Script. Baris 1 sheet: Waktu | Nama | Status | Jumlah | Ucapan
-function doPost(e) {
-  var d = JSON.parse(e.postData.contents);
-  SpreadsheetApp.getActiveSheet().appendRow([new Date(), d.n, d.s, d.j, d.w]);
-  return ContentService.createTextOutput("ok");
+function sheet() {
+  const ss = SpreadsheetApp.getActive();
+  return ss.getSheetByName("RSVP") || ss.insertSheet("RSVP");
 }
-// Menampilkan buku ucapan ke semua tamu (hanya nama, status, ucapan)
+function json(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  const aman = v => String(v || "").slice(0, 300).replace(/^[=+\-@]/, "'$&");
+  sheet().appendRow([new Date(), aman(d.nama), aman(d.status), aman(d.jumlah), aman(d.ucapan)]);
+  return json({ ok: true });
+}
 function doGet() {
-  var rows = SpreadsheetApp.getActiveSheet().getDataRange().getValues().slice(1)
-    .filter(function (r) { return r[4]; })
-    .map(function (r) { return { n: r[1], s: r[2], w: r[4] }; })
-    .reverse();
-  return ContentService.createTextOutput(JSON.stringify(rows)).setMimeType(ContentService.MimeType.JSON);
+  return json(sheet().getDataRange().getValues()
+    .filter(r => r[0] instanceof Date && r[4])
+    .slice(-50).reverse()
+    .map(r => ({ nama: r[1], ucapan: r[4] })));
 }
