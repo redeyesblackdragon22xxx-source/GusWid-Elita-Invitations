@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fefdfb">
 <title>Widi &amp; Elita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -382,8 +383,14 @@ const au=new Audio("assets/musik.mp3"+V);au.loop=true;au.volume=.6;au.onerror=()
 const ikon=()=>{const m=$("#mus");if(!m)return;m.classList.toggle("mati",au.paused);const t=au.paused?"Nyalakan musik":"Matikan musik";m.title=t;m.setAttribute("aria-label",t)};
 au.onplay=au.onpause=ikon;ikon();
 $("#mus").onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
-document.documentElement.requestFullscreen?.()?.catch(()=>{});
 
+// ketuk untuk membuka
+history.scrollRestoration="manual";
+let selesai=false;
+$("#buka").onclick=async()=>{
+ const b=document.body,tbl=$("#buka");
+ au.play().catch(()=>{});
+ document.documentElement.requestFullscreen?.()?.catch(()=>{});
 // ketuk untuk membuka
 history.scrollRestoration="manual";
 let selesai=false;
