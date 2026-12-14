@@ -329,11 +329,21 @@ function atur(){if(!RASIO)return;const w=innerWidth,h=innerHeight,k=(w/h)/RASIO,
  const st=document.documentElement.style;st.setProperty("--cw",cw+"px");st.setProperty("--ch",ch+"px");st.setProperty("--pr",RASIO);
  if(PR)st.setProperty("--pb",(Math.min(1,PR/RASIO)*100).toFixed(2)+"% "+(Math.min(1,RASIO/PR)*100).toFixed(2)+"%")}
 addEventListener("resize",()=>{atur();if(pilih()!==set){set=pilih();muatGambar()}});
-function muatGambar(){const v=pilih();return Promise.all($$("[data-a]").map(e=>{const src="assets/view/"+e.dataset.a+"-"+v+".webp"+V;e.style.backgroundImage="url("+src+")";const i=new Image();i.src=src;return i.decode().then(()=>{if(e.dataset.a=="gunung"){RASIO=i.naturalWidth/i.naturalHeight;atur()}if(e.dataset.a=="pura"){PR=i.naturalWidth/i.naturalHeight;atur()}
- if(e.dataset.a=="pohon-kiri")document.documentElement.style.setProperty("--prL",i.naturalWidth/i.naturalHeight);
- if(e.dataset.a=="pohon-kanan")document.documentElement.style.setProperty("--prR",i.naturalWidth/i.naturalHeight);
-})
-const siap=Promise.race([
+function muatGambar(){
+ const v=pilih(),rs=document.documentElement.style;
+ return Promise.all($$("[data-a]").map(e=>{
+  const a=e.dataset.a,src="assets/view/"+a+"-"+v+".webp"+V;
+  e.style.backgroundImage="url("+src+")";
+  const i=new Image();i.src=src;
+  return i.decode().then(()=>{
+   const n=i.naturalWidth/i.naturalHeight;
+   if(a=="gunung"){RASIO=n;atur()}
+   if(a=="pura"){PR=n;atur()}
+   if(a=="pohon-kiri")rs.setProperty("--prL",n);
+   if(a=="pohon-kanan")rs.setProperty("--prR",n);
+  }).catch(()=>{});
+ }));
+}
  Promise.all([muatGambar(),decode("assets/pintu-kiri.webp"+V),decode("assets/pintu-kanan.webp"+V),...$$("#stage img").map(i=>i.decode().catch(()=>{}))]),
  new Promise(r=>setTimeout(r,10000))]);
 
