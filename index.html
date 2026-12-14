@@ -20,6 +20,9 @@ a{color:inherit}
 .buka #scene{transform:none}
 .ly{position:absolute;inset:0;opacity:0;transform:translate3d(0,26%,0);transition:transform 2.2s cubic-bezier(.22,.7,.2,1),opacity 1.4s ease;will-change:transform,opacity}
 .ly i{position:absolute;inset:0;background:50% 100%/cover no-repeat}
+/* PURA: tampil utuh (tidak kebesaran/terpotong) di PC dan HP, menempel di bawah.
+   Mau lebih kecil? ganti "contain" jadi mis. "90% auto" */
+#pura i{background-size:contain;background-position:50% 100%}
 #langit{opacity:1;transform:none}.buka #langit{transform:none}
 .buka .ly{opacity:1;transform:translate3d(0,0,0)}
 .selesai .ly{transition:none}
@@ -143,7 +146,11 @@ p.k{color:#233a66}
  /* HP: menu jadi bilah rata bawah, bunga duduk di atasnya (tidak tertutup) */
  #tab{left:0;right:0;bottom:0;transform:translateY(100%);border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--gold)}
  .selesai #tab{transform:none}
- .pj{width:46vw;bottom:calc(52px + env(safe-area-inset-bottom))}
+ /* HP: bunga digeser sedikit ke arah pintu (kiri & kanan).
+    Mau lebih dekat ke pintu? naikkan 7vw. Terlalu masuk? turunkan. */
+ .pj{width:42vw;bottom:calc(52px + env(safe-area-inset-bottom))}
+ .pj.ki{left:7vw}
+ .pj.ka{right:7vw}
  #hint{bottom:70px}
  section.p:last-child{padding-bottom:140px}
 }
@@ -224,7 +231,7 @@ p.k{color:#233a66}
 <section class="p" id="mempelai" data-tab="mempelai">
   <div class="r lb">Mempelai</div>
   <div class="mono up"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="50"/><text x="60" y="78" text-anchor="middle">W</text></svg></div>
-  <div class="r nm d">Ida Bagus Widhyaadnyana, S.E., M.M.</div>
+  <div class="r nm d">Ida Bagus Widhyaadnyana, S.E., M.M.</div>
   <p class="up k" style="margin-top:8px">Putra dari Ida Pedanda Putra Pemayun<br>dan Alm. Ida Ayu Putri Setiawati, S.Sos</p>
   <svg class="orn up" viewBox="0 0 200 24"><path d="M0 12H80M120 12H200" stroke="#b99555" stroke-width="1"/><use href="#jepun" transform="translate(100 13) scale(.8)"/></svg>
   <div class="mono up"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="50"/><text x="60" y="78" text-anchor="middle">E</text></svg></div>
