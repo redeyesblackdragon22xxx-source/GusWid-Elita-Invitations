@@ -372,5 +372,19 @@ $("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),
  if(r.ok){milik[r.id]=token;simpanM();e.target.ucapan.value="";$("#pesan").textContent="Terima kasih, ucapan Anda terkirim.";muat()}else $("#pesan").textContent="Gagal mengirim, coba lagi.";
  btn.disabled=false};
 muat();
+<link rel="stylesheet" href="css/scene.css">
+
+<section id="cover" aria-label="Sampul">
+  <div id="stage"></div>
+  <div class="cover-text">
+    <p class="kicker">PAWIWAHAN</p>
+    <h1>Widi <span>&amp;</span> Elita</h1>
+    <p class="tgl">Rabu, 30 Desember 2026</p>
+    <p class="untuk">UNDANGAN UNTUK</p>
+    <p class="tamu" id="tamu">Tamu Undangan</p>
+  </div>
+</section>
+
+<script src="js/scene.js"></script>
 </script>
 </body></html>
