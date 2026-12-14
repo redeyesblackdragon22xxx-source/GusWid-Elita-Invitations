@@ -1,4 +1,4 @@
-:root{--navy:#0e2a52;--biru:#1f5fa8;--muda:#dcecfb}
+:root{--navy:#0e2a52;--biru:#1f5fa8;--muda:#dcecfb;--w:min(100vw,480px)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:17px/1.7 Lato,sans-serif;color:var(--navy);background:var(--navy);text-align:center}
 body.terkunci{overflow:hidden}
@@ -6,8 +6,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.2}
 h2{font-size:2rem;margin-bottom:14px} h3{font-size:1.6rem}
 .hp{max-width:480px;margin:auto;background:#fff;overflow:hidden}
 
-.cover{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:10;perspective:1200px;overflow:hidden}
-.pintu{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 60%;transition:transform 1.8s ease-in,opacity 1.2s ease .6s}
+.cover{--r:.5625;position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:10;perspective:1200px;overflow:hidden}
+.pintu{position:absolute;inset:auto;left:50%;top:50%;translate:-50% -50%;width:max(100%,calc(100dvh * var(--r)));aspect-ratio:var(--r);transform-style:preserve-3d;transform-origin:50% 60%;transition:transform 1.8s ease-in,opacity 1.2s ease .6s}
 .daun{position:absolute;top:0;bottom:0;width:50%;background-size:200% 100%;transition:transform 1.8s cubic-bezier(.6,0,.3,1)}
 .kiri{left:0;transform-origin:left;background-position:left}
 .kanan{right:0;transform-origin:right;background-position:right}
@@ -49,26 +49,16 @@ section{position:relative;padding:60px 26px}
 input,select,textarea{width:100%;font:inherit;color:var(--navy);padding:11px 14px;margin-bottom:10px;border:2px solid var(--muda);border-radius:10px;background:#fff}
 #ucapan div,#rekening div{text-align:left;background:var(--muda);color:var(--navy);border-radius:12px;padding:12px 16px;margin-top:10px}
 .penutup{background:var(--muda)}
-#suara{position:fixed;right:12px;bottom:12px;z-index:9;width:46px;height:46px;padding:0}
+#suara{position:fixed;right:12px;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9;width:46px;height:46px;padding:0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
-/* ===== 1. Gambar pura/gapura: jangan kebesaran (PC & HP) ===== */
-img[src*="gapura"] {
-  width: auto !important;
-  height: auto !important;
-  max-width: min(92vw, 560px) !important;   /* PC: dibatasi 560px */
-  max-height: 58vh !important;              /* tidak lebih dari 58% tinggi layar */
-  object-fit: contain;
-}
 
-/* HP */
-@media (max-width: 600px) {
-  img[src*="gapura"] {
-    max-width: 88vw !important;
-    max-height: 48vh !important;
-  }
-
-  /* ===== 2. Bunga depan pintu: geser mendekati pintu ===== */
-  img[src*="depan-kiri"]  { transform: translateX(14vw)  !important; }
-  img[src*="depan-kanan"] { transform: translateX(-14vw) !important; }
+/* ===== Gapura & bunga: ukuran mengikuti kolom undangan (maks 480px), bukan lebar layar ===== */
+img[src*="gapura"]{
+  width:auto !important;height:auto !important;
+  max-width:calc(var(--w) * .88) !important;
+  max-height:48dvh !important;
+  object-fit:contain;
 }
+img[src*="depan-kiri"]  { transform:translateX(calc(var(--w) * .14))  !important; }
+img[src*="depan-kanan"] { transform:translateX(calc(var(--w) * -.14)) !important; }
