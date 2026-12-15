@@ -499,7 +499,16 @@ function geser(tujuan,dur,sel){
     else{lepas();el.style.scrollBehavior="";if(sel)sel()}
   });
 }
-$("#hint button").onclick=()=>geser(innerHeight*.6,900);
+function posisi(id){
+ const r=document.getElementById(id).getBoundingClientRect();
+ const bar=matchMedia("(max-aspect-ratio:1/1)").matches?60:0;   // tinggi menu bawah di HP
+ const y=r.top+scrollY-Math.max(16,(innerHeight-bar-r.height)/2);
+ return Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));
+}
+$("#hint button").onclick=()=>{
+ const y=posisi("salam");
+ geser(y,Math.min(1100,Math.max(700,450+Math.abs(y-scrollY)*.25)));
+};
 
 // paralaks lembut
 const L=$$(".ly[data-k]"),J=$("#judul");let cy=0;
