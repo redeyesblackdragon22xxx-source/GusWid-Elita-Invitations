@@ -522,6 +522,8 @@ setInterval(()=>{let d=Math.max(0,TANGGAL-Date.now());[864e5,36e5,6e4,1e3].forEa
 // ucapan: ubah/hapus boleh jika dari perangkat yang sama, atau nama sama dengan nama di link undangan
 const KL="u_lokal",KM="u_milik";let milik=JSON.parse(localStorage.getItem(KM)||"{}");
 const simpanM=()=>localStorage.setItem(KM,JSON.stringify(milik));
+// satu token tetap per perangkat, supaya kiriman ulang dikenali dan menggantikan data lama
+function tokenHP(){let t=localStorage.getItem("u_token");if(!t){t=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();localStorage.setItem("u_token",t)}return t}
 const norm=s=>String(s||"").toLowerCase().replace(/[-_+]/g," ").replace(/\s+/g," ").trim();
 async function aksi(d){
  d.tamu=tamu;
@@ -547,7 +549,7 @@ function render(a){const w=$("#daftar");w.textContent="";
     tombol("Hapus",async()=>{if(confirm("Hapus ucapan ini?")){const r=await aksi({aksi:"hapus",id:x.id,token:milik[x.id]||""}).catch(()=>({ok:0}));if(r.ok){delete milik[x.id];simpanM()}else alert("Gagal menghapus, coba lagi.");muat()}}));
    el.append(ak)}
   w.append(el)})}
-$("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]"),token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
+$("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]"),token=tokenHP();
  const hadir=f.get("hadir"),pesan=$("#pesan");
  btn.disabled=true;pesan.textContent="Mengirim…";
  const r=await aksi({aksi:"tambah",token,nama:f.get("nama").trim(),hadir,jumlah:hadir=="Hadir"?f.get("jumlah"):0,ucapan:f.get("ucapan").trim()}).catch(()=>({ok:0}));
