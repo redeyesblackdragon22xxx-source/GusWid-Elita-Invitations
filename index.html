@@ -94,8 +94,8 @@ a{color:inherit}
 .lubang{position:absolute;inset:0;perspective:1600px}
 .gapura{display:none}
 .daun{position:absolute;top:0;bottom:0;width:50.2%;background:#16294f 0 0/100% 100% no-repeat;overflow:hidden;backface-visibility:hidden;transition:transform 2.4s cubic-bezier(.65,0,.25,1)}
-.daun.kiri{left:0;transform-origin:left;background-image:url(assets/pintu-kiri.webp?v=3)}
-.daun.kanan{right:0;transform-origin:right;background-image:url(assets/pintu-kanan.webp?v=3)}
+.daun.kiri{left:0;transform-origin:left;background-image:url(assets/pintu-kiri.webp?v=4)}
+.daun.kanan{right:0;transform-origin:right;background-image:url(assets/pintu-kanan.webp?v=4)}
 .daun::after{content:"";position:absolute;top:0;bottom:0;width:70%;left:-90%;background:linear-gradient(100deg,transparent,rgba(255,236,180,.28),transparent);animation:sw 5s ease-in-out infinite}
 @keyframes sw{0%,50%{left:-90%}100%{left:140%}}
 .buka .daun.kiri{transform:rotateY(102deg)}.buka .daun.kanan{transform:rotateY(-102deg)}
@@ -253,7 +253,7 @@ html,body{background-color:#fefdfb}
   <div class="ly" id="pohonL" data-k="0.1"><i data-a="pohon-kiri"></i></div>
   <div class="ly" id="pohonR" data-k="0.1"><i data-a="pohon-kanan"></i></div>
   <div class="ly" id="air" data-k="0.03"><i data-a="air"></i></div>
-  <div class="ly" id="depan" data-k="0"><img class="pj ki" src="assets/view/depan-kiri.webp?v=3" alt=""><img class="pj ka" src="assets/view/depan-kanan.webp?v=3" alt=""></div>
+  <div class="ly" id="depan" data-k="0"><img class="pj ki" src="assets/view/depan-kiri.webp?v=4" alt=""><img class="pj ka" src="assets/view/depan-kanan.webp?v=4" alt=""></div>
  </div>
 
  <div id="judul">
@@ -265,8 +265,8 @@ html,body{background-color:#fefdfb}
  </div>
 
  <div id="pintu">
-  <div class="gerbang"><div class="lubang"><div class="daun kiri"></div><div class="daun kanan"></div></div><img class="gapura" src="assets/gapura-ukir.webp?v=1" alt="" loading="lazy" decoding="async"></div>
-  <img class="pj-pintu ki" src="assets/view/depan-kiri.webp?v=3" alt=""><img class="pj-pintu ka" src="assets/view/depan-kanan.webp?v=3" alt="">
+  <div class="gerbang"><div class="lubang"><div class="daun kiri"></div><div class="daun kanan"></div></div><img class="gapura" src="assets/gapura-ukir.webp?v=4" alt="" loading="lazy" decoding="async"></div>
+  <img class="pj-pintu ki" src="assets/view/depan-kiri.webp?v=4" alt=""><img class="pj-pintu ka" src="assets/view/depan-kanan.webp?v=4" alt="">
  </div>
  <div id="cover"><button id="buka" type="button" aria-label="Buka Undangan">Buka Undangan</button></div>
 </div>
@@ -302,7 +302,7 @@ html,body{background-color:#fefdfb}
     <div class="nm" style="font-size:2.2rem">Rabu, 30 Desember 2026</div>
     <p>Pukul 10.00 WITA – selesai</p>
     <p class="k" style="margin:10px 0 20px">Jl. Raya Buduk No.38, Buduk, Kec. Mengwi,<br>Kabupaten Badung, Bali 80351</p>
-    <div class="bs"><a id="maps" class="btn" target="_blank" rel="noopener">Lihat Lokasi</a><a id="kal" class="btn" target="_blank" rel="noopener">Simpan Tanggal</a></div>
+    <div class="bs"><a id="maps" class="btn" target="_blank" rel="noopener">Lihat Lokasi</a><a id="kal" class="btn" href="#" role="button">Simpan Tanggal</a></div>
   </div>
   <div class="cd up"><div><b id="c0">00</b><small>Hari</small></div><div><b id="c1">00</b><small>Jam</small></div><div><b id="c2">00</b><small>Menit</small></div><div><b id="c3">00</b><small>Detik</small></div></div>
 </section>
@@ -364,7 +364,7 @@ html,body{background-color:#fefdfb}
 const RSVP_URL="https://script.google.com/macros/s/AKfycbxIqGgMyRIqwNOs0mlOPsPwp5MG4hVnCJPhm7nc3ZMjISWvB9VL1hasKqGir4hB4ji-og/exec";   // URL Web App Apps Script (kosong = ucapan hanya tersimpan di browser)
 const TANGGAL=new Date("2026-12-30T10:00:00+08:00");
 const MAPS="https://maps.app.goo.gl/epypfBDpb3YrJZRK6";
-const V="?v=3";      // NAIKKAN angka ini (v=4, v=5, ...) setiap kali mengganti gambar/musik di folder assets
+const V="?v=4";      // NAIKKAN angka ini (v=5, v=6, ...) setiap kali mengganti gambar/musik di folder assets
 /* ======================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
@@ -377,7 +377,21 @@ $$(".tamu").forEach(e=>e.textContent=tamu||"Tamu Undangan");
 document.title=(tamu?tamu+" · ":"")+document.title;
 $("[name=nama]").value=tamu;$("[name=nama]").readOnly=!!tamu;   // link bernama = satu konfirmasi atas nama itu
 $("#maps").href=MAPS;
-$("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pawiwahan Widhyaadnyana & Elita")+"&dates=20261230T020000Z/20261230T060000Z&location="+encodeURIComponent("Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351");
+
+// simpan tanggal: file .ics, dibuka oleh app kalender bawaan HP
+$("#kal").onclick=e=>{
+ e.preventDefault();
+ const lok="Jl. Raya Buduk No.38\\, Buduk\\, Kec. Mengwi\\, Kabupaten Badung\\, Bali 80351";
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Undangan Widi Elita//ID","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+  "BEGIN:VEVENT","UID:pawiwahan-widi-elita-20261230@undangan","DTSTAMP:20261201T000000Z",
+  "DTSTART:20261230T020000Z","DTEND:20261230T060000Z",
+  "SUMMARY:Pawiwahan Widhyaadnyana & Elita","LOCATION:"+lok,"DESCRIPTION:Peta lokasi: "+MAPS,
+  "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Pawiwahan Widi & Elita besok","END:VALARM",
+  "END:VEVENT","END:VCALENDAR"].join("\r\n");
+ const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="pawiwahan-widi-elita.ics";
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000)};
 
 // pemandangan: aset HP (tegak) atau PC (lebar) dipilih dari rasio layar
 const BATAS_PC=0.72;   // lebar/tinggi layar >= angka ini → pakai aset PC
