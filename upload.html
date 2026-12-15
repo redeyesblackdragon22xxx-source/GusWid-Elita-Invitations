@@ -94,7 +94,7 @@ input[type=file]{display:none}
   <svg class="orn" viewBox="0 0 200 44"><path d="M0 22H78M122 22H200" stroke="#b99555" stroke-width="1"/><use href="#jepun" transform="translate(100 22) scale(.9)"/></svg>
   <p class="ket">Pilih foto atau video dari galeri, atau ambil langsung, lalu kirim. Kenangan Anda akan tersimpan di album kedua mempelai.</p>
 
-  <input id="nama" placeholder="Nama Anda (opsional)" maxlength="40" autocomplete="name">
+  <input id="nama" placeholder="Nama Anda (opsional)" maxlength="40" autocomplete="off">
   <input id="file" type="file" accept="image/*,video/*" multiple>
 
   <div id="aksi">
@@ -147,7 +147,6 @@ muatGambar();
 
 /* unggah foto & video */
 const nama=$("#nama"),file=$("#file"),grid=$("#grid"),pesan=$("#pesan"),bKirim=$("#kirim"),bPilih=$("#pilih"),bar=$("#progres");
-try{nama.value=localStorage.getItem("up_nama")||""}catch(e){}
 let items=[],sibuk=false,nomor=0;
 
 const TIPE_VIDEO={mp4:"video/mp4",mov:"video/quicktime",m4v:"video/x-m4v",webm:"video/webm","3gp":"video/3gpp"};
@@ -260,7 +259,6 @@ const kirimSatu=it=>it.video?kirimVideo(it):kirimFoto(it);
 
 bKirim.onclick=async()=>{
  if(!UPLOAD_URL){pesan.textContent="Halaman ini belum disambungkan ke Drive.";return}
- try{localStorage.setItem("up_nama",nama.value.trim())}catch(e){}
  const antri=items.filter(i=>i.state=="tunggu"||i.state=="gagal");
  if(!antri.length)return;
  sibuk=true;bPilih.disabled=true;nama.disabled=true;bar.style.display="block";
