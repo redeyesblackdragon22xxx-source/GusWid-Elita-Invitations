@@ -55,11 +55,13 @@ main{position:relative;z-index:5;min-height:100svh;display:flex;align-items:cent
 #aksi{margin-top:14px;display:flex;flex-direction:column;gap:12px;align-items:center}
 #grid{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .th{position:relative;aspect-ratio:1;background:#e8eef9 center/cover no-repeat;border:1px solid var(--line);overflow:hidden}
+.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.th .vb{position:absolute;left:4px;bottom:4px;padding:0 7px;border-radius:10px;background:rgba(14,36,80,.85);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.1em}
 .th .st{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;font-weight:700;color:#fff;background:rgba(14,36,80,.0);transition:background .3s}
 .th.kirim .st{background:rgba(14,36,80,.55);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
 .th.ok .st{background:rgba(30,110,70,.55)}
 .th.gagal .st{background:rgba(150,30,30,.6);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
-.th .x{position:absolute;top:4px;right:4px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(14,36,80,.85);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.th .x{position:absolute;top:4px;right:4px;z-index:2;width:26px;height:26px;border:0;border-radius:50%;background:rgba(14,36,80,.85);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 #pesan{min-height:1.6em;margin-top:16px;font-size:1rem;font-weight:600;color:var(--blue)}
 .cat{margin-top:16px;font-size:.85rem;color:var(--soft);line-height:1.5}
 #progres{height:4px;margin-top:14px;background:var(--line);border-radius:4px;overflow:hidden;display:none}
@@ -90,28 +92,30 @@ input[type=file]{display:none}
   <div class="nm judul2">Bagikan Momen Bahagia</div>
   <div class="sub">Widi &amp; Elita · 30 Desember 2026</div>
   <svg class="orn" viewBox="0 0 200 44"><path d="M0 22H78M122 22H200" stroke="#b99555" stroke-width="1"/><use href="#jepun" transform="translate(100 22) scale(.9)"/></svg>
-  <p class="ket">Pilih foto dari galeri atau ambil langsung, lalu kirim. Foto Anda akan tersimpan di album kenangan kedua mempelai.</p>
+  <p class="ket">Pilih foto atau video dari galeri, atau ambil langsung, lalu kirim. Kenangan Anda akan tersimpan di album kedua mempelai.</p>
 
   <input id="nama" placeholder="Nama Anda (opsional)" maxlength="40" autocomplete="name">
-  <input id="file" type="file" accept="image/*" multiple>
+  <input id="file" type="file" accept="image/*,video/*" multiple>
 
   <div id="aksi">
-   <button id="pilih" class="btn alt" type="button">Pilih Foto</button>
-   <button id="kirim" class="btn" type="button" disabled>Kirim Foto</button>
+   <button id="pilih" class="btn alt" type="button">Pilih Foto / Video</button>
+   <button id="kirim" class="btn" type="button" disabled>Kirim</button>
   </div>
   <div id="progres"><b></b></div>
   <div id="grid"></div>
   <div id="pesan" role="status"></div>
-  <p class="cat">Foto yang sudah terkirim tidak dapat diubah atau dihapus dari halaman ini.</p>
+  <p class="cat">Video membutuhkan waktu lebih lama. Mohon jangan tutup halaman ini sampai selesai. Yang sudah terkirim tidak dapat diubah atau dihapus dari halaman ini.</p>
  </div>
 </main>
 
 <script>
 /* ===== PENGATURAN ===== */
 const UPLOAD_URL="https://script.google.com/macros/s/AKfycbxO9o9lE1H6k6ynZaknSsUOBXKuUwPAJ05VLBseId_DnqmqLV2gqGa7FJdIdDmNvpwZ/exec";   // URL Web App Apps Script
-const MAKS_FILE=20;       // jumlah foto yang menunggu dikirim sekaligus
+const MAKS_FILE=20;       // jumlah file yang menunggu dikirim sekaligus
 const MAKS_SISI=2560;     // sisi terpanjang foto setelah diperkecil (piksel)
 const KUALITAS=.88;       // kualitas JPEG (0-1)
+const MAKS_VIDEO_MB=300;  // batas ukuran video (samakan dengan Code.gs)
+const BAGIAN=5242880;     // ukuran tiap potongan video (kelipatan 256 KB)
 const V="?v=4";
 /* ======================= */
 const $=s=>document.querySelector(s);
@@ -141,36 +145,53 @@ function muatGambar(){
 addEventListener("resize",()=>{atur();if(pilihSet()!==set){set=pilihSet();muatGambar()}});
 muatGambar();
 
-/* unggah foto */
+/* unggah foto & video */
 const nama=$("#nama"),file=$("#file"),grid=$("#grid"),pesan=$("#pesan"),bKirim=$("#kirim"),bPilih=$("#pilih"),bar=$("#progres");
-nama.value=localStorage.getItem("up_nama")||"";
+try{nama.value=localStorage.getItem("up_nama")||""}catch(e){}
 let items=[],sibuk=false,nomor=0;
+
+const TIPE_VIDEO={mp4:"video/mp4",mov:"video/quicktime",m4v:"video/x-m4v",webm:"video/webm","3gp":"video/3gpp"};
+const ekstDari=n=>(String(n).split(".").pop()||"").toLowerCase();
+const adalahVideo=f=>/^video\//i.test(f.type)||!!TIPE_VIDEO[ekstDari(f.name)];
+const tipeVideo=f=>/^video\/(mp4|quicktime|x-m4v|webm|3gpp)$/i.test(f.type)?f.type.toLowerCase():(TIPE_VIDEO[ekstDari(f.name)]||"");
 
 function segar(){
  grid.textContent="";
  items.forEach(it=>{
   const d=document.createElement("div");d.className="th "+it.state;
-  d.style.backgroundImage="url("+it.url+")";
+  if(it.video){
+   const v=document.createElement("video");v.src=it.url+"#t=0.1";v.muted=true;v.playsInline=true;v.preload="metadata";d.append(v);
+   const b=document.createElement("span");b.className="vb";b.textContent="VIDEO";d.append(b);
+  }else d.style.backgroundImage="url("+it.url+")";
   const s=document.createElement("div");s.className="st";
-  s.textContent=it.state=="ok"?"✓":it.state=="kirim"?"Kirim…":it.state=="gagal"?"Gagal":"";
-  d.append(s);
-  if(it.state=="tunggu"&&!sibuk){const x=document.createElement("button");x.type="button";x.className="x";x.textContent="×";x.setAttribute("aria-label","Batalkan pilihan foto");
+  s.textContent=it.state=="ok"?"✓":it.state=="kirim"?(it.video&&it.pct!=null?it.pct+"%":"Kirim…"):it.state=="gagal"?"Gagal":"";
+  it.stEl=s;d.append(s);
+  if(it.state=="tunggu"&&!sibuk){const x=document.createElement("button");x.type="button";x.className="x";x.textContent="×";x.setAttribute("aria-label","Batalkan pilihan");
    x.onclick=()=>{URL.revokeObjectURL(it.url);items=items.filter(z=>z!==it);segar()};d.append(x)}
   grid.append(d)});
  const tunggu=items.filter(i=>i.state=="tunggu"||i.state=="gagal").length;
  bKirim.disabled=sibuk||!tunggu;
- bKirim.textContent=tunggu?"Kirim "+tunggu+" Foto":"Kirim Foto";
+ bKirim.textContent=tunggu?"Kirim "+tunggu+" File":"Kirim";
 }
 bPilih.onclick=()=>file.click();
 file.onchange=()=>{
- const baru=[...file.files].filter(f=>/^image\//i.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+ let info="";
+ const baru=[];
+ [...file.files].forEach(f=>{
+  if(adalahVideo(f)){
+   if(!tipeVideo(f)){info="Format video tidak didukung (pakai MP4 atau MOV).";return}
+   if(f.size>MAKS_VIDEO_MB*1048576){info="Video terlalu besar, maksimal "+MAKS_VIDEO_MB+" MB per video.";return}
+   baru.push(f);
+  }else if(/^image\//i.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name))baru.push(f);
+ });
  let ruang=MAKS_FILE-items.filter(i=>i.state!="ok").length;
- if(baru.length>ruang)pesan.textContent="Maksimal "+MAKS_FILE+" foto sekali kirim. Kirim dulu, lalu pilih lagi.";
- else pesan.textContent="";
- baru.slice(0,Math.max(0,ruang)).forEach(f=>items.push({id:++nomor,file:f,url:URL.createObjectURL(f),state:"tunggu"}));
+ if(baru.length>ruang)info="Maksimal "+MAKS_FILE+" file sekali kirim. Kirim dulu, lalu pilih lagi.";
+ pesan.textContent=info;
+ baru.slice(0,Math.max(0,ruang)).forEach(f=>items.push({id:++nomor,file:f,video:adalahVideo(f),url:URL.createObjectURL(f),state:"tunggu"}));
  file.value="";segar();
 };
 
+/* ---- foto ---- */
 async function kecilkan(f){
  try{
   const bm=await createImageBitmap(f,{imageOrientation:"from-image"});
@@ -182,37 +203,79 @@ async function kecilkan(f){
  }catch(e){}
  if(f.size<=12*1048576&&/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type))return{blob:f,tipe:f.type};
  if(f.size<=12*1048576&&!f.type)return{blob:f,tipe:"image/jpeg"};
- throw new Error("format");
+ throw new Error("format foto tidak dikenali");
 }
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(b)});
-async function kirimSatu(it){
- const k=await kecilkan(it.file),data=await b64(k.blob);
+
+async function panggil(o){
  let r;
- try{r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nama:nama.value.trim(),tipe:k.tipe,data,web:""})})}
+ try{r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})}
  catch(e){throw new Error("tidak tersambung ke server ("+e.message+")")}
  const t=await r.text();let j;
  try{j=JSON.parse(t)}catch(e){throw new Error("server bukan JSON, cek akses deploy")}
  if(!j.ok)throw new Error(j.err||"ditolak server");
+ return j;
 }
+async function kirimFoto(it){
+ const k=await kecilkan(it.file),data=await b64(k.blob);
+ await panggil({nama:nama.value.trim(),tipe:k.tipe,data,web:""});
+}
+
+/* ---- video (potongan langsung ke Drive) ---- */
+function kirimBagian(url,blob,awal,akhir,total,tipe,onProg){
+ return new Promise((ok,no)=>{
+  const x=new XMLHttpRequest();
+  x.open("PUT",url);
+  x.setRequestHeader("Content-Range","bytes "+awal+"-"+akhir+"/"+total);
+  x.upload.onprogress=e=>{if(e.lengthComputable)onProg(e.loaded)};
+  x.onload=()=>{if(x.status==200||x.status==201||x.status==308)ok(x.status);else no(new Error("Drive menjawab "+x.status))};
+  x.onerror=()=>no(new Error("koneksi terputus saat mengirim video"));
+  x.ontimeout=()=>no(new Error("waktu habis saat mengirim video"));
+  x.timeout=180000;
+  x.send(blob);
+ });
+}
+async function kirimVideo(it){
+ const f=it.file,tipe=tipeVideo(f);
+ const m=await panggil({aksi:"mulai",nama:nama.value.trim(),tipe,ukuran:f.size,origin:location.origin,web:""});
+ let pos=0;it.pct=0;
+ while(pos<f.size){
+  const akhir=Math.min(pos+BAGIAN,f.size);
+  let ok=false,err;
+  for(let t=0;t<3&&!ok;t++){
+   try{
+    await kirimBagian(m.url,f.slice(pos,akhir),pos,akhir-1,f.size,tipe,n=>{
+     it.pct=Math.min(99,Math.round((pos+n)/f.size*100));
+     if(it.stEl)it.stEl.textContent=it.pct+"%";
+    });
+    ok=true;
+   }catch(e){err=e;await new Promise(r=>setTimeout(r,1500))}
+  }
+  if(!ok)throw err;
+  pos=akhir;
+ }
+ it.pct=100;
+}
+const kirimSatu=it=>it.video?kirimVideo(it):kirimFoto(it);
 
 bKirim.onclick=async()=>{
  if(!UPLOAD_URL){pesan.textContent="Halaman ini belum disambungkan ke Drive.";return}
- localStorage.setItem("up_nama",nama.value.trim());
+ try{localStorage.setItem("up_nama",nama.value.trim())}catch(e){}
  const antri=items.filter(i=>i.state=="tunggu"||i.state=="gagal");
  if(!antri.length)return;
  sibuk=true;bPilih.disabled=true;nama.disabled=true;bar.style.display="block";
  let selesai=0,gagal=0,alasan="";
  for(const it of antri){
-  it.state="kirim";segar();
-  pesan.textContent="Mengunggah "+(selesai+gagal+1)+" dari "+antri.length+"…";
-    let ok=false;
+  it.state="kirim";it.pct=null;segar();
+  pesan.textContent=(it.video?"Mengunggah video ":"Mengunggah ")+(selesai+gagal+1)+" dari "+antri.length+"…";
+  let ok=false;
   for(let t=0;t<2&&!ok;t++){try{await kirimSatu(it);ok=true}catch(e){alasan=e.message;if(t==0)await new Promise(r=>setTimeout(r,1200))}}
   it.state=ok?"ok":"gagal";ok?selesai++:gagal++;
   bar.firstElementChild.style.width=((selesai+gagal)/antri.length*100)+"%";
   segar();
  }
  sibuk=false;bPilih.disabled=false;nama.disabled=false;
- pesan.textContent=gagal?selesai+" foto terkirim, "+gagal+" gagal ("+alasan+"). Ketuk Kirim untuk mencoba lagi.":"Terima kasih! "+selesai+" foto sudah tersimpan.";
+ pesan.textContent=gagal?selesai+" file terkirim, "+gagal+" gagal ("+alasan+"). Ketuk Kirim untuk mencoba lagi.":"Terima kasih! "+selesai+" file sudah tersimpan.";
  setTimeout(()=>{bar.style.display="none";bar.firstElementChild.style.width="0"},1200);
  segar();
 };
