@@ -402,26 +402,34 @@ $("#buka").onclick=async()=>{
 
 // tab navigasi
 const secs=$$("[data-tab]"),tabs=$$("#tab a");
+let kunciTab=null;
 tabs.forEach(a=>a.onclick=()=>{
   const id=a.dataset.t;
   const y=id=="beranda"?0:document.getElementById(id).getBoundingClientRect().top+scrollY;
-  const dur=Math.min(4500,Math.max(1800,Math.abs(y-scrollY)*1.2)); // ms
-  geser(y,dur);
+  const dur=Math.min(7000,Math.max(2500,Math.abs(y-scrollY)*3));
+  kunciTab=id;aktif();
+  geser(y,dur,()=>{kunciTab=null;aktif()});
 });
-function aktif(){let cur="beranda";secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.dataset.tab});tabs.forEach(a=>a.classList.toggle("on",a.dataset.t==cur))}
+function aktif(){
+  let cur=kunciTab||"beranda";
+  if(!kunciTab)secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.dataset.tab});
+  tabs.forEach(a=>a.classList.toggle("on",a.dataset.t==cur))
+}
 addEventListener("scroll",aktif,{passive:true});aktif();
-function geser(tujuan,dur){
- const el=document.documentElement,awal=scrollY,jarak=tujuan-awal,t0=performance.now();
- let batal=false;const stop=()=>{batal=true};
- el.style.scrollBehavior="auto";
- addEventListener("wheel",stop,{once:true,passive:true});
- addEventListener("touchstart",stop,{once:true,passive:true});
- (function f(t){
-  if(batal){el.style.scrollBehavior="";return}
-  const p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-  scrollTo(0,awal+jarak*e);
-  if(p<1)requestAnimationFrame(f);else el.style.scrollBehavior="";
- })(t0);
+function geser(tujuan,dur,sel){
+  const el=document.documentElement,awal=scrollY,jarak=tujuan-awal,t0=performance.now();
+  let batal=false;
+  const stop=()=>{batal=true};
+  const beres=()=>{removeEventListener("wheel",stop);removeEventListener("touchstart",stop);el.style.scrollBehavior="";if(sel)sel()};
+  el.style.scrollBehavior="auto";
+  addEventListener("wheel",stop,{passive:true});
+  addEventListener("touchstart",stop,{passive:true});
+  (function f(t){
+    if(batal){beres();return}
+    const p=Math.min(1,(t-t0)/dur),e=-(Math.cos(Math.PI*p)-1)/2;
+    scrollTo(0,awal+jarak*e);
+    if(p<1)requestAnimationFrame(f);else beres();
+  })(t0);
 }
 $("#hint button").onclick=()=>geser(innerHeight*.6,1800);
 
