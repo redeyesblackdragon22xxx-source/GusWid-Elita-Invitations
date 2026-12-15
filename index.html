@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#f6f9fe;--ink:#14305c;--soft:#5b6f94;--blue:#2c5ba5;--line:#d6e2f4;--gold:#b99555;--gold2:#e2c57d;--air-naik:4%;--air-lebar:3%}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior:none}
+html{scrollbar-width:none;overscroll-behavior:none}
 ::-webkit-scrollbar{display:none}
 body{background:var(--bg);font-family:'Cormorant Garamond',serif;color:var(--ink);font-size:19px;font-weight:500;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.kunci{overflow:hidden;height:100svh}
@@ -179,6 +179,7 @@ textarea{resize:vertical;min-height:84px}
 @media (max-aspect-ratio:1/1){
  #tab{left:0;right:0;bottom:0;transform:translateY(100%);border-radius:0;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffdf9;border-top:1px solid var(--gold)}
  .selesai #tab{transform:none}
+#tab a{padding:9px 6px;letter-spacing:.08em}
  .pj{width:min(42vw,300px);bottom:-4px}
  .pj.ki{left:-4px}.pj.ka{right:-4px}
  .pj-pintu{display:block;position:absolute;bottom:-4px;width:54vw;z-index:3;pointer-events:none;transition:transform 2s ease,opacity 1.4s ease;filter:drop-shadow(0 0 2px rgba(8,22,55,.95)) drop-shadow(0 0 1px rgba(8,22,55,.9)) drop-shadow(0 8px 14px rgba(8,22,55,.6))}
@@ -202,7 +203,7 @@ textarea{resize:vertical;min-height:84px}
  .lubang{inset:37.8% 29.1% 8.4% 29.1%}
  .buka .gerbang{transform:translateX(-50%) scale(2.6)}
  #sesi{background:none;padding:0 24px 16svh}
- #sesi section.p{max-width:620px;padding:56px 52px;margin:0 auto 16svh;background:#fffdf9;border:1px solid var(--line);outline:1px solid rgba(185,149,85,.55);outline-offset:-10px;box-shadow:0 24px 70px rgba(20,48,92,.18)} #sesi section.p:last-child{margin-bottom:0}
+ #sesi section.p{max-width:620px;padding:56px 52px;margin:0 auto 16svh;will-change:transform;background:#fffdf9;border:1px solid var(--line);outline:1px solid rgba(185,149,85,.55);outline-offset:-10px;box-shadow:0 24px 70px rgba(20,48,92,.18)} #sesi section.p:last-child{margin-bottom:0}
  .kt{box-shadow:none}
 }
 
@@ -263,7 +264,7 @@ html,body{background-color:#fefdfb}
  <div id="cover"><button id="buka" type="button" aria-label="Buka Undangan">Buka Undangan</button></div>
 </div>
 
-<nav id="tab"><a data-t="beranda">Beranda</a><a data-t="mempelai">Mempelai</a><a data-t="acara">Acara</a><a data-t="ucapan">Ucapan</a></nav>
+<nav id="tab"><a data-t="beranda">Beranda</a><a data-t="mempelai">Mempelai</a><a data-t="acara">Acara</a><a data-t="hadiah">Hadiah</a><a data-t="ucapan">Ucapan</a></nav>
 <button id="mus" title="Matikan musik" aria-label="Matikan musik"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <main>
@@ -299,10 +300,10 @@ html,body{background-color:#fefdfb}
   <div class="cd up"><div><b id="c0">00</b><small>Hari</small></div><div><b id="c1">00</b><small>Jam</small></div><div><b id="c2">00</b><small>Menit</small></div><div><b id="c3">00</b><small>Detik</small></div></div>
 </section>
 
-<section class="p" id="hadiah" data-tab="acara">
-<div class="r lb">Tanda Kasih</div>
-<p class="up k">Doa restu Anda sudah menjadi hadiah terindah bagi kami. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
-<div class="kt up">
+<section class="p" id="hadiah" data-tab="hadiah">
+<div class="lb">Tanda Kasih</div>
+<p class="k">Doa restu Anda sudah menjadi hadiah terindah bagi kami. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
+<div class="kt">
 <div class="lb" style="margin-bottom:6px">BCA</div>
 <div style="font-size:1.9rem;font-weight:700;letter-spacing:.08em">6700415595</div>
 <p>a.n. Ida Bagus Widhyaadnyana</p>
@@ -421,6 +422,7 @@ tabs.forEach(a=>a.onclick=()=>{
     const bar=matchMedia("(max-aspect-ratio:1/1)").matches?60:0; // tinggi menu bawah di HP
     y=r.top+scrollY-Math.max(16,(innerHeight-bar-r.height)/2);
   }
+  y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight)); // jangan melebihi ujung halaman
   const dur=Math.min(3500,Math.max(1400,Math.abs(y-scrollY)*1.6));
   kunciTab=id;aktif();
   geser(y,dur,()=>{kunciTab=null;aktif()});
