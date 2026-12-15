@@ -458,6 +458,9 @@ pet.innerHTML='<div class="jari"><span class="cincin"></span><span class="cincin
 $("#cover").append(pet);
 const tPet=setTimeout(()=>pet.classList.add("on"),3000);   // ubah 3000 untuk mengatur lamanya (milidetik)
 
+// ketuk untuk membuka
+history.scrollRestoration="manual";
+let selesai=false;
 $("#buka").onclick=async()=>{
  const b=document.body,tbl=$("#buka");
  clearTimeout(tPet);pet.remove();
