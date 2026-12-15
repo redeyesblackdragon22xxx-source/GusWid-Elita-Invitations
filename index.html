@@ -112,15 +112,16 @@ a{color:inherit}
 @keyframes kedip{from{opacity:.4}to{opacity:1}}
 
 /* PETUNJUK KETUK */
-#petunjuk{position:absolute;left:0;right:0;bottom:16svh;z-index:7;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;opacity:0;transition:opacity .9s}
+#petunjuk{position:absolute;left:0;right:0;top:55%;z-index:7;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;opacity:0;transition:opacity .9s}
 #petunjuk.on{opacity:1}
-#petunjuk .jari{position:relative;width:70px;height:70px;display:grid;place-items:center}
-#petunjuk .cincin{position:absolute;inset:0;border:2px solid var(--gold2);border-radius:50%;opacity:0;animation:riak 2s ease-out infinite}
+#petunjuk .jari{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(14,36,80,.9);border:1.5px solid var(--gold2);box-shadow:0 6px 18px rgba(8,22,55,.45);display:grid;place-items:center}
+#petunjuk .cincin{position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;opacity:0;animation:riak 2s ease-out infinite}
 #petunjuk .c2{animation-delay:1s}
-#petunjuk svg{position:relative;width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(8,22,55,.85));animation:ketuk 2s ease-in-out infinite}
-#petunjuk b{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(8,22,55,.95),0 0 3px rgba(8,22,55,.95);text-align:center;padding:0 20px}
-@keyframes riak{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-@keyframes ketuk{0%,100%{transform:translateY(-4px) scale(1)}45%{transform:translateY(8px) scale(.9)}}
+#petunjuk svg{position:relative;width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:ketuk 2s ease-in-out infinite}
+#petunjuk b{padding:9px 20px;border-radius:30px;background:rgba(14,36,80,.92);border:1px solid var(--gold2);box-shadow:0 6px 18px rgba(8,22,55,.45);font-size:.82rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;white-space:nowrap}
+@keyframes riak{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes ketuk{0%,100%{transform:translateY(-3px) scale(1)}45%{transform:translateY(4px) scale(.9)}}
+@media (min-aspect-ratio:1/1){#petunjuk{top:64%}}
 @media (prefers-reduced-motion:reduce){#petunjuk .cincin,#petunjuk svg{animation:none}#petunjuk .cincin{display:none}}
 
 .sm{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);--tc:var(--gold2)}
