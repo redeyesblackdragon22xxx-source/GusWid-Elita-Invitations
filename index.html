@@ -464,7 +464,7 @@ tabs.forEach(a=>a.onclick=()=>{
     y=r.top+scrollY-Math.max(16,(innerHeight-bar-r.height)/2);
   }
   y=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight)); // jangan melebihi ujung halaman
-  const dur=Math.min(3500,Math.max(1400,Math.abs(y-scrollY)*1.6));
+  const dur=Math.min(1100,Math.max(600,450+Math.abs(y-scrollY)*.25));
   kunciTab=id;aktif();
   geser(y,dur,()=>{kunciTab=null;aktif()});
 });
@@ -478,30 +478,34 @@ addEventListener("scroll",aktif,{passive:true});aktif();
 let anim=0;
 function geser(tujuan,dur,sel){
   const id=++anim; // animasi sebelumnya otomatis batal
-  const el=document.documentElement,awal=scrollY,jarak=tujuan-awal,t0=performance.now();
+  const el=document.documentElement,awal=scrollY,jarak=tujuan-awal;
+  let t0=null;                               // mulai dihitung dari frame pertama, agar tidak meloncat
   let batal=false;
   const stop=()=>{batal=true};
   const lepas=()=>{removeEventListener("wheel",stop);removeEventListener("touchstart",stop)};
   el.style.scrollBehavior="auto";
   addEventListener("wheel",stop,{passive:true});
   addEventListener("touchstart",stop,{passive:true});
-  (function f(t){
+  requestAnimationFrame(function f(t){
     if(id!==anim){lepas();return}            // digantikan animasi baru: diam saja
     if(batal){lepas();el.style.scrollBehavior="";if(sel)sel();return} // user menggulir sendiri
-    const p=Math.min(1,(t-t0)/dur),e=-(Math.cos(Math.PI*p)-1)/2;
+    if(t0===null)t0=t;
+    const p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; // ease in-out
     scrollTo(0,awal+jarak*e);
     if(p<1)requestAnimationFrame(f);
     else{lepas();el.style.scrollBehavior="";if(sel)sel()}
-  })(t0);
+  });
 }
-$("#hint button").onclick=()=>geser(innerHeight*.6,1800);
+$("#hint button").onclick=()=>geser(innerHeight*.6,900);
 
 // paralaks lembut
 const L=$$(".ly[data-k]"),J=$("#judul");let cy=0;
-(function tick(){if(selesai){const s=scrollY;cy+=(Math.min(s,innerHeight)-cy)*.08;
+let sLama=-1,cyLama=-1;
+(function tick(){if(selesai){const s=scrollY,target=Math.min(s,innerHeight);cy+=(target-cy)*.12;if(Math.abs(target-cy)<.3)cy=target;
+ if(s!==sLama||cy!==cyLama){sLama=s;cyLama=cy;
  $("#hint").style.opacity=Math.max(0,1-s/120);$("#hint").style.pointerEvents=s>60?"none":"auto";
  L.forEach(l=>l.style.transform="translate3d(0,"+(-cy*l.dataset.k*.5).toFixed(1)+"px,0)");
- J.style.opacity=Math.max(0,1-s/(innerHeight*.45));J.style.transform="translateY("+(-s*.3).toFixed(1)+"px)"}
+ J.style.opacity=Math.max(0,1-s/(innerHeight*.45));J.style.transform="translate3d(0,"+(-s*.3).toFixed(1)+"px,0)"}}
  requestAnimationFrame(tick)})();
 
 // pusatkan monogram berdasarkan bentuk goresan huruf asli
