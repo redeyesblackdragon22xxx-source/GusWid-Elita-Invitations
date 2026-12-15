@@ -160,9 +160,21 @@ form{display:flex;flex-direction:column;gap:14px;text-align:left;margin-top:22px
 input,select,textarea{width:100%;padding:10px 2px;border:0;border-bottom:1px solid rgba(20,48,92,.3);background:transparent;outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 textarea{resize:vertical;min-height:84px}
-.rd{display:flex;gap:20px;font-size:.95rem}.rd label{display:flex;gap:6px;align-items:center}.rd input{width:auto}
+.rd{display:flex;gap:10px;justify-content:center;margin:2px 0 4px}
+.rd label{flex:1;max-width:180px;cursor:pointer}
+.rd input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.rd span{display:block;text-align:center;padding:10px 12px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:.95rem;letter-spacing:.04em;transition:background .3s,color .3s,border-color .3s}
+.rd input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.rd input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.rek{width:100%;max-width:380px;margin:22px auto 0;padding:26px 22px 24px;text-align:center;background:linear-gradient(#fff,#f7faff);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;box-shadow:0 8px 26px rgba(20,48,92,.08)}
+.rek[hidden]{display:none}
+.rek .k{font-size:.95rem;line-height:1.55;margin-bottom:14px}
+.rek .lb{margin-bottom:4px}
+.rek-no{font-size:2rem;font-weight:700;letter-spacing:.1em;line-height:1.3;color:var(--ink)}
+.rek p{margin-top:2px}
+.rek .btn{margin-top:18px;padding:10px 26px}
 #pesan{min-height:1.4em;font-size:.95rem;color:var(--blue);text-align:center}
-#daftar{margin-top:30px;max-height:460px;overflow:auto;text-align:left}
+#daftar{margin-top:34px;padding-top:6px;border-top:1px solid var(--line);max-height:460px;overflow:auto;text-align:left}
 .u{padding:16px 0;border-bottom:1px solid var(--line)}
 .u b{display:block;font-size:1.1rem}.u small{display:block;color:var(--soft);font-size:.8rem}
 .u p{margin-top:4px}
@@ -303,11 +315,11 @@ html,body{background-color:#fefdfb}
 <section class="p" id="hadiah" data-tab="hadiah">
 <div class="lb">Tanda Kasih</div>
 <p class="k">Doa restu Anda sudah menjadi hadiah terindah bagi kami. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
-<div class="kt">
-<div class="lb" style="margin-bottom:6px">BCA</div>
-<div style="font-size:1.9rem;font-weight:700;letter-spacing:.08em">6700415595</div>
+<div class="rek">
+<div class="lb">BCA</div>
+<div class="rek-no">6700415595</div>
 <p>a.n. Ida Bagus Widhyaadnyana</p>
-<button type="button" class="btn" id="salinRek" style="margin-top:16px">Salin Nomor</button>
+<button type="button" class="btn salin">Salin Nomor</button>
 </div>
 </section>
 
@@ -316,8 +328,15 @@ html,body{background-color:#fefdfb}
   <p class="up k">Kehadiran dan doa restu Anda sangat berarti bagi kami.</p>
   <form id="form" class="up">
     <input name="nama" placeholder="Nama" required maxlength="60">
-    <div class="rd"><label><input type="radio" name="hadir" value="Hadir" checked> Hadir</label><label><input type="radio" name="hadir" value="Tidak Hadir"> Tidak Hadir</label></div>
+    <div class="rd"><label><input type="radio" name="hadir" value="Hadir" checked><span>Hadir</span></label><label><input type="radio" name="hadir" value="Tidak Hadir"><span>Tidak Hadir</span></label></div>
     <select name="jumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option></select>
+    <div id="rekForm" class="rek" hidden>
+      <p class="k">Terima kasih atas doa dan restunya. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
+      <div class="lb">BCA</div>
+      <div class="rek-no">6700415595</div>
+      <p>a.n. Ida Bagus Widhyaadnyana</p>
+      <button type="button" class="btn salin">Salin Nomor</button>
+    </div>
     <textarea name="ucapan" placeholder="Ucapan dan doa" required maxlength="500"></textarea>
     <button class="btn" style="align-self:center">Kirim</button>
     <div id="pesan"></div>
@@ -512,9 +531,13 @@ $("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),
  btn.disabled=false};
 muat();
 
+// pilihan kehadiran: Tidak Hadir menampilkan rekening dan menyembunyikan jumlah orang
+function atasHadir(){const t=$("[name=hadir]:checked").value=="Tidak Hadir";$("#rekForm").hidden=!t;$("[name=jumlah]").style.display=t?"none":""}
+$$("[name=hadir]").forEach(r=>r.onchange=atasHadir);atasHadir();
+
 // salin nomor rekening
-$("#salinRek").onclick=async e=>{const b=e.target,no="6700415595";
+$$(".salin").forEach(b=>b.onclick=async()=>{const no="6700415595";
  try{await navigator.clipboard.writeText(no)}catch(x){const t=document.createElement("textarea");t.value=no;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
- b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin Nomor",2000)};
+ b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin Nomor",2000)});
 </script>
 </body></html>
