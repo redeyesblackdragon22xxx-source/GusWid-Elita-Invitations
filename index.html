@@ -164,7 +164,7 @@ textarea{resize:vertical;min-height:84px}
 #pesan{min-height:1.4em;font-size:.95rem;color:var(--blue);text-align:center}
 #daftar{margin-top:30px;max-height:460px;overflow:auto;text-align:left}
 .u{padding:16px 0;border-bottom:1px solid var(--line)}
-.u b{font-size:1.1rem}.u small{display:block;color:var(--soft);font-size:.8rem}
+.u b{display:block;font-size:1.1rem}.u small{display:block;color:var(--soft);font-size:.8rem}
 .u p{margin-top:4px}
 .aks{margin-top:6px;display:flex;gap:14px}
 .aks button{background:none;border:0;color:var(--blue);cursor:pointer;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;padding:0}
@@ -299,12 +299,23 @@ html,body{background-color:#fefdfb}
   <div class="cd up"><div><b id="c0">00</b><small>Hari</small></div><div><b id="c1">00</b><small>Jam</small></div><div><b id="c2">00</b><small>Menit</small></div><div><b id="c3">00</b><small>Detik</small></div></div>
 </section>
 
+<section class="p" id="hadiah" data-tab="acara">
+<div class="r lb">Tanda Kasih</div>
+<p class="up k">Doa restu Anda sudah menjadi hadiah terindah bagi kami. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
+<div class="kt up">
+<div class="lb" style="margin-bottom:6px">BCA</div>
+<div style="font-size:1.9rem;font-weight:700;letter-spacing:.08em">6700415595</div>
+<p>a.n. Ida Bagus Widhyaadnyana</p>
+<button type="button" class="btn" id="salinRek" style="margin-top:16px">Salin Nomor</button>
+</div>
+</section>
+
 <section class="p" id="ucapan" data-tab="ucapan">
   <div class="r lb">Konfirmasi &amp; Ucapan</div>
   <p class="up k">Kehadiran dan doa restu Anda sangat berarti bagi kami.</p>
   <form id="form" class="up">
     <input name="nama" placeholder="Nama" required maxlength="60">
-    <div class="rd"><label><input type="radio" name="hadir" value="Hadir" checked> Hadir</label><label><input type="radio" name="hadir" value="Berhalangan"> Berhalangan</label></div>
+    <div class="rd"><label><input type="radio" name="hadir" value="Hadir" checked> Hadir</label><label><input type="radio" name="hadir" value="Tidak Hadir"> Tidak Hadir</label></div>
     <select name="jumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option></select>
     <textarea name="ucapan" placeholder="Ucapan dan doa" required maxlength="500"></textarea>
     <button class="btn" style="align-self:center">Kirim</button>
@@ -465,10 +476,12 @@ document.fonts.load("46px 'Pinyon Script'","WE").then(pusatMono).catch(pusatMono
 // hitung mundur
 setInterval(()=>{let d=Math.max(0,TANGGAL-Date.now());[864e5,36e5,6e4,1e3].forEach((u,i)=>{$("#c"+i).textContent=String(Math.floor(d/u)).padStart(2,"0");d%=u})},1000);
 
-// ucapan (ubah/hapus hanya milik sendiri)
+// ucapan: ubah/hapus boleh jika dari perangkat yang sama, atau nama sama dengan nama di link undangan
 const KL="u_lokal",KM="u_milik";let milik=JSON.parse(localStorage.getItem(KM)||"{}");
 const simpanM=()=>localStorage.setItem(KM,JSON.stringify(milik));
+const norm=s=>String(s||"").toLowerCase().replace(/[-_+]/g," ").replace(/\s+/g," ").trim();
 async function aksi(d){
+ d.tamu=tamu;
  if(RSVP_URL)return (await fetch(RSVP_URL,{method:"POST",body:JSON.stringify(d)})).json();
  let a=JSON.parse(localStorage.getItem(KL)||"[]");
  if(d.aksi=="tambah"){const id="u"+Date.now();a.unshift({id,nama:d.nama,hadir:d.hadir,jumlah:d.jumlah,ucapan:d.ucapan,waktu:new Date().toISOString()});localStorage.setItem(KL,JSON.stringify(a));return{ok:1,id}}
@@ -480,14 +493,14 @@ function render(a){const w=$("#daftar");w.textContent="";
  if(!a.length){w.innerHTML='<p class="kosong">Jadilah yang pertama mengirim ucapan.</p>';return}
  a.forEach(x=>{const el=document.createElement("div");el.className="u";
   const h=document.createElement("b");h.textContent=x.nama;
-  const s=document.createElement("small");s.textContent=(x.hadir=="Hadir"?"Hadir":"Berhalangan")+" · "+new Date(x.waktu).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
-  const p=document.createElement("p");p.textContent=x.ucapan;el.append(h,s,p);
-  if(milik[x.id]){const ak=document.createElement("div");ak.className="aks";
+  const p=document.createElement("p");p.textContent=x.ucapan;el.append(h,p);
+  const punya=milik[x.id]||(tamu&&norm(x.nama)==norm(tamu));
+  if(punya){const ak=document.createElement("div");ak.className="aks";
    ak.append(tombol("Ubah",()=>{const ta=document.createElement("textarea");ta.value=x.ucapan;ta.maxLength=500;
-     const bw=document.createElement("div");bw.className="bw";
-     bw.append(tombol("Simpan",async()=>{await aksi({aksi:"ubah",id:x.id,token:milik[x.id],ucapan:ta.value});muat()}),tombol("Batal",muat));
-     bw.querySelectorAll("button").forEach(b=>b.className="btn");p.replaceWith(ta);ak.replaceWith(bw)}),
-    tombol("Hapus",async()=>{if(confirm("Hapus ucapan ini?")){await aksi({aksi:"hapus",id:x.id,token:milik[x.id]});delete milik[x.id];simpanM();muat()}}));
+    const bw=document.createElement("div");bw.className="bw";
+    bw.append(tombol("Simpan",async()=>{const r=await aksi({aksi:"ubah",id:x.id,token:milik[x.id]||"",ucapan:ta.value}).catch(()=>({ok:0}));if(!r.ok)alert("Gagal menyimpan, coba lagi.");muat()}),tombol("Batal",muat));
+    bw.querySelectorAll("button").forEach(b=>b.className="btn");p.replaceWith(ta);ak.replaceWith(bw)}),
+    tombol("Hapus",async()=>{if(confirm("Hapus ucapan ini?")){const r=await aksi({aksi:"hapus",id:x.id,token:milik[x.id]||""}).catch(()=>({ok:0}));if(r.ok){delete milik[x.id];simpanM()}else alert("Gagal menghapus, coba lagi.");muat()}}));
    el.append(ak)}
   w.append(el)})}
 $("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector("button"),token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
@@ -496,5 +509,10 @@ $("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),
  if(r.ok){milik[r.id]=token;simpanM();e.target.ucapan.value="";$("#pesan").textContent="Terima kasih, ucapan Anda terkirim.";muat()}else $("#pesan").textContent="Gagal mengirim, coba lagi.";
  btn.disabled=false};
 muat();
+
+// salin nomor rekening
+$("#salinRek").onclick=async e=>{const b=e.target,no="6700415595";
+ try{await navigator.clipboard.writeText(no)}catch(x){const t=document.createElement("textarea");t.value=no;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
+ b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin Nomor",2000)};
 </script>
 </body></html>
