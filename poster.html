@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poster A3 · Widi &amp; Elita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+@page{size:A3 portrait;margin:0}
+:root{--ink:#14305c;--soft:#5b6f94;--blue:#2c5ba5;--line:#d6e2f4;--gold:#b99555;--gold2:#e2c57d;
+ --air-naik:4%;--air-lebar:3%;
+ /* ===== ATUR DI SINI ===== */
+ --kartu-top:410px;   /* jarak kartu QR dari atas poster (naikkan = kartu turun) */
+ --depan:40%;         /* lebar burung & sapi di bawah */
+ --pz:.9;--gx:-10%;--gy:-4%;   /* ukuran & posisi pohon */
+ /* ======================== */
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:#1d2b49;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Cormorant Garamond',serif;color:var(--ink);font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* layar: poster diperkecil otomatis agar muat */
+#bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:14px;align-items:center;justify-content:center;padding:12px;background:rgba(14,36,80,.96);color:#fff;font-size:15px}
+#bar button{padding:8px 20px;border:1px solid var(--gold2);border-radius:30px;background:var(--ink);color:#fff;font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#bar button:hover{background:var(--blue)}
+#bar span{opacity:.8}
+#wrap{width:calc(1122px*var(--s,1));height:calc(1587px*var(--s,1));margin:64px auto 16px}
+#poster{position:relative;width:1122px;height:1587px;overflow:hidden;transform:scale(var(--s,1));transform-origin:0 0;background:linear-gradient(#fefdfb 0,#f3f6fc 30%,#dde8f7 75%)}
+.polos #bar{display:none}
+.polos #wrap{margin:0}
+.polos .qr span{visibility:hidden}
+
+/* PEMANDANGAN (sama dengan undangan) */
+.ly{position:absolute;inset:0}
+.ly i{position:absolute;inset:0;background:50% 100%/cover no-repeat}
+#pura i{background-size:contain}
+.ly:not(#langit){inset:auto;left:50%;bottom:0;width:var(--cw,100%);height:var(--ch,100%);margin-left:calc(var(--cw,100%)/-2)}
+.ly:not(#langit) i{background-size:100% 100%}
+#pura.ly i{background-size:var(--pb,contain)}
+#air i{inset:auto calc(var(--air-lebar,3%)*-1) 0;height:calc(100% + var(--air-naik,4%))}
+.alas{position:absolute;left:0;right:0;bottom:0;height:5%;background:#7f9cc8}
+#pohonL.ly,#pohonR.ly{z-index:2;left:0;right:0;top:0;bottom:0;width:auto;height:auto;margin:0}
+#pohonL.ly i,#pohonR.ly i{inset:auto;bottom:var(--gy);height:calc(100% * var(--pz));width:auto;background-size:100% 100%}
+#pohonL.ly i{left:var(--gx);right:auto;aspect-ratio:var(--prL,.6)}
+#pohonR.ly i{right:var(--gx);left:auto;aspect-ratio:var(--prR,.6)}
+#depan.ly{inset:0;width:auto;height:auto;margin:0;z-index:3}
+.pj{position:absolute;bottom:-4px;width:var(--depan);height:auto;display:block}
+.pj.ki{left:-4px}.pj.ka{right:-4px}
+
+/* JUDUL */
+#judul{position:absolute;left:0;right:0;top:78px;z-index:4;text-align:center;line-height:1.4;text-shadow:0 0 18px #fff,0 0 8px #fff,0 0 4px #fff}
+#judul::before{content:"";position:absolute;z-index:-1;inset:-60px 6% -50px;background:radial-gradient(closest-side,rgba(255,253,249,.97) 40%,rgba(255,253,249,.75) 70%,rgba(255,253,249,0))}
+#judul .sm{font-size:24px;letter-spacing:.42em;text-transform:uppercase;font-weight:700}
+#judul .nama{display:flex;justify-content:center;align-items:center;gap:22px;font-family:'Pinyon Script',cursive;font-weight:400;font-size:150px;line-height:1.1}
+#judul .amp{font-size:100px;color:var(--gold)}
+#judul .tgl{font-size:34px;font-weight:700}
+
+/* KARTU QR */
+#kartu{position:absolute;z-index:5;left:50%;top:var(--kartu-top);width:700px;transform:translateX(-50%);padding:48px 56px;text-align:center;background:#fffdf9;border:1px solid var(--line);outline:1px solid rgba(185,149,85,.55);outline-offset:-14px;box-shadow:0 24px 70px rgba(20,48,92,.18)}
+.lb{font-size:22px;font-weight:700;letter-spacing:.38em;text-transform:uppercase}
+.judul2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:66px;line-height:1.2;margin-top:6px}
+.orn{display:block;width:240px;margin:6px auto 0;overflow:visible}
+.qr{position:relative;width:320px;height:320px;margin:30px auto 32px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.qr::before,.qr::after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--gold)}
+.qr::before{top:-8px;left:-8px;border-right:0;border-bottom:0}
+.qr::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.qr span{font-size:20px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;text-align:center;line-height:1.9;color:#b4c2dc}
+.qr img{display:none;position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
+.qr.ada img{display:block}.qr.ada span{display:none}
+.aksi{font-size:30px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ket{margin-top:10px;font-size:27px;font-style:italic;color:#233a66;line-height:1.5}
+
+@media print{
+ #bar{display:none}
+ :root{--s:1!important}
+ html,body{background:none}
+ #wrap{margin:0}
+}
+</style></head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="jepun" fill="none" stroke="#b99555" stroke-width="1.2"><path id="kelopak" d="M0-3C-6-10-5-18 0-20C5-18 6-10 0-3Z"/><use href="#kelopak" transform="rotate(72)"/><use href="#kelopak" transform="rotate(144)"/><use href="#kelopak" transform="rotate(216)"/><use href="#kelopak" transform="rotate(288)"/></g>
+</defs></svg>
+
+<div id="bar"><button type="button" onclick="print()">Cetak / Simpan PDF (A3)</button><span>Atau tambahkan <b>?polos</b> di alamat untuk tampilan 100% tanpa menu</span></div>
+
+<div id="wrap"><div id="poster">
+ <div class="ly" id="langit"><i data-a="langit"></i></div>
+ <div class="alas"></div>
+ <div class="ly" id="gunung"><i data-a="gunung"></i></div>
+ <div class="ly" id="desa"><i data-a="desa"></i></div>
+ <div class="ly" id="pura"><i data-a="pura"></i></div>
+ <div class="ly" id="pohonL"><i data-a="pohon-kiri"></i></div>
+ <div class="ly" id="pohonR"><i data-a="pohon-kanan"></i></div>
+ <div class="ly" id="air"><i data-a="air"></i></div>
+ <div class="ly" id="depan"><img class="pj ki" src="assets/view/depan-kiri.webp?v=4" alt=""><img class="pj ka" src="assets/view/depan-kanan.webp?v=4" alt=""></div>
+
+ <div id="judul">
+  <div class="sm">Pawiwahan</div>
+  <div class="nama"><span>Widi</span><span class="amp">&amp;</span><span>Elita</span></div>
+  <div class="tgl">Rabu, 30 Desember 2026</div>
+ </div>
+
+ <div id="kartu">
+  <div class="lb">Galeri Kenangan</div>
+  <div class="judul2">Bagikan Momen Bahagia</div>
+  <svg class="orn" viewBox="0 0 200 44"><path d="M0 22H78M122 22H200" stroke="#b99555" stroke-width="1"/><use href="#jepun" transform="translate(100 22) scale(.9)"/></svg>
+  <div class="qr" id="qr"><span>Tempel QR<br>di sini</span><img id="qrimg" src="assets/qr.png?v=4" alt="QR upload foto"></div>
+  <div class="aksi">Scan &amp; Upload Foto di Sini</div>
+  <p class="ket">Abadikan momen bahagia Widi &amp; Elita, lalu bagikan foto Anda bersama kami.</p>
+ </div>
+</div></div>
+
+<script>
+const W=1122,H=1587,V="?v=4",$=s=>document.querySelector(s);
+const root=document.documentElement.style;
+const polos=new URLSearchParams(location.search).has("polos");
+if(polos)document.body.classList.add("polos");
+
+// skala tampilan di layar (cetak selalu 100%)
+function fit(){const s=polos?1:Math.min((innerWidth-24)/W,(innerHeight-80)/H);root.setProperty("--s",s.toFixed(4))}
+fit();addEventListener("resize",fit);
+
+// pemandangan: pakai aset versi tegak (HP), rasio A3 mirip layar HP
+let RASIO=0,PR=0;
+function atur(){if(!RASIO)return;const k=(W/H)/RASIO,L=1.04;let cw=W,ch=H;
+ if(k>L)ch=W/(RASIO*L);else if(k<1/L)cw=H*RASIO/L;
+ root.setProperty("--cw",cw+"px");root.setProperty("--ch",ch+"px");
+ if(PR)root.setProperty("--pb",(Math.min(1,PR/RASIO)*100).toFixed(2)+"% "+(Math.min(1,RASIO/PR)*100).toFixed(2)+"%")}
+document.querySelectorAll("[data-a]").forEach(e=>{
+ const a=e.dataset.a,src="assets/view/"+a+"-hp.webp"+V;
+ e.style.backgroundImage="url("+src+")";
+ const i=new Image();i.src=src;
+ i.decode().then(()=>{const n=i.naturalWidth/i.naturalHeight;
+  if(a=="gunung"){RASIO=n;atur()}
+  if(a=="pura"){PR=n;atur()}
+  if(a=="pohon-kiri")root.setProperty("--prL",n);
+  if(a=="pohon-kanan")root.setProperty("--prR",n);
+ }).catch(()=>{});
+});
+
+// QR: kalau file assets/qr.png ada, otomatis tampil di kotak
+const qi=$("#qrimg"),qb=$("#qr"),ada=()=>qb.classList.add("ada");
+qi.onload=ada;qi.onerror=()=>qi.remove();
+if(qi.complete&&qi.naturalWidth)ada();
+</script>
+</body></html>
