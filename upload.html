@@ -186,9 +186,12 @@ async function kecilkan(f){
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(b)});
 async function kirimSatu(it){
  const k=await kecilkan(it.file),data=await b64(k.blob);
- const r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nama:nama.value.trim(),tipe:k.tipe,data,web:""})});
- const j=await r.json();
- if(!j.ok)throw new Error(j.err||"gagal");
+ let r;
+ try{r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nama:nama.value.trim(),tipe:k.tipe,data,web:""})})}
+ catch(e){throw new Error("tidak tersambung ke server ("+e.message+")")}
+ const t=await r.text();let j;
+ try{j=JSON.parse(t)}catch(e){throw new Error("server bukan JSON, cek akses deploy")}
+ if(!j.ok)throw new Error(j.err||"ditolak server");
 }
 
 bKirim.onclick=async()=>{
@@ -197,18 +200,18 @@ bKirim.onclick=async()=>{
  const antri=items.filter(i=>i.state=="tunggu"||i.state=="gagal");
  if(!antri.length)return;
  sibuk=true;bPilih.disabled=true;nama.disabled=true;bar.style.display="block";
- let selesai=0,gagal=0;
+ let selesai=0,gagal=0,alasan="";
  for(const it of antri){
   it.state="kirim";segar();
   pesan.textContent="Mengunggah "+(selesai+gagal+1)+" dari "+antri.length+"…";
-  let ok=false;
-  for(let t=0;t<2&&!ok;t++){try{await kirimSatu(it);ok=true}catch(e){if(t==0)await new Promise(r=>setTimeout(r,1200))}}
+    let ok=false;
+  for(let t=0;t<2&&!ok;t++){try{await kirimSatu(it);ok=true}catch(e){alasan=e.message;if(t==0)await new Promise(r=>setTimeout(r,1200))}}
   it.state=ok?"ok":"gagal";ok?selesai++:gagal++;
   bar.firstElementChild.style.width=((selesai+gagal)/antri.length*100)+"%";
   segar();
  }
  sibuk=false;bPilih.disabled=false;nama.disabled=false;
- pesan.textContent=gagal?selesai+" foto terkirim, "+gagal+" gagal. Ketuk Kirim untuk mencoba lagi.":"Terima kasih! "+selesai+" foto sudah tersimpan.";
+ pesan.textContent=gagal?selesai+" foto terkirim, "+gagal+" gagal ("+alasan+"). Ketuk Kirim untuk mencoba lagi.":"Terima kasih! "+selesai+" foto sudah tersimpan.";
  setTimeout(()=>{bar.style.display="none";bar.firstElementChild.style.width="0"},1200);
  segar();
 };
