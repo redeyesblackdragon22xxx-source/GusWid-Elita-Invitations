@@ -108,6 +108,8 @@ a{color:inherit}
 .buka #cover{pointer-events:none}
 #buka{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #buka:focus-visible{outline:3px solid var(--gold);outline-offset:-10px}
+#muat{position:absolute;left:0;right:0;bottom:14svh;z-index:7;text-align:center;pointer-events:none;font-size:.8rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(8,22,55,.9);animation:kedip 1.2s ease-in-out infinite alternate}
+@keyframes kedip{from{opacity:.4}to{opacity:1}}
 
 .sm{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);--tc:var(--gold2)}
 .nm{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15}
@@ -405,8 +407,8 @@ function muatGambar(){
  }));
 }
 const siap=Promise.race([
- Promise.all([muatGambar(),decode("assets/pintu-kiri.webp"+V),decode("assets/pintu-kanan.webp"+V),...$$("#stage img").map(i=>i.decode().catch(()=>{}))]),
- new Promise(r=>setTimeout(r,10000))]);
+ Promise.all([muatGambar(),decode("assets/pintu-kiri.webp"+V),decode("assets/pintu-kanan.webp"+V),...$$("#stage img:not(.gapura)").map(i=>i.decode().catch(()=>{}))]),
+ new Promise(r=>setTimeout(r,4000))]);
 
 // teks muncul huruf demi huruf
 $$(".r").forEach(el=>{const t=el.textContent;el.textContent="";let n=+(el.dataset.o||0);
@@ -428,7 +430,9 @@ $("#buka").onclick=async()=>{
  const b=document.body,tbl=$("#buka");
  au.play().catch(()=>{});
  tbl.disabled=true;tbl.style.cursor="progress";
+ const m=document.createElement("div");m.id="muat";m.textContent="Memuat…";$("#cover").append(m);
  await siap;
+ m.remove();
  requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("buka")));
  setTimeout(()=>$$("#judul .r").forEach(e=>e.classList.add("on")),2600);
  setTimeout(()=>{scrollTo({top:0,behavior:"instant"});selesai=true;b.classList.add("selesai");b.classList.remove("kunci");$("#pintu").style.display="none";$("#cover").style.display="none"},4800);
