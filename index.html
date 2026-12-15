@@ -378,21 +378,24 @@ document.title=(tamu?tamu+" · ":"")+document.title;
 $("[name=nama]").value=tamu;$("[name=nama]").readOnly=!!tamu;   // link bernama = satu konfirmasi atas nama itu
 $("#maps").href=MAPS;
 
-// simpan tanggal: file .ics, dibuka oleh app kalender bawaan HP
+// simpan tanggal: langsung buka app kalender (iPhone: lembar "Tambahkan", Android: form acara)
 $("#kal").onclick=e=>{
  e.preventDefault();
- const lok="Jl. Raya Buduk No.38\\, Buduk\\, Kec. Mengwi\\, Kabupaten Badung\\, Bali 80351";
- const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Undangan Widi Elita//ID","CALSCALE:GREGORIAN","METHOD:PUBLISH",
-  "BEGIN:VEVENT","UID:pawiwahan-widi-elita-20261230@undangan","DTSTAMP:20261201T000000Z",
-  "DTSTART:20261230T020000Z","DTEND:20261230T060000Z",
-  "SUMMARY:Pawiwahan Widhyaadnyana & Elita","LOCATION:"+lok,"DESCRIPTION:Peta lokasi: "+MAPS,
-  "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Pawiwahan Widi & Elita besok","END:VALARM",
-  "END:VEVENT","END:VCALENDAR"].join("\r\n");
- const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
- const a=document.createElement("a");a.href=url;a.download="pawiwahan-widi-elita.ics";
- document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),10000)};
-
+ const judul="Pawiwahan Widhyaadnyana & Elita",
+  lok="Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351",
+  ket="Peta lokasi: "+MAPS,
+  mulai=TANGGAL.getTime(),selesai=mulai+4*36e5,
+  ics=new URL("assets/pawiwahan.ics",location.href).href;
+ if(/android/i.test(navigator.userAgent)){
+  const x=encodeURIComponent;
+  location.href="intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;"
+   +"S.title="+x(judul)+";S.eventLocation="+x(lok)+";S.description="+x(ket)+";"
+   +"l.beginTime="+mulai+";l.endTime="+selesai+";"
+   +"S.browser_fallback_url="+x(ics)+";end";
+ }else{
+  location.href=ics;   // iPhone/iPad: Safari langsung membuka Kalender. PC: terunduh biasa
+ }};
+ 
 // pemandangan: aset HP (tegak) atau PC (lebar) dipilih dari rasio layar
 const BATAS_PC=0.72;   // lebar/tinggi layar >= angka ini → pakai aset PC
 const ST=$("#stage");
