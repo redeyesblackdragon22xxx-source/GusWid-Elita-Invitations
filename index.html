@@ -406,7 +406,7 @@ let kunciTab=null;
 tabs.forEach(a=>a.onclick=()=>{
   const id=a.dataset.t;
   const y=id=="beranda"?0:document.getElementById(id).getBoundingClientRect().top+scrollY;
-  const dur=Math.min(7000,Math.max(2500,Math.abs(y-scrollY)*3));
+  const dur=Math.min(3500,Math.max(1400,Math.abs(y-scrollY)*1.6)); // ms
   kunciTab=id;aktif();
   geser(y,dur,()=>{kunciTab=null;aktif()});
 });
@@ -416,19 +416,24 @@ function aktif(){
   tabs.forEach(a=>a.classList.toggle("on",a.dataset.t==cur))
 }
 addEventListener("scroll",aktif,{passive:true});aktif();
+
+let anim=0;
 function geser(tujuan,dur,sel){
+  const id=++anim; // animasi sebelumnya otomatis batal
   const el=document.documentElement,awal=scrollY,jarak=tujuan-awal,t0=performance.now();
   let batal=false;
   const stop=()=>{batal=true};
-  const beres=()=>{removeEventListener("wheel",stop);removeEventListener("touchstart",stop);el.style.scrollBehavior="";if(sel)sel()};
+  const lepas=()=>{removeEventListener("wheel",stop);removeEventListener("touchstart",stop)};
   el.style.scrollBehavior="auto";
   addEventListener("wheel",stop,{passive:true});
   addEventListener("touchstart",stop,{passive:true});
   (function f(t){
-    if(batal){beres();return}
+    if(id!==anim){lepas();return}            // digantikan animasi baru: diam saja
+    if(batal){lepas();el.style.scrollBehavior="";if(sel)sel();return} // user menggulir sendiri
     const p=Math.min(1,(t-t0)/dur),e=-(Math.cos(Math.PI*p)-1)/2;
     scrollTo(0,awal+jarak*e);
-    if(p<1)requestAnimationFrame(f);else beres();
+    if(p<1)requestAnimationFrame(f);
+    else{lepas();el.style.scrollBehavior="";if(sel)sel()}
   })(t0);
 }
 $("#hint button").onclick=()=>geser(innerHeight*.6,1800);
