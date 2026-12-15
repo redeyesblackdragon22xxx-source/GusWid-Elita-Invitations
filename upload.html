@@ -181,6 +181,7 @@ async function kecilkan(f){
   if(b)return{blob:b,tipe:"image/jpeg"};
  }catch(e){}
  if(f.size<=12*1048576&&/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type))return{blob:f,tipe:f.type};
+ if(f.size<=12*1048576&&!f.type)return{blob:f,tipe:"image/jpeg"};
  throw new Error("format");
 }
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(b)});
