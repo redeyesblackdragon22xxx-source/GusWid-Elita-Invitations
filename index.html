@@ -111,6 +111,18 @@ a{color:inherit}
 #muat{position:absolute;left:0;right:0;bottom:14svh;z-index:7;text-align:center;pointer-events:none;font-size:.8rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(8,22,55,.9);animation:kedip 1.2s ease-in-out infinite alternate}
 @keyframes kedip{from{opacity:.4}to{opacity:1}}
 
+/* PETUNJUK KETUK */
+#petunjuk{position:absolute;left:0;right:0;bottom:16svh;z-index:7;display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;opacity:0;transition:opacity .9s}
+#petunjuk.on{opacity:1}
+#petunjuk .jari{position:relative;width:70px;height:70px;display:grid;place-items:center}
+#petunjuk .cincin{position:absolute;inset:0;border:2px solid var(--gold2);border-radius:50%;opacity:0;animation:riak 2s ease-out infinite}
+#petunjuk .c2{animation-delay:1s}
+#petunjuk svg{position:relative;width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(8,22,55,.85));animation:ketuk 2s ease-in-out infinite}
+#petunjuk b{font-size:.78rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px rgba(8,22,55,.95),0 0 3px rgba(8,22,55,.95);text-align:center;padding:0 20px}
+@keyframes riak{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes ketuk{0%,100%{transform:translateY(-4px) scale(1)}45%{transform:translateY(8px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){#petunjuk .cincin,#petunjuk svg{animation:none}#petunjuk .cincin{display:none}}
+
 .sm{font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);--tc:var(--gold2)}
 .nm{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15}
 .nm2{font-size:1.6rem;font-weight:600;line-height:1.3}
@@ -440,11 +452,15 @@ const ikon=()=>{const m=$("#mus");if(!m)return;m.classList.toggle("mati",au.paus
 au.onplay=au.onpause=ikon;ikon();
 $("#mus").onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
 
-// ketuk untuk membuka
-history.scrollRestoration="manual";
-let selesai=false;
+// petunjuk: kalau 3 detik belum diketuk, tampilkan ajakan mengetuk layar
+const pet=document.createElement("div");pet.id="petunjuk";
+pet.innerHTML='<div class="jari"><span class="cincin"></span><span class="cincin c2"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></div><b>Ketuk untuk membuka</b>';
+$("#cover").append(pet);
+const tPet=setTimeout(()=>pet.classList.add("on"),3000);   // ubah 3000 untuk mengatur lamanya (milidetik)
+
 $("#buka").onclick=async()=>{
  const b=document.body,tbl=$("#buka");
+ clearTimeout(tPet);pet.remove();
  au.play().catch(()=>{});
  tbl.disabled=true;tbl.style.cursor="progress";
  const m=document.createElement("div");m.id="muat";m.textContent="Memuat…";$("#cover").append(m);
