@@ -166,13 +166,24 @@ textarea{resize:vertical;min-height:84px}
 .rd span{display:block;text-align:center;padding:10px 12px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:.95rem;letter-spacing:.04em;transition:background .3s,color .3s,border-color .3s}
 .rd input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .rd input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-.rek{width:100%;max-width:380px;margin:22px auto 0;padding:26px 22px 24px;text-align:center;background:linear-gradient(#fff,#f7faff);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;box-shadow:0 8px 26px rgba(20,48,92,.08)}
-.rek[hidden]{display:none}
-.rek .k{font-size:.95rem;line-height:1.55;margin-bottom:14px}
-.rek .lb{margin-bottom:4px}
-.rek-no{font-size:2rem;font-weight:700;letter-spacing:.1em;line-height:1.3;color:var(--ink)}
-.rek p{margin-top:2px}
-.rek .btn{margin-top:18px;padding:10px 26px}
+.rek{position:relative;width:100%;max-width:360px;margin:24px auto 0;text-align:center}
+.kartu{position:relative;overflow:hidden;padding:22px 22px 20px;text-align:left;color:#fff;border-radius:18px;background:radial-gradient(120% 90% at 100% 0,#3a6cb8 0,transparent 60%),linear-gradient(135deg,#0f254a,#1d427c);box-shadow:0 16px 34px rgba(20,48,92,.28);line-height:1.4}
+.kartu::before{content:"";position:absolute;inset:7px;border:1px solid rgba(226,197,125,.6);border-radius:12px;pointer-events:none}
+.kartu>svg{position:absolute;right:16px;bottom:16px;width:72px;height:72px;opacity:.45;pointer-events:none}
+.kartu .bank{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.kartu .bank b{font-size:1.5rem;letter-spacing:.14em}
+.kartu .bank small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.rek-no{margin:22px 0 16px;font-size:clamp(1.6rem,8vw,2.1rem);font-weight:700;letter-spacing:.1em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.kartu .an small{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.kartu .an span{font-size:1.05rem;font-weight:600}
+.rek .btn{margin-top:16px;padding:11px 28px}
+dialog{width:min(92vw,400px);margin:auto;padding:28px 20px 22px;text-align:center;color:var(--ink);background:#fffdf9;border:1px solid var(--gold);border-radius:22px;box-shadow:0 30px 80px rgba(8,22,55,.45)}
+dialog::backdrop{background:rgba(8,22,55,.6);backdrop-filter:blur(3px)}
+dialog[open]{animation:muncul .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes muncul{from{opacity:0;transform:translateY(24px) scale(.96)}}
+dialog .rek{margin-top:18px}
+dialog .tutup{display:block;margin:12px auto 0;padding:6px 14px;background:none;border:0;color:var(--soft);cursor:pointer;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+input[readonly]{color:var(--soft)}
 #pesan{min-height:1.4em;font-size:.95rem;color:var(--blue);text-align:center}
 #daftar{margin-top:34px;padding-top:6px;border-top:1px solid var(--line);max-height:460px;overflow:auto;text-align:left}
 .u{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -316,9 +327,12 @@ html,body{background-color:#fefdfb}
 <div class="lb">Tanda Kasih</div>
 <p class="k">Doa restu Anda sudah menjadi hadiah terindah bagi kami. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
 <div class="rek">
-<div class="lb">BCA</div>
-<div class="rek-no">6700415595</div>
-<p>a.n. Ida Bagus Widhyaadnyana</p>
+<div class="kartu">
+<svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#jepun"/></svg>
+<div class="bank"><b>BCA</b><small>Tanda Kasih</small></div>
+<div class="rek-no">6700 4155 95</div>
+<div class="an"><small>Atas Nama</small><span>Ida Bagus Widhyaadnyana</span></div>
+</div>
 <button type="button" class="btn salin">Salin Nomor</button>
 </div>
 </section>
@@ -330,15 +344,8 @@ html,body{background-color:#fefdfb}
     <input name="nama" placeholder="Nama" required maxlength="60">
     <div class="rd"><label><input type="radio" name="hadir" value="Hadir" checked><span>Hadir</span></label><label><input type="radio" name="hadir" value="Tidak Hadir"><span>Tidak Hadir</span></label></div>
     <select name="jumlah"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">5 orang</option></select>
-    <div id="rekForm" class="rek" hidden>
-      <p class="k">Terima kasih atas doa dan restunya. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
-      <div class="lb">BCA</div>
-      <div class="rek-no">6700415595</div>
-      <p>a.n. Ida Bagus Widhyaadnyana</p>
-      <button type="button" class="btn salin">Salin Nomor</button>
-    </div>
-    <textarea name="ucapan" placeholder="Ucapan dan doa" required maxlength="500"></textarea>
-    <button class="btn" style="align-self:center">Kirim</button>
+    <textarea name="ucapan" placeholder="Ucapan dan doa (opsional)" maxlength="500"></textarea>
+    <button type="submit" class="btn" style="align-self:center">Kirim</button>
     <div id="pesan"></div>
   </form>
   <div id="daftar"></div>
@@ -352,6 +359,21 @@ html,body{background-color:#fefdfb}
 </section>
 </div>
 </main>
+
+<dialog id="pop" aria-labelledby="popJudul">
+<div class="lb" id="popJudul">Terima Kasih</div>
+<p class="k">Konfirmasi Anda sudah kami terima. Doa restu Anda sangat berarti bagi kami. Bila berkenan memberikan tanda kasih, dapat melalui rekening berikut.</p>
+<div class="rek">
+<div class="kartu">
+<svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#jepun"/></svg>
+<div class="bank"><b>BCA</b><small>Tanda Kasih</small></div>
+<div class="rek-no">6700 4155 95</div>
+<div class="an"><small>Atas Nama</small><span>Ida Bagus Widhyaadnyana</span></div>
+</div>
+<button type="button" class="btn salin">Salin Nomor</button>
+</div>
+<button type="button" class="tutup">Tutup</button>
+</dialog>
 
 <script>
 /* ===== PENGATURAN ===== */
@@ -369,7 +391,7 @@ if(/\.(html?|js|css)$/i.test(tamu)||tamu==="index")tamu="";
 tamu=tamu.replace(/[-_+]/g," ").replace(/\b\w/g,c=>c.toUpperCase()).trim();
 $$(".tamu").forEach(e=>e.textContent=tamu||"Tamu Undangan");
 document.title=(tamu?tamu+" · ":"")+document.title;
-$("[name=nama]").value=tamu;
+$("[name=nama]").value=tamu;$("[name=nama]").readOnly=!!tamu;   // link bernama = satu konfirmasi atas nama itu
 $("#maps").href=MAPS;
 $("#kal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pawiwahan Widhyaadnyana & Elita")+"&dates=20261230T020000Z/20261230T060000Z&location="+encodeURIComponent("Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351");
 
@@ -505,12 +527,13 @@ async function aksi(d){
  d.tamu=tamu;
  if(RSVP_URL)return (await fetch(RSVP_URL,{method:"POST",body:JSON.stringify(d)})).json();
  let a=JSON.parse(localStorage.getItem(KL)||"[]");
- if(d.aksi=="tambah"){const id="u"+Date.now();a.unshift({id,nama:d.nama,hadir:d.hadir,jumlah:d.jumlah,ucapan:d.ucapan,waktu:new Date().toISOString()});localStorage.setItem(KL,JSON.stringify(a));return{ok:1,id}}
- a=d.aksi=="hapus"?a.filter(x=>x.id!=d.id):a.map(x=>x.id==d.id?{...x,ucapan:d.ucapan}:x);
+ if(d.aksi=="tambah"){const lama=a.find(x=>norm(x.nama)==norm(d.nama)),id=lama?lama.id:"u"+Date.now();if(lama){d.ucapan=d.ucapan||lama.ucapan;a=a.filter(x=>x!=lama)}a.unshift({id,nama:d.nama,hadir:d.hadir,jumlah:d.jumlah,ucapan:d.ucapan,waktu:new Date().toISOString()});localStorage.setItem(KL,JSON.stringify(a));return{ok:1,id}}
+ a=a.map(x=>x.id==d.id?{...x,ucapan:d.aksi=="hapus"?"":d.ucapan}:x);
  localStorage.setItem(KL,JSON.stringify(a));return{ok:1}}
 async function muat(){let a=[];try{a=RSVP_URL?await(await fetch(RSVP_URL)).json():JSON.parse(localStorage.getItem(KL)||"[]")}catch(e){}render(a)}
 function tombol(t,f){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;return b}
 function render(a){const w=$("#daftar");w.textContent="";
+ a=a.filter(x=>String(x.ucapan||"").trim());
  if(!a.length){w.innerHTML='<p class="kosong">Jadilah yang pertama mengirim ucapan.</p>';return}
  a.forEach(x=>{const el=document.createElement("div");el.className="u";
   const h=document.createElement("b");h.textContent=x.nama;
@@ -524,16 +547,23 @@ function render(a){const w=$("#daftar");w.textContent="";
     tombol("Hapus",async()=>{if(confirm("Hapus ucapan ini?")){const r=await aksi({aksi:"hapus",id:x.id,token:milik[x.id]||""}).catch(()=>({ok:0}));if(r.ok){delete milik[x.id];simpanM()}else alert("Gagal menghapus, coba lagi.");muat()}}));
    el.append(ak)}
   w.append(el)})}
-$("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector("button"),token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
- btn.disabled=true;
- const r=await aksi({aksi:"tambah",token,nama:f.get("nama"),hadir:f.get("hadir"),jumlah:f.get("jumlah"),ucapan:f.get("ucapan")}).catch(()=>({ok:0}));
- if(r.ok){milik[r.id]=token;simpanM();e.target.ucapan.value="";$("#pesan").textContent="Terima kasih, ucapan Anda terkirim.";muat()}else $("#pesan").textContent="Gagal mengirim, coba lagi.";
+$("#form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector("[type=submit]"),token=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());
+ const hadir=f.get("hadir"),pesan=$("#pesan");
+ btn.disabled=true;pesan.textContent="Mengirim…";
+ const r=await aksi({aksi:"tambah",token,nama:f.get("nama").trim(),hadir,jumlah:hadir=="Hadir"?f.get("jumlah"):0,ucapan:f.get("ucapan").trim()}).catch(()=>({ok:0}));
+ if(r.ok){milik[r.id]=token;simpanM();e.target.ucapan.value="";
+  pesan.textContent=r.diperbarui?"Terima kasih, konfirmasi Anda sudah diperbarui.":"Terima kasih, konfirmasi Anda terkirim.";
+  if(hadir=="Tidak Hadir")$("#pop").showModal();
+  muat()}
+ else pesan.textContent=r.sudah?"Nama ini sudah mengirim konfirmasi.":"Gagal mengirim, coba lagi.";
  btn.disabled=false};
 muat();
 
-// pilihan kehadiran: Tidak Hadir menampilkan rekening dan menyembunyikan jumlah orang
-function atasHadir(){const t=$("[name=hadir]:checked").value=="Tidak Hadir";$("#rekForm").hidden=!t;$("[name=jumlah]").style.display=t?"none":""}
+// pilihan kehadiran: Tidak Hadir menyembunyikan jumlah orang (rekening muncul sebagai popup setelah Kirim)
+function atasHadir(){$("[name=jumlah]").style.display=$("[name=hadir]:checked").value=="Tidak Hadir"?"none":""}
 $$("[name=hadir]").forEach(r=>r.onchange=atasHadir);atasHadir();
+$("#pop .tutup").onclick=()=>$("#pop").close();
+$("#pop").onclick=e=>{if(e.target==e.currentTarget){const k=e.currentTarget.getBoundingClientRect();if(e.clientX<k.left||e.clientX>k.right||e.clientY<k.top||e.clientY>k.bottom)e.currentTarget.close()}};
 
 // salin nomor rekening
 $$(".salin").forEach(b=>b.onclick=async()=>{const no="6700415595";
