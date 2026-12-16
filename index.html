@@ -607,5 +607,26 @@ $("#pop").onclick=e=>{if(e.target==e.currentTarget){const k=e.currentTarget.getB
 $$(".salin").forEach(b=>b.onclick=async()=>{const no="6700415595";
  try{await navigator.clipboard.writeText(no)}catch(x){const t=document.createElement("textarea");t.value=no;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
  b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin Nomor",2000)});
+
+// ikon web: bunga jepun
+(()=>{
+ const kp="M90 90C62 76 58 36 84 28C110 22 126 58 90 90Z";
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">'
+  +'<rect width="180" height="180" fill="#14305c"/>'
+  +'<circle cx="90" cy="90" r="78" fill="none" stroke="#e2c57d" stroke-width="3"/>'
+  +'<g fill="#fffdf9" stroke="#b99555" stroke-width="2.5">'
+  +[0,72,144,216,288].map(a=>'<path d="'+kp+'" transform="rotate('+a+' 90 90)"/>').join("")
+  +'</g><circle cx="90" cy="90" r="15" fill="#e2c57d"/></svg>';
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement("canvas");c.width=c.height=180;
+  c.getContext("2d").drawImage(img,0,0,180,180);
+  const png=c.toDataURL("image/png");
+  ["icon","apple-touch-icon"].forEach(rel=>{
+   const l=document.createElement("link");l.rel=rel;l.href=png;document.head.append(l)});
+ };
+ img.src="data:image/svg+xml,"+encodeURIComponent(svg);
+})();
+
 </script>
 </body></html>
