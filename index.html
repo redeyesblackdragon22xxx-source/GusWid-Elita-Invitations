@@ -391,24 +391,24 @@ document.title=(tamu?tamu+" · ":"")+document.title;
 $("[name=nama]").value=tamu;$("[name=nama]").readOnly=!!tamu;   // link bernama = satu konfirmasi atas nama itu
 $("#maps").href=MAPS;
 
-// simpan tanggal: langsung buka app kalender (iPhone: lembar "Tambahkan", Android: form acara)
+// simpan tanggal: iPhone pakai .ics, Android pakai Google Calendar
 $("#kal").onclick=e=>{
  e.preventDefault();
- const judul="Pawiwahan Widhyaadnyana & Elita",
-  lok="Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351",
-  ket="Peta lokasi: "+MAPS,
+ if(!/android/i.test(navigator.userAgent)){
+  location.href=new URL("assets/pawiwahan.ics",location.href).href;   // iPhone/iPad: langsung ke Kalender. PC: terunduh
+  return;
+ }
+ const x=encodeURIComponent,
+  fmt=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,""),
   mulai=TANGGAL.getTime(),selesai=mulai+4*36e5,
-  ics=new URL("assets/pawiwahan.ics",location.href).href;
- if(/android/i.test(navigator.userAgent)){
-  const x=encodeURIComponent;
-  location.href="intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;"
-   +"S.title="+x(judul)+";S.eventLocation="+x(lok)+";S.description="+x(ket)+";"
-   +"l.beginTime="+mulai+";l.endTime="+selesai+";"
-   +"S.browser_fallback_url="+x(ics)+";end";
- }else{
-  location.href=ics;   // iPhone/iPad: Safari langsung membuka Kalender. PC: terunduh biasa
- }};
- 
+  url="https://calendar.google.com/calendar/render?action=TEMPLATE"
+   +"&text="+x("Pawiwahan Widhyaadnyana & Elita")
+   +"&dates="+fmt(mulai)+"/"+fmt(selesai)
+   +"&location="+x("Jl. Raya Buduk No.38, Buduk, Kec. Mengwi, Kabupaten Badung, Bali 80351")
+   +"&details="+x("Peta lokasi: "+MAPS);
+ if(!window.open(url,"_blank"))location.href=url;
+};
+
 // pemandangan: aset HP (tegak) atau PC (lebar) dipilih dari rasio layar
 const BATAS_PC=0.72;   // lebar/tinggi layar >= angka ini → pakai aset PC
 const ST=$("#stage");
