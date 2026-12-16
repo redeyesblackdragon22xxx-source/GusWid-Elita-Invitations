@@ -643,5 +643,21 @@ $("#pop").onclick=e=>{if(e.target==e.currentTarget){const k=e.currentTarget.getB
 $$(".salin").forEach(b=>b.onclick=async()=>{const no="6700415595";
  try{await navigator.clipboard.writeText(no)}catch(x){const t=document.createElement("textarea");t.value=no;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
  b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin Nomor",2000)});
+
+// hentikan audio saat keluar dari browser / pindah tab / menutup halaman
+let lanjut=false;
+function diamkan(){
+ lanjut=lanjut||!au.paused;
+ au.pause();
+ if(ac)ac.suspend();
+}
+async function hidupkan(){
+ if(ac)await ac.resume().catch(()=>{});
+ if(lanjut){lanjut=false;au.play().catch(()=>{})}
+}
+document.addEventListener("visibilitychange",()=>document.hidden?diamkan():hidupkan());
+addEventListener("pagehide",diamkan);
+addEventListener("pageshow",e=>{if(e.persisted)hidupkan()});
+
 </script>
 </body></html>
