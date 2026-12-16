@@ -608,22 +608,22 @@ $$(".salin").forEach(b=>b.onclick=async()=>{const no="6700415595";
  try{await navigator.clipboard.writeText(no)}catch(x){const t=document.createElement("textarea");t.value=no;document.body.append(t);t.select();document.execCommand("copy");t.remove()}
  b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin Nomor",2000)});
 
-// ikon web: bunga jepun
+// ikon web: bunga jepun tanpa latar
 (()=>{
  const kp="M90 90C62 76 58 36 84 28C110 22 126 58 90 90Z";
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">'
-  +'<rect width="180" height="180" fill="#14305c"/>'
-  +'<circle cx="90" cy="90" r="78" fill="none" stroke="#e2c57d" stroke-width="3"/>'
-  +'<g fill="#fffdf9" stroke="#b99555" stroke-width="2.5">'
+  +'<g transform="translate(90 90) scale(1.38) translate(-90 -90)">'
+  +'<g fill="#2c5ba5" stroke="#e2c57d" stroke-width="4" stroke-linejoin="round">'
   +[0,72,144,216,288].map(a=>'<path d="'+kp+'" transform="rotate('+a+' 90 90)"/>').join("")
-  +'</g><circle cx="90" cy="90" r="15" fill="#e2c57d"/></svg>';
+  +'</g><circle cx="90" cy="90" r="14" fill="#e2c57d"/></g></svg>';
+ const l=document.createElement("link");
+ l.rel="icon";
  const img=new Image();
  img.onload=()=>{
   const c=document.createElement("canvas");c.width=c.height=180;
   c.getContext("2d").drawImage(img,0,0,180,180);
-  const png=c.toDataURL("image/png");
-  ["icon","apple-touch-icon"].forEach(rel=>{
-   const l=document.createElement("link");l.rel=rel;l.href=png;document.head.append(l)});
+  l.href=c.toDataURL("image/png");
+  document.head.append(l);
  };
  img.src="data:image/svg+xml,"+encodeURIComponent(svg);
 })();
