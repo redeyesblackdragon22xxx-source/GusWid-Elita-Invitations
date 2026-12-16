@@ -466,7 +466,7 @@ $$("#sesi .r,#sesi .up").forEach(e=>io.observe(e));
 const au=new Audio("assets/musik.mp3"+V);au.loop=true;au.volume=.6;au.onerror=()=>{const m=$("#mus");if(m)m.remove()};
 const ikon=()=>{const m=$("#mus");if(!m)return;m.classList.toggle("mati",au.paused);const t=au.paused?"Nyalakan musik":"Matikan musik";m.title=t;m.setAttribute("aria-label",t)};
 au.onplay=au.onpause=ikon;ikon();
-$("#mus").onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+$("#mus").onclick=()=>{if(ac)ac.resume();au.paused?au.play().catch(()=>{}):au.pause()};
 
 // petunjuk: kalau 3 detik belum diketuk, tampilkan ajakan mengetuk layar
 const pet=document.createElement("div");pet.id="petunjuk";
@@ -474,58 +474,25 @@ pet.innerHTML='<div class="jari"><span class="cincin"></span><span class="cincin
 $("#cover").append(pet);
 const tPet=setTimeout(()=>pet.classList.add("on"),3000);
 
-// efek suara buka pintu: gamelan Bali
+// efek suara buka pintu: gong + denting gamelan
 let ac;
 function bunyiBuka(){
  if(!ac)return;
- const t=ac.currentTime+.05;
- const out=ac.createDynamicsCompressor();out.connect(ac.destination);
-
- // gema ruangan
- const gema=ac.createConvolver(),basah=ac.createGain();
- const ir=ac.createBuffer(2,ac.sampleRate*2.5,ac.sampleRate);
- for(let c=0;c<2;c++){const d=ir.getChannelData(c);
-  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
- gema.buffer=ir;basah.gain.value=.35;gema.connect(basah).connect(out);
-
+ const t=ac.currentTime;
+ const keras=ac.createGain(),jaga=ac.createDynamicsCompressor();
+ keras.gain.value=1.7;                 // besar kecil efek suara
+ keras.connect(jaga).connect(ac.destination);
  const nada=(f,mulai,lama,vol)=>{
   const o=ac.createOscillator(),g=ac.createGain();
   o.frequency.value=f;
   g.gain.setValueAtTime(0,t+mulai);
-  g.gain.linearRampToValueAtTime(vol,t+mulai+.004);
+  g.gain.linearRampToValueAtTime(vol,t+mulai+.02);
   g.gain.exponentialRampToValueAtTime(.0001,t+mulai+lama);
-  o.connect(g);g.connect(out);g.connect(gema);
+  o.connect(g).connect(keras);
   o.start(t+mulai);o.stop(t+mulai+lama);
  };
- // bilah logam: nada dasar + kilau, dipasang berpasangan agar bergelombang
- const bilah=(f,mulai,lama,vol)=>{
-  [[1,1,1],[2.76,.45,.45],[5.4,.22,.22]].forEach(([r,v,p])=>{
-   nada(f*r,mulai,lama*p,vol*v);
-   nada(f*r+7,mulai,lama*p,vol*v*.8);
-  });
- };
- const gong=(mulai,vol)=>[[98,1],[101,.8],[196,.6],[293,.3]].forEach(([f,v])=>nada(f,mulai,4,vol*v));
- const ceng=(mulai,vol)=>{
-  const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();
-  s.buffer=ir;hp.type="highpass";hp.frequency.value=6000;
-  g.gain.setValueAtTime(vol,t+mulai);
-  g.gain.exponentialRampToValueAtTime(.0001,t+mulai+.25);
-  s.connect(hp).connect(g).connect(out);
-  s.start(t+mulai);s.stop(t+mulai+.25);
- };
-
- // 1. hentakan pembuka
- gong(0,.25);ceng(0,.25);
- [554,831,1109].forEach(f=>bilah(f,0,1.4,.07));
- // 2. kotekan cepat, makin keras
- [554,587,659,587,831,659,880,831,1109,880,1175,1109,1319,1175].forEach((f,i)=>{
-  bilah(f,.35+i*.085,.5,.04+i*.003);
-  if(i%4==3)ceng(.35+i*.085,.1);
- });
- // 3. penutup
- const akhir=.35+14*.085+.08;
- gong(akhir,.2);ceng(akhir,.3);
- [554,831,1109,1661].forEach(f=>bilah(f,akhir,2.8,.07));
+ [[98,.22],[101,.18],[196,.1],[271,.05]].forEach(([f,v])=>nada(f,0,4,v));
+ [554,587,659,831,880,1109].forEach((f,i)=>{nada(f,.5+i*.16,1.8,.07);nada(f+5,.5+i*.16,1.8,.04)});
 }
 
 // ketuk untuk membuka
@@ -534,11 +501,16 @@ let selesai=false;
 $("#buka").onclick=async()=>{
  const b=document.body,tbl=$("#buka");
  clearTimeout(tPet);pet.remove();
- au.volume=0;
- au.play().catch(()=>{});
- const naik=setInterval(()=>{au.volume=Math.min(.6,au.volume+.03);if(au.volume>=.6)clearInterval(naik)},150);
  const AC=window.AudioContext||window.webkitAudioContext;
- if(AC){ac=ac||new AC();ac.resume()}
+ if(AC){
+  ac=ac||new AC();ac.resume();
+  const vol=ac.createGain();
+  vol.gain.setValueAtTime(0,ac.currentTime);
+  vol.gain.linearRampToValueAtTime(.6,ac.currentTime+7);   // fade in 7 detik
+  ac.createMediaElementSource(au).connect(vol).connect(ac.destination);
+  au.volume=1;
+ }
+ au.play().catch(()=>{});
  tbl.disabled=true;tbl.style.cursor="progress";
  const m=document.createElement("div");m.id="muat";m.textContent="Memuat…";$("#cover").append(m);
  await siap;
